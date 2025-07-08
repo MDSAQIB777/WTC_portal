@@ -1,0 +1,52 @@
+                                        /*Information of database*/
+                                        
+/*By Ayush Pal and Shail */
+
+CREATE TABLE registration (
+    application_id VARCHAR(50) PRIMARY KEY,
+    picture VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    father_name VARCHAR(100),
+    mother_name VARCHAR(100),
+    dob DATE NOT NULL,
+    date_of_appointment DATE,
+    end_date DATE,
+    category VARCHAR(50) NOT NULL,
+    blood_group VARCHAR(10),
+    marital_status VARCHAR(20),
+    employee_number VARCHAR(50),
+    nationality VARCHAR(50) DEFAULT 'Indian',
+    mode_of_appointment VARCHAR(100),
+    email VARCHAR(50) UNIQUE,
+    phone_no VARCHAR(15) UNIQUE,
+    address VARCHAR(50),
+    city VARCHAR(20),
+    state VARCHAR(20)
+);
+
+CREATE TABLE wtc_trainees_details (
+    application_id VARCHAR(255) PRIMARY KEY,
+    ticket_id VARCHAR(100) UNIQUE,  
+    trainee_description VARCHAR(255),
+    unit_custodian_otherdetails VARCHAR(255),
+    training_period VARCHAR(255),
+    training_description_days JSONB,
+    remarks VARCHAR(255),
+    status VARCHAR(20) DEFAULT 'pending',
+    CONSTRAINT fk_application_id FOREIGN KEY (application_id)
+        REFERENCES registration(application_id)
+);
+
+
+CREATE TABLE trainees_details (
+    trainee_description VARCHAR(255) PRIMARY KEY,
+    unit_custodian_otherdetail TEXT[],
+    training_period TEXT[],
+    remarks VARCHAR(255)
+);
+
+ALTER TABLE wtc_trainees_details DROP COLUMN batch;
+
+UPDATE registration SET start_date = '2025-02-21' WHERE ticket_id = 'ticket_id74256a';
+
+UPDATE registration SET end_date = '2025-08-21' WHERE ticket_id = 'ticket_id74256a';

@@ -1,0 +1,14 @@
+# Node.js
+node_modules/
+.env
+dist/
+build/
+.cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

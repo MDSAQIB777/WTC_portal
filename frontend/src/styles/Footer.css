@@ -1,0 +1,16 @@
+/* Footer.css */
+.footer-root {
+  background: linear-gradient(90deg, #212121 0%, #424242 100%);
+  color: #fff;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  margin-top: 64px;
+}
+.footer-root .MuiButton-root {
+  color: #fff;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.footer-root .MuiButton-root:hover {
+  opacity: 1;
+}

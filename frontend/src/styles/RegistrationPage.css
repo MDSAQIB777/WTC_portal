@@ -1,0 +1,89 @@
+/* CoursePage.css - Styles for CoursePage and its components */
+
+.container-course {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.paper-course {
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid var(--mui-palette-divider, #e0e0e0);
+}
+
+.centered-box {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.stepper-course {
+  margin-bottom: 32px;
+}
+
+.icon-large {
+  font-size: 40px !important;
+  color: var(--mui-palette-primary-main, #1976d2);
+  margin-bottom: 16px;
+}
+
+.heading-main {
+  font-weight: 600 !important;
+  color: var(--mui-palette-primary-main, #1976d2);
+}
+
+.card-section {
+  margin-bottom: 24px;
+}
+
+.card-content-section {
+  padding-bottom: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title .MuiSvgIcon-root {
+  margin-right: 8px;
+  color: var(--mui-palette-primary-main, #1976d2);
+}
+
+
+.divider-section {
+  margin-bottom: 32px;
+}
+
+/* Add spacing above first row of fields in each section to prevent overlap with divider */
+.card-content-section > .MuiGrid-container {
+  margin-top: 8px;
+}
+
+.submit-btn-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.submit-btn {
+  padding-left: 48px !important;
+  padding-right: 48px !important;
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+  border-radius: 16px !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .paper-course {
+    padding: 16px;
+  }
+  .container-course {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
