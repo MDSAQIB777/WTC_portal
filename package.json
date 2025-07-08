@@ -1,0 +1,14 @@
+{
+  "name": "wtc_details",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start-all": "concurrently \"npm start --prefix frontend\" \"npm run dev --prefix backend\""
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

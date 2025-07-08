@@ -282,26 +282,26 @@ export default function FilterPage() {
                 <FormControl fullWidth size="small">
                   <InputLabel>Trainee Description</InputLabel>
                   <Select
-                    value={filters.trainee_description || ''}
-                    label="Trainee Description"
-                    onChange={(e) => handleFilterChange('trainee_description', e.target.value)}
-                  >
-                    <MenuItem value="">Select Trainee Description</MenuItem>
-                    <MenuItem value="CG Apprentice Technician III">CG Apprentice Technician III</MenuItem>
-                    <MenuItem value="RRB Apprentice Technician III">RRB Apprentice Technician III</MenuItem>
-                    <MenuItem value="RRC Assistant Workshop">RRC Assistant Workshop</MenuItem>
-                    <MenuItem value="CG Assistant Workshop">CG Assistant Workshop</MenuItem>
-                    <MenuItem value="GDCE App. Tech. III">GDCE App. Tech. III</MenuItem>
-                    <MenuItem value="Refresher Course for Welders">Refresher Course for Welders</MenuItem>
-                    <MenuItem value="Refresher Course for Artisans">Refresher Course for Artisans</MenuItem>
-                    <MenuItem value="Special Course on MIG/MAG Welding & Air Plasma Cutting">Special Course on MIG/MAG Welding & Air Plasma Cutting</MenuItem>
-                    <MenuItem value="Basic Welding Training for Beginners">Basic Welding Training for Beginners</MenuItem>
-                    <MenuItem value="Pre-selection Coaching for JE Selection">Pre-selection Coaching for JE Selection</MenuItem>
-                    <MenuItem value="RRC Act Apprentice 1961">RRC Act Apprentice 1961</MenuItem>
-                    <MenuItem value="Act Junior Apprentices">Act Junior Apprentices</MenuItem>
-                    <MenuItem value="Rail Kaushal Vikas Yojana">Rail Kaushal Vikas Yojana</MenuItem>
-                    <MenuItem value="Summer Vocation Training">Summer Vocation Training</MenuItem>
-                  </Select>
+                      label="trainee_description"
+                      value={filters.trainee_description || ''}
+                      onChange={(e) => handleFilterChange("trainee_description", e.target.value)}
+                    >
+                      <MenuItem value="">Select Trainee Description</MenuItem>
+                      <MenuItem value="CG Apprentice Technician III">CG Apprentice Technician III</MenuItem>
+                      <MenuItem value="RRB Apprentice Technician III">RRB Apprentice Technician III</MenuItem>
+                      <MenuItem value="RRC Assistant Workshop">RRC Assistant Workshop</MenuItem>
+                      <MenuItem value="CG Assistant Workshop">CG Assistant Workshop</MenuItem>
+                      <MenuItem value="GDCE App. Tech. III">GDCE App. Tech. III</MenuItem>
+                      <MenuItem value="Refresher Course for Welders">Refresher Course for Welders</MenuItem>
+                      <MenuItem value="Refresher Course for Artisans">Refresher Course for Artisans</MenuItem>
+                      <MenuItem value="Special Course on MIG/MAG Welding & Air Plasma Cutting">Special Course on MIG/MAG Welding & Air Plasma Cutting</MenuItem>
+                      <MenuItem value="Basic Welding Training for Beginners">Basic Welding Training for Beginners</MenuItem>
+                      <MenuItem value="Pre-selection Coaching for JE Selection">Pre-selection Coaching for JE Selection</MenuItem>
+                      <MenuItem value="RRC Act Apprentice 1961">RRC Act Apprentice 1961</MenuItem>
+                      <MenuItem value="Act Junior Apprentices">Act Junior Apprentices</MenuItem>
+                      <MenuItem value="Rail Kaushal Vikas Yojana">Rail Kaushal Vikas Yojana</MenuItem>
+                      <MenuItem value="Summer Vocation training">Summer Vocation Training</MenuItem>
+                    </Select>
                 </FormControl>
                 <FormControl fullWidth size="small">
                   <InputLabel>Training Period</InputLabel>
@@ -333,11 +333,11 @@ export default function FilterPage() {
                     onChange={(e) => handleFilterChange('remarks', e.target.value)}
                   >
                     <MenuItem value="">Select Remarks</MenuItem>
-                    <MenuItem value="Induction Courses (Railway)">Induction Courses (Railway)</MenuItem>
-                    <MenuItem value="Promotional Course (Railway)">Promotional Course (Railway)</MenuItem>
-                    <MenuItem value="Refresher Course (Railway)">Refresher Course (Railway)</MenuItem>
-                    <MenuItem value="Special Course (Railway)">Special Course (Railway)</MenuItem>
-                    <MenuItem value="Other Courses (Other than Railway)">Other Courses (Other than Railway)</MenuItem>
+                    <MenuItem value="Induction Courses(Railway)">Induction Courses (Railway)</MenuItem>
+                    <MenuItem value="Promotional Course(Railway)">Promotional Course (Railway)</MenuItem>
+                    <MenuItem value="Refresher Course(Railway)">Refresher Course (Railway)</MenuItem>
+                    <MenuItem value="Special Course(Railway)">Special Course (Railway)</MenuItem>
+                    <MenuItem value="Other Courses(Other than Railway)">Other Courses (Other than Railway)</MenuItem>
                   </Select>
                 </FormControl>
               </Stack>
