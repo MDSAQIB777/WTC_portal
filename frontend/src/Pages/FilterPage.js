@@ -177,7 +177,7 @@ export default function FilterPage() {
         validation = validateDateRange(value, otherDateValue);
       } else if (key === 'to_date' && otherDateValue) {
         validation = validateDateRange(otherDateValue, value);
-      }
+      } 
       
       if (!validation.isValid) {
         setError(validation.error);
