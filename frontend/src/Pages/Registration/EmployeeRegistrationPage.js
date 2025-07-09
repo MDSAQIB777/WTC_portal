@@ -427,7 +427,6 @@ export default function EmployeeRegistrationPage() {
                     value={formData.employee_number}
                     onChange={handleChange}
                     variant="outlined"
-                    required
                     placeholder="Enter Employee/PF Number"
                   />
                 </Grid>

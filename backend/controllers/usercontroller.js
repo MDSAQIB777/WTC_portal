@@ -48,7 +48,6 @@ export const registerStudent = async (req, res) => {
       !dob ||
       !date_of_appointment ||
       !category ||
-      !employee_number ||
       !nationality ||
       !mode_of_appointment
     ) {
