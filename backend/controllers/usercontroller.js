@@ -153,3 +153,38 @@ export const contactDetails = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+export const getUserByTicketId = async (req, res) => {
+  const {ticket_id , employee_number} = req.query;
+  console.log("Ticket ID:", ticket_id);
+  console.log("Employee Number:", employee_number);
+  if (!ticket_id && !employee_number) {
+    return res.status(400).json({ message: "Ticket ID or Employee Number is required" });
+  }
+
+  try {
+    let query = `SELECT * FROM wtc_trainees_details w JOIN registration r 
+    ON w.application_id = r.application_id`
+
+    let values = []
+    if(ticket_id) {
+      query += ` WHERE w.ticket_id = $1`;
+      values.push(ticket_id);
+    }
+
+    else if(employee_number) {
+      query += ` WHERE r.employee_number = $1`;
+      values.push(employee_number);
+    }
+
+    const result =  await client.query(query, values);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.status(200).json(result.rows[0]);
+  }catch (error) {
+    console.error("Error fetching user:", error);
+    return res.status(500).json({ error: error.message });
+  }
+}
