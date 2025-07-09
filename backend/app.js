@@ -6,10 +6,12 @@ dotenv.config();
 import express from "express";
 import cors from 'cors';
 import cookieParser from 'cookie-parser'; 
+import {fileURLToPath} from 'url'
 /*Importing of Routes form ./routes */
 import userRoutes from './routes/user.js';
 import traineeRoutes from './routes/trainee.js'
 import { updateStatuses } from './services/Status.js';
+import path from 'path';
 
 /*Setting of express */
 const app = express();
@@ -17,10 +19,20 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(cors());
 
+//Used for image serving
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+
 /*Function for automatically of status of trainee once server starts (pending,completed ongoing) */
 (async () => {
   await updateStatuses();  
 })();
+
+//Serve student photo during id or certificate generation
+app.use('/students_images' , 
+  express.static(path.join(__dirname , 'students_images'))
+)
 //Define static routes
 app.use('/users', userRoutes);
 app.use('/trainee',traineeRoutes);
