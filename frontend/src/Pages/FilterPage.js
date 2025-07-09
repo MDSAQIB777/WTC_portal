@@ -138,12 +138,14 @@ export default function FilterPage() {
     let batchFilter = '';
     if (batchType === 'calendar') {
       batchFilter = `${startYear}-${endYear}`;
+      await handleFilterChange('Cyear', batchFilter);
+      console.log(batchFilter);
     } else if (batchType === 'financial') {
       // Financial year format: single year (e.g., 2023 = Apr 2023 to Mar 2024)
-      batchFilter = `${startYear}-${parseInt(startYear) + 1}`;
+      batchFilter = `${startYear}`;
+      await handleFilterChange('Fyear', batchFilter);
+      console.log(batchFilter);
     }
-
-    await handleFilterChange('batch', batchFilter);
   }, [batchType, startYear, endYear, validateYearRange, handleFilterChange]);
 
   // Resets all filters and clears results

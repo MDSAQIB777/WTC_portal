@@ -76,7 +76,7 @@ export const updateTraineeStatus = async(req, res)=>{
 export const filterTrainee = async(req,res)=>{
     try{
       const{name, email, phone_no, trainee_description, unit_custodian_otherDetails, training_period, batch,
-        remarks, from_date, to_date, status, ticket_id
+        remarks, Fyear, Cyear, status, ticket_id
       }=req.query;
 
       let query = `
@@ -86,7 +86,20 @@ export const filterTrainee = async(req,res)=>{
       FROM registration r JOIN wtc_trainees_details w ON r.application_id = w.application_id
       WHERE 1=1
       `;
-
+      let from_date=null;
+      let to_date=null;
+      if(Fyear){
+        from_date=`${Fyear}-04-01`;
+        to_date=`${Number(Fyear)+1}-03-31`;
+      }
+      if(Cyear){
+        // Cyear=2020-2021
+        let cy=Cyear.split('-');
+        from_date=`${cy[0]}-01-01`;
+        to_date=`${cy[1]}-12-31`;
+      }
+      // console.log(from_date);
+      // console.log(to_date);
       const params = [];
 
       //Apply filters only if values are present
