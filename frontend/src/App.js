@@ -10,6 +10,12 @@ import LandingPage from './Pages/LandingPage';
 import RegistrationPage from './Pages/Registration/EmployeeRegistrationPage';
 import FilterPage from './Pages/FilterPage';
 import CoursePage from './Pages/Registration/CoursePage';
+import CertificateLandingPage from './Pages/CertificateLandingPage';
+import CertificateCompletionPage from './Pages/CertificateCompletionPage';
+import AboutPage from './Pages/AboutPage';
+// import TestTemplatePage from './Pages/TestTemplate'; 
+import CompletionCertificatePage from './Pages/CertificateCompletionPage';
+
 
 
 
@@ -66,6 +72,8 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
         onHome={() => navigate('/')}
         onRegister={() => navigate('/register')}
         onFilter={() => navigate('/filter')}
+        onCertificate={() => navigate('/certificatelandingpage')}
+        onAbout={() => navigate('/about')}
         darkMode={darkMode}
         onToggleDarkMode={handleToggleDarkMode}
       />
@@ -74,6 +82,16 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/filter" element={<FilterPage />} />
         <Route path="/course-info" element={<CoursePage />} />
+        <Route path="/certificatelandingpage" element={<CertificateLandingPage />} />
+        <Route path="/certificate" element={<CertificateCompletionPage />} />
+        <Route path="/about" element={<AboutPage />} />
+
+         {/* ✅ Certificate Sub-Routes */}
+        {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
+        {/* <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> */}
+        <Route path="/generate/completion" element={<CompletionCertificatePage />} />
+        {/* <Route path="/generate/appreciation" element={<AppreciationPage />} /> */}
+         {/* <Route path="/generate/appreciation" element={<AppreciationPage />} /> */}
       </Routes>
       <Footer />
     </>

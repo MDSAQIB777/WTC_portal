@@ -1,0 +1,153 @@
+/* src/styles/AboutPage.css */  /* AboutPage   By -Muklendra Pratap Rao */
+
+.about-page {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(to right, #f9f9f9, #f1f8ff);
+  min-height: 100vh;
+}
+
+.about-title {
+  font-size: 38px;
+  color: #004ba0;
+  font-weight: bold;
+  margin-bottom: 10px;
+  animation: fadeInDown 1s ease;
+}
+
+.about-subtitle {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  animation: fadeIn 2s ease;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding: 0 40px;
+  justify-items: center;
+  animation: fadeInUp 1.5s ease;
+}
+
+@media (max-width: 992px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row for tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: repeat(1, 1fr); /* 1 card per row for mobile */
+  }
+}
+
+.team-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 28px rgba(0, 75, 160, 0.2);
+}
+
+.team-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #004ba0;
+}
+
+.team-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.team-role {
+  font-size: 16px;
+  color: #666;
+}
+
+.frontend::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: #1e88e5;
+}
+
+.backend::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: #43a047;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.about-page {
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f0f4f8, #ffffff);
+  min-height: 100vh;
+  position: relative;
+}
+
+.team-signature {
+  position: absolute;
+  right: 40px;
+  font-weight: bold;
+  color: #004ba0;
+  text-align: right;
+  animation: fadeIn 2s ease-in;
+}
+
+.team-signature span {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

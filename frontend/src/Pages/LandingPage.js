@@ -12,7 +12,7 @@ export default function LandingPage({ onRegister }) {
       <Container maxWidth="lg" sx={{ py: 8, position: 'relative', zIndex: 1 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
           <Typography variant="h2" component="h1" fontWeight="bold" color="text.primary" gutterBottom>
-            Welcome to Indian Railways Registration
+            Welcome to Workshop Training Center 
           </Typography>
           <Typography variant="h5" color="text.secondary" sx={{ maxWidth: 800, mx: 'auto' }}>
             A modern portal for securely collecting employee data. Get started by clicking below.
