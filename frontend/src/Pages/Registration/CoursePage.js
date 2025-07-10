@@ -58,7 +58,7 @@ import {
 import {
   Person as PersonIcon,
   School as SchoolIcon,
-  Business as BusinessIcon
+  // Business as BusinessIcon
 } from '@mui/icons-material';
 
 export default function CoursePage() {
@@ -104,7 +104,7 @@ export default function CoursePage() {
     "RRC Act Apprentice 1961",
     "Act Junior Apprentices",
     "Rail Kaushal Vikas Yojana",
-    "Summer Vocation Training"
+    "Summer Vocation training"
   ];
 
   const designationOptions = [

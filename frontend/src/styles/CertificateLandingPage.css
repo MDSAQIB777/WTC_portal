@@ -1,0 +1,58 @@
+/* src/styles/CertificateLandingPage.css */   /* Certificate Landing Page  By -Muklendra Pratap Rao */
+
+.cert-landing-container {
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(to bottom right, #f0f4ff, #dceeff);
+  min-height: 100vh;
+}
+
+.cert-title {
+  font-size: 2.5rem;
+  color: #003366;
+  font-weight: bold;
+}
+
+.cert-subtitle {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+.cert-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cert-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.cert-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #004ba0;
+}
+
+.cert-desc {
+  font-size: 14px;
+  color: #444;
+  margin-top: 8px;
+}

@@ -9,6 +9,7 @@ export default function Navbar({
   onFilter, 
   onRegister, 
   onCertificate, 
+  onAbout,
   showRegister = true, 
   darkMode, 
   onToggleDarkMode 
@@ -52,6 +53,16 @@ export default function Navbar({
         >
           CERTIFICATE
         </Button>
+
+        <Button
+          color="inherit"
+          startIcon={<WorkspacePremium />}
+          sx={{ ml: 2 }}
+          aria-label="Certificate"
+          onClick={onAbout}
+        >
+          ABOUT
+        </Button>
         
         {showRegister && (
           <Button 
@@ -70,10 +81,6 @@ export default function Navbar({
             {darkMode ? <DarkMode /> : <LightMode />}
           </IconButton>
         </Tooltip>
-        
-        <IconButton color="inherit" sx={{ ml: 2 }}>
-          <AccountCircle />
-        </IconButton>
       </Toolbar>
     </AppBar>
   );

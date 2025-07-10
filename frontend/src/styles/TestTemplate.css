@@ -1,0 +1,191 @@
+/* Test Template   By -Muklendra Pratap Rao */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap');
+
+.test-template-layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  align-items: flex-start;
+}
+
+/* ==== Left Form ==== */
+.form-section {
+  width: 30%;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  height: fit-content;
+}
+
+.form-section h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+.form-section button {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ==== Ticket Fetch Row ==== */
+.ticket-fetch .ticket-row {
+  display: flex;
+  gap: 10px;
+}
+
+.ticket-fetch input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 15px;
+  height: 40px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+.ticket-fetch input::placeholder {
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+  opacity: 1;
+}
+
+.ticket-fetch button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* General placeholder style for all inputs */
+input::placeholder {
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+  opacity: 1;
+}
+
+/* ==== Right Template Preview ==== */
+.test-template {
+  width: 70%;
+  background: white;
+  padding: 40px;
+  border: 1px solid #333;
+}
+
+.title {
+  font-size: 22px;
+  text-decoration: underline;
+  margin-bottom: 20px;
+}
+
+.center {
+  font-size: 30px;
+  text-align: center;
+}
+
+.template-meta {
+  font-size: 20px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.template-address {
+  font-size: 20px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.subject-line {
+  font-size: 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.subject {
+  font-weight: bold;
+  
+}
+
+.subject-sub {
+  font-weight: normal;
+}
+
+
+
+.template-body {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.template-table {
+  font-size: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.template-table th,
+.template-table td {
+  border: 1px solid black;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.template-signature {
+  text-align: right;
+  margin-top: 50px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.template-signature .temp-direct {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+
+
