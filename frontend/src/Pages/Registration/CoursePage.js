@@ -8,10 +8,6 @@
    - CourseForm.js uses `application_id` from location.state
    - Different localStorage keys and state managemen
 
-4. **VALIDATION LOGIC**:
-   - Different required fields in both components
-   - CoursePage.js validates more fields than CourseForm.js actually uses
-
 5. **API INTEGRATION**:
    - CourseForm.js has proper API calls to fetch dependent data
    - CoursePage.js lacks this dynamic data fetching
