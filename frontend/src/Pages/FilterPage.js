@@ -1,5 +1,8 @@
 import React, { useState, useCallback } from 'react';
 import axios from 'axios';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable'; // ✅ Correct import
+
 import {
   Box,
   Paper,
@@ -43,7 +46,7 @@ export default function FilterPage() {
   const [filters, setFilters] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  
+
   // Batch filter specific states
   const [batchType, setBatchType] = useState(''); // 'calendar' or 'financial'
   const [startYear, setStartYear] = useState('');
@@ -57,10 +60,10 @@ export default function FilterPage() {
   const handleFilterChange = useCallback(async (key, value) => {
     const updatedFilters = { ...filters, [key]: value };
     setFilters(updatedFilters);
-    
+
     setLoading(true);
     setError('');
-    
+
     try {
       const response = await axios.get('http://localhost:5000/trainee/filter-trainees', {
         params: updatedFilters
@@ -78,24 +81,24 @@ export default function FilterPage() {
   // Validates year range and format - returns validation result without setting state
   const validateYearRange = useCallback((start, end) => {
     if (!start && !end) return { isValid: true, error: '' };
-    
+
     const startYear = parseInt(start);
     const endYear = parseInt(end);
-    
+
     // Check if years are valid numbers
     if (start && (isNaN(startYear) || startYear < 1900 || startYear > currentYear + 50)) {
       return { isValid: false, error: `Start year must be between 1900 and ${currentYear + 50}` };
     }
-    
+
     if (end && (isNaN(endYear) || endYear < 1900 || endYear > currentYear + 50)) {
       return { isValid: false, error: `End year must be between 1900 and ${currentYear + 50}` };
     }
-    
+
     // Check if end year is greater than or equal to start year
     if (start && end && endYear < startYear) {
       return { isValid: false, error: 'End year must be greater than or equal to start year' };
     }
-    
+
     return { isValid: true, error: '' };
   }, [currentYear]);
 
@@ -117,8 +120,8 @@ export default function FilterPage() {
   const handleBatchFilter = useCallback(async () => {
     // Validation based on batch type
     if (!batchType || !startYear) {
-      setYearError(batchType === 'financial' 
-        ? 'Please select batch type and financial year' 
+      setYearError(batchType === 'financial'
+        ? 'Please select batch type and financial year'
         : 'Please select batch type and start year'
       );
       return;
@@ -138,12 +141,14 @@ export default function FilterPage() {
     let batchFilter = '';
     if (batchType === 'calendar') {
       batchFilter = `${startYear}-${endYear}`;
+      await handleFilterChange('Cyear', batchFilter);
+      console.log(batchFilter);
     } else if (batchType === 'financial') {
       // Financial year format: single year (e.g., 2023 = Apr 2023 to Mar 2024)
-      batchFilter = `${startYear}-${parseInt(startYear) + 1}`;
+      batchFilter = `${startYear}`;
+      await handleFilterChange('Fyear', batchFilter);
+      console.log(batchFilter);
     }
-
-    await handleFilterChange('batch', batchFilter);
   }, [batchType, startYear, endYear, validateYearRange, handleFilterChange]);
 
   // Resets all filters and clears results
@@ -170,15 +175,15 @@ export default function FilterPage() {
     if (key === 'from_date' || key === 'to_date') {
       const otherDateKey = key === 'from_date' ? 'to_date' : 'from_date';
       const otherDateValue = filters[otherDateKey];
-      
+
       let validation = { isValid: true, error: '' };
-      
+
       if (key === 'from_date' && otherDateValue) {
         validation = validateDateRange(value, otherDateValue);
       } else if (key === 'to_date' && otherDateValue) {
         validation = validateDateRange(otherDateValue, value);
       }
-      
+
       if (!validation.isValid) {
         setError(validation.error);
         return;
@@ -186,9 +191,48 @@ export default function FilterPage() {
         setError('');
       }
     }
-    
+
     handleFilterChange(key, value);
   }, [filters, validateDateRange, handleFilterChange]);
+
+  const exportToPDF = () => {
+    if (!sampleData.length) return;
+
+    const doc = new jsPDF();
+
+    const tableColumn = [
+      'Ticket ID',
+      'Start Date',
+      'End Date',
+      'Status',
+      'Trainee Description',
+      'Remarks',
+      'Unit',
+      'Training Period'
+    ];
+
+    const tableRows = sampleData.map(item => [
+      item.ticket_id,
+      item.date_of_appointment?.split('T')[0] || item.start_date?.split('T')[0] || '',
+      item.end_date?.split('T')[0] || '',
+      item.status || '',
+      item.trainee_description || '',
+      item.remarks || '',
+      item.unit_custodian_otherDetails || item.unit_custodian_otherdetails || '',
+      item.training_period || ''
+    ]);
+
+    autoTable(doc, {
+      head: [tableColumn],
+      body: tableRows,
+      startY: 20,
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [22, 160, 133] },
+    });
+
+    doc.save('filtered_results.pdf');
+  };
+
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default', flexDirection: { xs: 'column', md: 'row' } }}>
@@ -226,7 +270,7 @@ export default function FilterPage() {
         <Stack spacing={3}>
           <Accordion defaultExpanded>
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>Basic Filters</Typography>
+              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>By Ticket ID</Typography>
             </AccordionSummary>
             <AccordionDetails>
               <Stack spacing={2}>
@@ -237,24 +281,6 @@ export default function FilterPage() {
                   onChange={(e) => handleFilterChange('ticket_id', e.target.value)}
                   size="small"
                   placeholder="Enter Ticket ID"
-                />
-                <TextField
-                  fullWidth
-                  label="Start Date"
-                  type="date"
-                  value={filters.from_date || ''}
-                  onChange={(e) => handleDateFilter('from_date', e.target.value)}
-                  size="small"
-                  InputLabelProps={{ shrink: true }}
-                />
-                <TextField
-                  fullWidth
-                  label="End Date"
-                  type="date"
-                  value={filters.to_date || ''}
-                  onChange={(e) => handleDateFilter('to_date', e.target.value)}
-                  size="small"
-                  InputLabelProps={{ shrink: true }}
                 />
               </Stack>
             </AccordionDetails>
@@ -282,26 +308,26 @@ export default function FilterPage() {
                 <FormControl fullWidth size="small">
                   <InputLabel>Trainee Description</InputLabel>
                   <Select
-                      label="trainee_description"
-                      value={filters.trainee_description || ''}
-                      onChange={(e) => handleFilterChange("trainee_description", e.target.value)}
-                    >
-                      <MenuItem value="">Select Trainee Description</MenuItem>
-                      <MenuItem value="CG Apprentice Technician III">CG Apprentice Technician III</MenuItem>
-                      <MenuItem value="RRB Apprentice Technician III">RRB Apprentice Technician III</MenuItem>
-                      <MenuItem value="RRC Assistant Workshop">RRC Assistant Workshop</MenuItem>
-                      <MenuItem value="CG Assistant Workshop">CG Assistant Workshop</MenuItem>
-                      <MenuItem value="GDCE App. Tech. III">GDCE App. Tech. III</MenuItem>
-                      <MenuItem value="Refresher Course for Welders">Refresher Course for Welders</MenuItem>
-                      <MenuItem value="Refresher Course for Artisans">Refresher Course for Artisans</MenuItem>
-                      <MenuItem value="Special Course on MIG/MAG Welding & Air Plasma Cutting">Special Course on MIG/MAG Welding & Air Plasma Cutting</MenuItem>
-                      <MenuItem value="Basic Welding Training for Beginners">Basic Welding Training for Beginners</MenuItem>
-                      <MenuItem value="Pre-selection Coaching for JE Selection">Pre-selection Coaching for JE Selection</MenuItem>
-                      <MenuItem value="RRC Act Apprentice 1961">RRC Act Apprentice 1961</MenuItem>
-                      <MenuItem value="Act Junior Apprentices">Act Junior Apprentices</MenuItem>
-                      <MenuItem value="Rail Kaushal Vikas Yojana">Rail Kaushal Vikas Yojana</MenuItem>
-                      <MenuItem value="Summer Vocation training">Summer Vocation Training</MenuItem>
-                    </Select>
+                    label="trainee_description"
+                    value={filters.trainee_description || ''}
+                    onChange={(e) => handleFilterChange("trainee_description", e.target.value)}
+                  >
+                    <MenuItem value="">Select Trainee Description</MenuItem>
+                    <MenuItem value="CG Apprentice Technician III">CG Apprentice Technician III</MenuItem>
+                    <MenuItem value="RRB Apprentice Technician III">RRB Apprentice Technician III</MenuItem>
+                    <MenuItem value="RRC Assistant Workshop">RRC Assistant Workshop</MenuItem>
+                    <MenuItem value="CG Assistant Workshop">CG Assistant Workshop</MenuItem>
+                    <MenuItem value="GDCE App. Tech. III">GDCE App. Tech. III</MenuItem>
+                    <MenuItem value="Refresher Course for Welders">Refresher Course for Welders</MenuItem>
+                    <MenuItem value="Refresher Course for Artisans">Refresher Course for Artisans</MenuItem>
+                    <MenuItem value="Special Course on MIG/MAG Welding & Air Plasma Cutting">Special Course on MIG/MAG Welding & Air Plasma Cutting</MenuItem>
+                    <MenuItem value="Basic Welding Training for Beginners">Basic Welding Training for Beginners</MenuItem>
+                    <MenuItem value="Pre-selection Coaching for JE Selection">Pre-selection Coaching for JE Selection</MenuItem>
+                    <MenuItem value="RRC Act Apprentice 1961">RRC Act Apprentice 1961</MenuItem>
+                    <MenuItem value="Act Junior Apprentices">Act Junior Apprentices</MenuItem>
+                    <MenuItem value="Rail Kaushal Vikas Yojana">Rail Kaushal Vikas Yojana</MenuItem>
+                    <MenuItem value="Summer Vocation training">Summer Vocation Training</MenuItem>
+                  </Select>
                 </FormControl>
                 <FormControl fullWidth size="small">
                   <InputLabel>Training Period</InputLabel>
@@ -385,7 +411,7 @@ export default function FilterPage() {
                 <Typography variant="body2" color="text.secondary">
                   Filter students by batch year
                 </Typography>
-                
+
                 <FormControl component="fieldset" size="small">
                   <Typography variant="subtitle2" sx={{ mb: 1 }}>Batch Type</Typography>
                   <RadioGroup
@@ -399,15 +425,15 @@ export default function FilterPage() {
                     }}
                     row
                   >
-                    <FormControlLabel 
-                      value="calendar" 
-                      control={<Radio size="small" />} 
+                    <FormControlLabel
+                      value="calendar"
+                      control={<Radio size="small" />}
                       label="Calendar Year (Range)"
                       sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.875rem' } }}
                     />
-                    <FormControlLabel 
-                      value="financial" 
-                      control={<Radio size="small" />} 
+                    <FormControlLabel
+                      value="financial"
+                      control={<Radio size="small" />}
                       label="Financial Year (Single)"
                       sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.875rem' } }}
                     />
@@ -426,8 +452,8 @@ export default function FilterPage() {
                         value={startYear}
                         onChange={(e) => handleStartYearChange(e.target.value)}
                         placeholder="e.g., 2020"
-                        inputProps={{ 
-                          min: 1900, 
+                        inputProps={{
+                          min: 1900,
                           max: currentYear + 50,
                           step: 1
                         }}
@@ -444,8 +470,8 @@ export default function FilterPage() {
                         value={endYear}
                         onChange={(e) => handleEndYearChange(e.target.value)}
                         placeholder="e.g., 2024"
-                        inputProps={{ 
-                          min: 1900, 
+                        inputProps={{
+                          min: 1900,
                           max: currentYear + 50,
                           step: 1
                         }}
@@ -469,8 +495,8 @@ export default function FilterPage() {
                       setYearError(validation.error);
                     }}
                     placeholder="e.g., 2023"
-                    inputProps={{ 
-                      min: 1900, 
+                    inputProps={{
+                      min: 1900,
                       max: currentYear + 50,
                       step: 1
                     }}
@@ -490,8 +516,8 @@ export default function FilterPage() {
                   variant="contained"
                   onClick={handleBatchFilter}
                   disabled={
-                    !batchType || 
-                    !startYear || 
+                    !batchType ||
+                    !startYear ||
                     (batchType === 'calendar' && !endYear) ||
                     !!yearError
                   }
@@ -507,8 +533,8 @@ export default function FilterPage() {
                       {batchType === 'calendar' && endYear
                         ? `Calendar Year: Jan ${startYear} - Dec ${endYear}`
                         : batchType === 'financial'
-                        ? `Financial Year: Apr ${startYear} - Mar ${parseInt(startYear) + 1}`
-                        : ''
+                          ? `Financial Year: Apr ${startYear} - Mar ${parseInt(startYear) + 1}`
+                          : ''
                       }
                     </Typography>
                   </Box>
@@ -537,16 +563,9 @@ export default function FilterPage() {
                 startIcon={<DownloadIcon />}
                 sx={{ textTransform: 'none' }}
                 disabled={sampleData.length === 0}
+                onClick={exportToPDF}
               >
                 Export
-              </Button>
-              <Button
-                variant="contained"
-                startIcon={<SearchIcon />}
-                sx={{ textTransform: 'none' }}
-                disabled={loading}
-              >
-                Search
               </Button>
             </Box>
           </Box>
@@ -558,7 +577,7 @@ export default function FilterPage() {
                 Active Filters:
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                {Object.entries(filters).map(([key, value]) => 
+                {Object.entries(filters).map(([key, value]) =>
                   value && (
                     <Chip
                       key={key}
@@ -586,7 +605,6 @@ export default function FilterPage() {
                   <TableCell sx={{ fontWeight: 600, minWidth: 150 }}>Remarks</TableCell>
                   <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>Unit</TableCell>
                   <TableCell sx={{ fontWeight: 600, minWidth: 140 }}>Training Period</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 100 }}>Batch</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -605,8 +623,8 @@ export default function FilterPage() {
                     <TableRow key={index}>
                       <TableCell>{item.ticket_id}</TableCell>
                       <TableCell>
-                        {item.date_of_appointment ? item.date_of_appointment.split('T')[0] : 
-                         item.start_date ? item.start_date.split('T')[0] : ''}
+                        {item.date_of_appointment ? item.date_of_appointment.split('T')[0] :
+                          item.start_date ? item.start_date.split('T')[0] : ''}
                       </TableCell>
                       <TableCell>{item.end_date ? item.end_date.split('T')[0] : ''}</TableCell>
                       <TableCell>{item.status}</TableCell>

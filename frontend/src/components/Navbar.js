@@ -81,10 +81,6 @@ export default function Navbar({
             {darkMode ? <DarkMode /> : <LightMode />}
           </IconButton>
         </Tooltip>
-        
-        <IconButton color="inherit" sx={{ ml: 2 }}>
-          <AccountCircle />
-        </IconButton>
       </Toolbar>
     </AppBar>
   );

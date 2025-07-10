@@ -1,23 +1,50 @@
 import React from 'react';
 import '../styles/LandingPage.css';
-import { Box, Container, Typography, Paper, Button, Grid, Card, CardContent, Avatar } from '@mui/material';
+import {
+  Box,
+  Container,
+  Typography,
+  Paper,
+  Button,
+  Grid,
+  Card,
+  CardContent,
+  Avatar
+} from '@mui/material';
 import { Security, Schedule, Group } from '@mui/icons-material';
-
+import railwayWatermark from '../assets/railwaybg.jpg';
 
 export default function LandingPage({ onRegister }) {
-
   return (
-    <Box className="landing-page-root">
+    <Box sx={{ position: 'relative', minHeight: '100vh' }}>
+      {/* Watermark Layer */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundImage: `url(${railwayWatermark})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
+          backgroundSize: 'cover', // covers entire page
+          opacity: 0.1,
+          zIndex: 0
+        }}
+      />
 
+      {/* Main Content */}
       <Container maxWidth="lg" sx={{ py: 8, position: 'relative', zIndex: 1 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
           <Typography variant="h2" component="h1" fontWeight="bold" color="text.primary" gutterBottom>
-            Welcome to Workshop Training Center 
+            Welcome to Indian Railways Registration
           </Typography>
           <Typography variant="h5" color="text.secondary" sx={{ maxWidth: 800, mx: 'auto' }}>
             A modern portal for securely collecting employee data. Get started by clicking below.
           </Typography>
         </Box>
+
         <Paper elevation={8} sx={{ p: 6, mb: 6, borderRadius: 4 }}>
           <Typography variant="h6" paragraph sx={{ lineHeight: 1.8 }}>
             Indian Railways, the lifeline of the nation, is committed to embracing digital transformation to serve our employees better. This portal is designed to make employee registration efficient, transparent, and accessible from anywhere. Whether you're a new recruit or updating your records, this is the place to begin.
@@ -35,6 +62,7 @@ export default function LandingPage({ onRegister }) {
             </Button>
           </Box>
         </Paper>
+
         <Grid container spacing={4} sx={{ mb: 6 }}>
           <Grid item xs={12} md={4}>
             <Card sx={{ height: '100%', textAlign: 'center', p: 3 }}>
@@ -47,6 +75,7 @@ export default function LandingPage({ onRegister }) {
               </CardContent>
             </Card>
           </Grid>
+
           <Grid item xs={12} md={4}>
             <Card sx={{ height: '100%', textAlign: 'center', p: 3 }}>
               <Avatar sx={{ bgcolor: 'success.light', mx: 'auto', mb: 2, width: 56, height: 56 }}>
@@ -58,6 +87,7 @@ export default function LandingPage({ onRegister }) {
               </CardContent>
             </Card>
           </Grid>
+
           <Grid item xs={12} md={4}>
             <Card sx={{ height: '100%', textAlign: 'center', p: 3 }}>
               <Avatar sx={{ bgcolor: 'secondary.light', mx: 'auto', mb: 2, width: 56, height: 56 }}>
@@ -70,10 +100,12 @@ export default function LandingPage({ onRegister }) {
             </Card>
           </Grid>
         </Grid>
+
         <Paper sx={{ p: 6, bgcolor: 'background.paper', borderRadius: 4, mt: 6 }}>
           <Typography variant="h4" fontWeight="bold" textAlign="center" gutterBottom>
             Need Help?
           </Typography>
+
           <Grid container spacing={4} sx={{ mt: 2 }}>
             <Grid item xs={12} md={4}>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -84,6 +116,7 @@ export default function LandingPage({ onRegister }) {
                 </Box>
               </Box>
             </Grid>
+
             <Grid item xs={12} md={4}>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Schedule sx={{ color: 'primary.main', mr: 2 }} />
@@ -93,6 +126,7 @@ export default function LandingPage({ onRegister }) {
                 </Box>
               </Box>
             </Grid>
+
             <Grid item xs={12} md={4}>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Group sx={{ color: 'primary.main', mr: 2 }} />
