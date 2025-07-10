@@ -13,9 +13,6 @@
    - CourseForm.js: Only has traineeDescription, ticketNumber, designation, courseDuration, unitDetails, remarks
    - CoursePage.js has many fields that CourseForm.js doesn't use
 
-3. **DYNAMIC LOADING LOGIC**:
-   - CourseForm.js: Dynamically loads courseDuration, unitOptions, remarksOptions based on traineeDescription
-   - CoursePage.js: Has static hardcoded options for everything
 
 4. **VALIDATION LOGIC**:
    - Different required fields in both components
