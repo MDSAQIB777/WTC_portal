@@ -9,6 +9,7 @@ import sign1 from "../assets/sign1.png";
 import sign2 from "../assets/sign2.png";
 import man4 from "../assets/man4.jpg";
 import man5 from "../assets/man5.jpg";
+import axios from "axios";
 
 const CertificateCompletionPage = () => {
   const certRef = useRef();
@@ -28,26 +29,6 @@ const CertificateCompletionPage = () => {
 
   const [photo, setPhoto] = useState(null);
 
-  const translateTextToHindi = async (text) => {
-    try {
-      const res = await fetch("https://libretranslate.de/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          q: text,
-          source: "en",
-          target: "hi",
-          format: "text",
-        }),
-      });
-      const result = await res.json();
-      return result.translatedText;
-    } catch (err) {
-      console.error("Translation error:", err);
-      return text; // fallback to original
-    }
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setData((prevData) => ({
@@ -65,60 +46,39 @@ const CertificateCompletionPage = () => {
   };
 
   const handleFetchDetails = async () => {
-    const demoDatabase = {
-      TKT12345: {
-        serial: "DEV/5268",
-        name: "Rajat Sharma",
-        designation: "Developer",
-        staffId: "5487",
-        unit: "Dev Unit",
-        course: "Welder Refresher",
-        from: "2025-05-20",
-        to: "2025-06-30",
-        date: "2025-07-08",
-        image: man4,
-      },
-      TKT67890: {
-        serial: "DEV/9821",
-        name: "Priyansh Verma",
-        designation: "Technician",
-        staffId: "4210",
-        unit: "Signal Dept",
-        course: "Signal Repair",
-        from: "2025-06-01",
-        to: "2025-06-15",
-        date: "2025-07-01",
-        image: man5,
-      },
-    };
+    
 
-    const record = demoDatabase[ticketNo.trim()];
-    if (!record) {
-      alert("Ticket not found.");
+    try {
+      const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketNo}`);
+      const record = response.data
+      if (!record) {
+        alert("Ticket not found.");
+        return;
+      }
+      
+      setData({
+        serial: record.serial || "",
+        name: record.name || "",
+        designation: record.designation || "",
+        staffId: record.staffId || "",
+        unit: record.unit_custodian_otherdetails || "",
+        course: record.trainee_description || "",
+        from: record.date_of_appointment.split("T")[0], // Assuming date_of_appointment is in ISO format
+        to: record.end_date.split("T")[0], // Assuming end_date is in ISO format
+        date: record.date ? record.date.split("T")[0] : new Date().toISOString().split("T")[0], // Default to today if date is not available
+      });
+  
+      if (record.picture) {
+        setPhoto(`http://localhost:5000/students_images/${record.picture}`);
+      }
+    } catch (error) {
+      console.error("Error fetching details:", error);
+      alert("Failed to fetch details. Please try again.");
       return;
+      
     }
 
-    // Translate name and course
-    const [translatedName, translatedCourse] = await Promise.all([
-      translateTextToHindi(record.name),
-      translateTextToHindi(record.course),
-    ]);
 
-    setData({
-      serial: record.serial,
-      name: translatedName,
-      designation: record.designation,
-      staffId: record.staffId,
-      unit: record.unit,
-      course: translatedCourse,
-      from: record.from,
-      to: record.to,
-      date: record.date,
-    });
-
-    if (record.image) {
-      setPhoto(record.image);
-    }
   };
 
   const generatePDF = async () => {
