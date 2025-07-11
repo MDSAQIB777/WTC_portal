@@ -101,8 +101,8 @@ export default function CoursePage() {
     "Technician III",
     "Workshop Assistant",
     "Degree Student",
-    "Deploma Student",
-    "Manual"
+    "Diploma Student",
+  
   ];
 
   // ✅ Fixed: Proper application_id handling
@@ -193,10 +193,7 @@ export default function CoursePage() {
       }
     });
 
-    // Manual designation validation
-    if (formData.designation === 'Manual' && !formData.manualDesignation.trim()) {
-      newErrors.manualDesignation = 'Please enter a designation.';
-    }
+ 
 
     setErrors(newErrors);
     
