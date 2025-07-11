@@ -6,20 +6,7 @@
 1. **DATA FLOW INCONSISTENCY**:
    - CoursePage.js uses `ticket_id` from location.state
    - CourseForm.js uses `application_id` from location.state
-   - Different localStorage keys and state management
-
-2. **FORM FIELDS MISMATCH**:
-   - CoursePage.js: Has batch, designation, moduleNumber, moduleName, stream fields
-   - CourseForm.js: Only has traineeDescription, ticketNumber, designation, courseDuration, unitDetails, remarks
-   - CoursePage.js has many fields that CourseForm.js doesn't use
-
-3. **DYNAMIC LOADING LOGIC**:
-   - CourseForm.js: Dynamically loads courseDuration, unitOptions, remarksOptions based on traineeDescription
-   - CoursePage.js: Has static hardcoded options for everything
-
-4. **VALIDATION LOGIC**:
-   - Different required fields in both components
-   - CoursePage.js validates more fields than CourseForm.js actually uses
+   - Different localStorage keys and state managemen
 
 5. **API INTEGRATION**:
    - CourseForm.js has proper API calls to fetch dependent data
