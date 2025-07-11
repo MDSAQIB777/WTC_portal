@@ -117,7 +117,7 @@ export const registerStudent = async (req, res) => {
     console.error("Registration error:", error);
     return res.status(500).json({ error: error.message });
   }
-};
+}; 
 
 export const contactDetails = async (req, res) => {
   try {

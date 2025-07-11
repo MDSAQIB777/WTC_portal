@@ -76,7 +76,7 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
         onAbout={() => navigate('/about')}
         darkMode={darkMode}
         onToggleDarkMode={handleToggleDarkMode}
-      />
+      /> 
       <Routes>
         <Route path="/" element={<LandingPage onRegister={() => navigate('/register')} />} />
         <Route path="/register" element={<RegistrationPage />} />
