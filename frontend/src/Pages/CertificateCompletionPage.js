@@ -7,9 +7,8 @@ import "../styles/CertificateCompletionPage.css";
 import railwayLogo from "../assets/railway_red_logo.png";
 import sign1 from "../assets/sign1.png";
 import sign2 from "../assets/sign2.png";
-import man4 from "../assets/man4.jpg";
-import man5 from "../assets/man5.jpg";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const CertificateCompletionPage = () => {
   const certRef = useRef();
@@ -72,8 +71,22 @@ const CertificateCompletionPage = () => {
         setPhoto(`http://localhost:5000/students_images/${record.picture}`);
       }
     } catch (error) {
+       setData({
+        serial:  "",
+        name:  "",
+        designation: "",
+        staffId:  "",
+        unit: "",
+        course:"",
+        from: "",
+        to:"",
+        date:new Date().toISOString().split("T")[0], // Default to today if date is not available
+      });
+
+      setPhoto(null);
+  
       console.error("Error fetching details:", error);
-      alert("Failed to fetch details. Please try again.");
+      toast.error("Error fetching details. Please check the ticket number.");
       return;
       
     }
@@ -82,6 +95,11 @@ const CertificateCompletionPage = () => {
   };
 
   const generatePDF = async () => {
+    //Check if all fields are filled
+    if (!data.serial || !data.name || !data.designation || !data.staffId || !data.unit || !data.course || !data.from || !data.to || !data.date) {
+      toast.error("Please fill all the fields before generating the certificate.");
+      return;
+    }
     const canvas = await html2canvas(certRef.current, {
       scale: 2,
       useCORS: true,
@@ -138,7 +156,7 @@ const CertificateCompletionPage = () => {
           <input type="file" accept="image/*" onChange={handlePhotoUpload} />
         </div>
 
-        <button onClick={generatePDF}>Generate Certificate</button>
+        <button onClick={generatePDF}>Download Certificate</button>
       </div>
 
       {/* Certificate Preview */}
@@ -157,13 +175,13 @@ const CertificateCompletionPage = () => {
 
               <p><strong>क्रमांक:</strong> {data.serial}</p>
               <p>
-                प्रमाणित किया जाता है कि श्री <strong>{data.name}</strong> पद <strong>{data.designation}</strong> स्टाफ सं.{" "}
-                <strong>{data.staffId}</strong> कार्य स्थल / यूनिट <strong>{data.unit}</strong> ने इस
-                संस्थान में <strong>{data.course}</strong> कोर्स प्रशिक्षण कार्यक्रम में दिनांक{" "}
-                <strong>{data.from}</strong> से दिनांक <strong>{data.to}</strong> तक सफलतापूर्वक भाग लिया है।
+                प्रमाणित किया जाता है कि श्री <strong>{data.name === "" ? "______________" : data.name}</strong> पद <strong>{data.designation === "" ? "_____________________" : data.designation}</strong> स्टाफ सं.{" "}
+                <strong>{data.staffId === "" ? "_____" : data.staffId}</strong> कार्य स्थल / यूनिट <strong>{data.unit === "" ? "________________________" : data.unit}</strong> ने इस
+                संस्थान में <strong>{data.course === "" ? "___________________" : data.course}</strong> कोर्स प्रशिक्षण कार्यक्रम में दिनांक{" "}
+                <strong>{data.from  === "" ? "YYYY-MM-DD" : data.from}</strong> से दिनांक <strong>{data.to === "" ? "YYYY-MM-DD" : data.to}</strong> तक सफलतापूर्वक भाग लिया है।
               </p>
 
-              <p><strong>दिनांक:</strong> {data.date}</p>
+              <p><strong>दिनांक:</strong> {data.date  === "" ? "YYYY-MM-DD" : data.date}</p>
 
               <div className="signature-section">
                 <div>

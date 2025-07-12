@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { v4 as uuidv4 } from 'uuid';
-import '../../styles/RegistrationPage.css';
+import React, { useState } from "react";
+import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
+import "../../styles/RegistrationPage.css";
 import {
   Box,
   Container,
@@ -25,19 +25,20 @@ import {
   DialogContent,
   DialogActions,
   Snackbar,
-  Alert
-} from '@mui/material';
+  Alert,
+} from "@mui/material";
 import {
   Person as PersonIcon,
   Business as BusinessIcon,
-  AccountCircle as AccountCircleIcon
-} from '@mui/icons-material';
+  AccountCircle as AccountCircleIcon,
+} from "@mui/icons-material";
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function EmployeeRegistrationPage() {
   const navigate = useNavigate();
-  
+
   // Using the same field structure as RegistrationForm.js
   const [formData, setFormData] = useState({
     picture: null,
@@ -65,14 +66,45 @@ export default function EmployeeRegistrationPage() {
     severity: "error",
   });
   const [emailError, setEmailError] = useState("");
+  const [errors, setErrors] = useState({ name: "", fName: "", mName: "" });
 
   const showError = (msg) => {
     setSnack({ open: true, message: msg, severity: "error" });
   };
 
+  const validateName = (name) => {
+    const nameRegex = /^[a-zA-Z\s'-]+$/; // Allows alphabets, spaces, hyphens, and apostrophes
+    if (!name.trim()) return "Name is required";
+    if (!nameRegex.test(name.trim()))
+      return "Only alphabets, spaces, hyphens, and apostrophes allowed";
+    return "";
+  };
   const handleChange = (e) => {
     const { name, value, type } = e.target;
+    // Handle mobile number input validation
+    if (name === "phone_no") {
+      const onlyNums = value.replace(/[^0-9]/g, "");
+      setFormData({ ...formData, phone_no: onlyNums });
+      return;
+    }
 
+    // Validate name field
+    if (name === "name") {
+      const errorMsg = validateName(value);
+      setErrors({ ...errors, name: errorMsg });
+    }
+
+    //Validate father's name field
+    if (name === "father_name") {
+      const errorMsg = validateName(value);
+      setErrors({ ...errors, fName: errorMsg });
+    }
+
+    //Validate mother's name field
+    if (name === "mother_name") {
+      const errorMsg = validateName(value);
+      setErrors({ ...errors, mName: errorMsg });
+    }
     if (type === "file") {
       const file = e.target.files[0];
       if (!file) return;
@@ -115,7 +147,7 @@ export default function EmployeeRegistrationPage() {
       (age === 18 && monthDiff < 0) ||
       (age === 18 && monthDiff === 0 && dayDiff < 0)
     ) {
-      showError("You must be at least 18 years old.");
+      toast.error("You must be at least 18 years old.");
       return false;
     }
 
@@ -128,7 +160,9 @@ export default function EmployeeRegistrationPage() {
 
     if (!validateForm()) return;
 
-    const generatedId = `application_${uuidv4().replace(/-/g, "").substring(0, 6)}`;
+    const generatedId = `application_${uuidv4()
+      .replace(/-/g, "")
+      .substring(0, 6)}`;
     setApplicationId(generatedId);
 
     const formPayload = new FormData();
@@ -148,10 +182,14 @@ export default function EmployeeRegistrationPage() {
 
       if (response.status === 200 || response.status === 201) {
         setOpenDialog(true);
+        toast.success(
+          "Registration successful! Application ID: " + generatedId
+        );
       }
     } catch (error) {
       const msg = error?.response?.data?.message || "Submission error.";
-      showError(msg);
+      console.error("Registration error:", error);
+      toast.error(error?.response?.data?.message || "Something went wrong");
     }
   };
 
@@ -177,9 +215,35 @@ export default function EmployeeRegistrationPage() {
     navigate("/course-info", { state: { application_id: applicationId } });
   };
 
-  const handleDialogClose = () => {
-    setOpenDialog(false);
-    navigate("/register");
+  const handleDialogClose = async () => {
+    try {
+      const response = await axios.delete(
+        `http://localhost:5000/users/deleteUser?application_id=${applicationId}`
+      );
+      if (response.status === 200) {
+        setOpenDialog(false);
+        setApplicationId(null);
+        setFormData({
+          picture: null,
+          name: "",
+          father_name: "",
+          mother_name: "",
+          email: "",
+          phone_no: "",
+          employee_number: "",
+          nationality: "",
+          category: "",
+          blood_group: "",
+          marital_status: "",
+          dob: "",
+          date_of_appointment: "",
+          mode_of_appointment: "",
+        });
+      }
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      toast.error("Error deleting user. Please try again.");
+    }
   };
 
   return (
@@ -202,42 +266,78 @@ export default function EmployeeRegistrationPage() {
             Supervisor Training Center - Indian Railways
           </Typography>
         </Box>
-        
+
         <form onSubmit={handleSubmit}>
           {/* Upload Photo Section at the top, centered */}
           <Box className="submit-btn-box" style={{ marginBottom: 32 }}>
-            <Card variant="outlined" style={{ padding: 24, borderRadius: 16, maxWidth: 350, width: '100%' }}>
+            <Card
+              variant="outlined"
+              style={{
+                padding: 24,
+                borderRadius: 16,
+                maxWidth: 350,
+                width: "100%",
+              }}
+            >
               <CardContent>
-                <Box style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Box
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                  }}
+                >
                   <Box>
                     {previewUrl ? (
                       <img
                         src={previewUrl}
                         alt="Profile Preview"
-                        style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: '50%', background: '#eee', marginBottom: 16 }}
+                        style={{
+                          width: 120,
+                          height: 120,
+                          objectFit: "cover",
+                          borderRadius: "50%",
+                          background: "#eee",
+                          marginBottom: 16,
+                        }}
                       />
                     ) : (
-                      <AccountCircleIcon sx={{ fontSize: 120, color: 'grey.400', mb: 2, background: '#eee', borderRadius: '50%' }} />
+                      <AccountCircleIcon
+                        sx={{
+                          fontSize: 120,
+                          color: "grey.400",
+                          mb: 2,
+                          background: "#eee",
+                          borderRadius: "50%",
+                        }}
+                      />
                     )}
                   </Box>
                   <input
                     accept="image/jpeg,image/jpg"
-                    style={{ display: 'none' }}
+                    style={{ display: "none" }}
                     id="profile-upload-input"
                     type="file"
                     name="picture"
                     onChange={handleChange}
                   />
                   <label htmlFor="profile-upload-input">
-                    <Button
-                      variant="contained"
-                      component="span"
-                      sx={{ mb: 1 }}
-                    >
-                      Upload Photo <Typography component="span" color="error" sx={{ ml: 0.5 }}>*</Typography>
+                    <Button variant="contained" component="span" sx={{ mb: 1 }}>
+                      Upload Photo{" "}
+                      <Typography
+                        component="span"
+                        color="error"
+                        sx={{ ml: 0.5 }}
+                      >
+                        *
+                      </Typography>
                     </Button>
                   </label>
-                  <Typography variant="caption" color="text.secondary" display="block">
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    display="block"
+                  >
                     JPG, JPEG up to 1MB
                   </Typography>
                 </Box>
@@ -266,6 +366,8 @@ export default function EmployeeRegistrationPage() {
                     variant="outlined"
                     required
                     placeholder="Full Name"
+                    error={!!errors.name}
+                    helperText={errors.name}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
@@ -278,6 +380,8 @@ export default function EmployeeRegistrationPage() {
                     variant="outlined"
                     required
                     placeholder="Father's Name"
+                    error={!!errors.fName}
+                    helperText={errors.fName}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
@@ -290,6 +394,8 @@ export default function EmployeeRegistrationPage() {
                     variant="outlined"
                     required
                     placeholder="Mother's Name"
+                    error={!!errors.mName}
+                    helperText={errors.mName}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
@@ -315,8 +421,12 @@ export default function EmployeeRegistrationPage() {
                     onChange={handleChange}
                     variant="outlined"
                     required
-                    type="tel"
                     placeholder="Mobile Number"
+                    inputProps={{
+                      inputMode: "numeric",
+                      pattern: "[0-9]*",
+                      maxLength: 10,
+                    }}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
@@ -468,8 +578,13 @@ export default function EmployeeRegistrationPage() {
 
           {/* Note and Submit Button */}
           <Box sx={{ mt: 3, mb: 2 }}>
-            <Typography variant="body2" color="warning.main" sx={{ fontStyle: 'italic' }}>
-              *Note: Kindly check all the details before clicking on submit registration.
+            <Typography
+              variant="body2"
+              color="warning.main"
+              sx={{ fontStyle: "italic" }}
+            >
+              *Note: Kindly check all the details before clicking on submit
+              registration.
             </Typography>
           </Box>
 

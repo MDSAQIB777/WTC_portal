@@ -15,7 +15,7 @@ import CertificateCompletionPage from './Pages/CertificateCompletionPage';
 import AboutPage from './Pages/AboutPage';
 // import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
-
+import {ToastContainer} from 'react-toastify';
 
 
 
@@ -55,6 +55,11 @@ function App() {
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
       <CssBaseline />
+      <ToastContainer
+        position="top-right"
+        pauseOnFocusLoss={false}
+        theme={darkMode ? 'dark' : 'light'}   // optional, matches current mode
+      />
       <Router>
         <AppRoutesWrapper darkMode={darkMode} setDarkMode={setDarkMode} />
       </Router>

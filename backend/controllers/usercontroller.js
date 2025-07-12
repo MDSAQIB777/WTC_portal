@@ -5,10 +5,14 @@
 /*Rename ticket_id to application_id (Sahil)*/
 /*Kindly Use date_of_appointment instead of start_date (Sahil)*/
 
+import { fileURLToPath } from "url";
 import client from "../config.js";
 import { generateTicketId } from "../services/uniqueid.js";
 import { promises as fs } from "fs";
 import path from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const parseDate = (input) => {
   if (!input || typeof input !== "string") return null;
@@ -62,6 +66,26 @@ export const registerStudent = async (req, res) => {
         .json({ message: "All fields are required except picture." });
     }
     // const application_id = generateTicketId();
+
+    //Check if the applicants age is at least 18 years at the time of appointment
+    const dobDate = new Date(dob);
+    const appointmentDate = new Date(date_of_appointment);
+    const age = appointmentDate.getFullYear() - dobDate.getFullYear();
+    const monthDiff = appointmentDate.getMonth() - dobDate.getMonth();
+    const dayDiff = appointmentDate.getDate() - dobDate.getDate();
+    if(
+      (age < 18) ||
+      (age === 18 && monthDiff < 0) ||
+      (age === 18 && monthDiff === 0 && dayDiff < 0)
+    ) {
+      // If the age is less than 18, delete the uploaded file if it exists
+      if (req.file) {
+        await fs.unlink(req.file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      }
+      return res.status(400).json({ message: "You must be at least 18 years old at the time of appointment" });
+    }
 
     let picturePath = null;
 
@@ -186,3 +210,41 @@ export const getUserByTicketId = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+//If course details are not saved then delete the user
+export const deleteUser = async (req, res) => {
+  try {
+    const {application_id} = req.query;
+    if(!application_id) {
+      return res.status(400).json({ message: "Application ID is required" });
+    }
+
+    //Check if the user exists or not
+    const checkQuery = `SELECT * FROM registration WHERE application_id = $1`;
+    const checkResult = await client.query(checkQuery, [application_id]);
+
+    if (checkResult.rows.length === 0) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    //Delete the user photo first than delete the user
+    if (checkResult.rows[0].picture) {
+      const picturePath = path.join(
+        __dirname,
+        "..",
+        "students_images",
+        checkResult.rows[0].picture
+      );
+      await fs.unlink(picturePath);
+    }
+
+    const deleteQuery = `DELETE FROM registration WHERE application_id = $1`;
+    await client.query(deleteQuery, [application_id]);
+
+    return res.status(200).json({ message: "User deleted successfully" });
+    
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    return res.status(500).json({ error: error.message });
+  }
+}
