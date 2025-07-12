@@ -18,7 +18,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
-import {ToastContainer} from 'react-toastify';
+
 
 
 
