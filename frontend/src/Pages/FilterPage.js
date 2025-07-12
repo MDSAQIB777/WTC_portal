@@ -164,39 +164,6 @@ export default function FilterPage() {
     setError('');
   }, []);
 
-  // Validate date range - returns validation result without setting state
-  const validateDateRange = useCallback((startDate, endDate) => {
-    if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
-      return { isValid: false, error: 'End date must be greater than or equal to start date' };
-    }
-    return { isValid: true, error: '' };
-  }, []);
-
-  // Enhanced date filter with validation
-  const handleDateFilter = useCallback((key, value) => {
-    if (key === 'from_date' || key === 'to_date') {
-      const otherDateKey = key === 'from_date' ? 'to_date' : 'from_date';
-      const otherDateValue = filters[otherDateKey];
-
-      let validation = { isValid: true, error: '' };
-
-      if (key === 'from_date' && otherDateValue) {
-        validation = validateDateRange(value, otherDateValue);
-      } else if (key === 'to_date' && otherDateValue) {
-        validation = validateDateRange(otherDateValue, value);
-      }
-      
-      if (!validation.isValid) {
-        setError(validation.error);
-        return;
-      } else {
-        setError('');
-      }
-    }
-
-    handleFilterChange(key, value);
-  }, [filters, validateDateRange, handleFilterChange]);
-
   const exportToPDF = () => {
     if (!sampleData.length) return;
 
@@ -339,8 +306,8 @@ export default function FilterPage() {
                     onChange={(e) => handleFilterChange('training_period', e.target.value)}
                   >
                     <MenuItem value="">Select Training Period</MenuItem>
-                    <MenuItem value="02 Y">02 yr</MenuItem>
-                    <MenuItem value="01 Y">01 yr</MenuItem>
+                    <MenuItem value="02 Y">02 Y</MenuItem>
+                    <MenuItem value="01 Y">01 Y</MenuItem>
                     <MenuItem value="06 M">06 M</MenuItem>
                     <MenuItem value="12 D">12 D</MenuItem>
                     <MenuItem value="78 D">78 D</MenuItem>
@@ -349,7 +316,6 @@ export default function FilterPage() {
                     <MenuItem value="01 W">01 W</MenuItem>
                     <MenuItem value="04 W">04 W</MenuItem>
                     <MenuItem value="21 D">21 D</MenuItem>
-                    <MenuItem value="01 Y">01 Y</MenuItem>
                     <MenuItem value="06 W">06 W</MenuItem>
                   </Select>
                 </FormControl>

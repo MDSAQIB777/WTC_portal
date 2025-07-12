@@ -7,8 +7,8 @@ import "../styles/CertificateCompletionPage.css";
 import railwayLogo from "../assets/railway_red_logo.png";
 import sign1 from "../assets/sign1.png";
 import sign2 from "../assets/sign2.png";
-import man4 from "../assets/man4.jpg";
-import man5 from "../assets/man5.jpg";
+// import man4 from "../assets/man4.jpg";
+// import man5 from "../assets/man5.jpg";
 import axios from "axios";
 
 const CertificateCompletionPage = () => {

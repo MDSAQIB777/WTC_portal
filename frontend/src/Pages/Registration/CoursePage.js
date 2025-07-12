@@ -23,6 +23,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
 import '../../styles/RegistrationPage.css';
+import { toast } from 'react-toastify';
 import {
   Box,
   Container,
@@ -212,12 +213,12 @@ export default function CoursePage() {
       try {
         const response = await axios.post('http://localhost:5000/trainee/traineedetail', payload);
         console.log('API Response:', response.data);
-        alert('Course submitted successfully!');
-        navigate('/');
+        toast.success(' Workshop Registration completed! Redirecting to Homepage....');
+        setTimeout(() => navigate('/'), 1500);
       } catch (error) {
         console.error('Submission failed:', error);
-        alert('An error occurred during submission.');
-      }
+        toast.error(`❌ Submission failed: ${error.message}`);    
+  }
     }
   };
 

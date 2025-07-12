@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppBar, Toolbar, Box, Avatar, Typography, Button, IconButton, Tooltip } from '@mui/material';
-import { Home, FilterList, AccountCircle, DarkMode, LightMode, WorkspacePremium } from '@mui/icons-material';
+import { Home, FilterList, DarkMode, LightMode, WorkspacePremium } from '@mui/icons-material';
 import railwayLogo from '../assets/railway_logo.png';
 import '../styles/Navbar.css';
 

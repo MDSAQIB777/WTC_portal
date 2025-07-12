@@ -78,7 +78,17 @@ export const filterTrainee = async(req,res)=>{
       const{name, email, phone_no, trainee_description, unit_custodian_otherDetails, training_period, batch,
         remarks, Fyear, Cyear, status, ticket_id
       }=req.query;
+         
+      const hasRealFilter = [
+        name, email, phone_no, trainee_description,
+        unit_custodian_otherDetails, training_period, remarks,
+        Fyear, Cyear, status, ticket_id
+      ].some(v => v !== undefined && String(v).trim() !== '');
 
+      if (!hasRealFilter) {
+        return res.status(200).json([]);
+      }
+      
       let query = `
       SELECT
       w.ticket_id,r.name,r.date_of_appointment, r.end_date, 
@@ -175,7 +185,7 @@ export const filterTrainee = async(req,res)=>{
 export const details = async (req, res) => {
   try {
     const { trainee_description } = req.query;
-    console.log(`Trainee description received: "${trainee_description}"`);
+    // console.log(`Trainee description received: "${trainee_description}"`);
     const retrivequery = `SELECT * FROM trainees_details WHERE TRIM(trainee_description) = TRIM($1)`;
     const result = await client.query(retrivequery, [trainee_description]);
     if (result.rowCount === 0) {
