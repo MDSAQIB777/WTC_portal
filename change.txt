@@ -1,0 +1,3 @@
+//In pgadmin run command:-
+
+UPDATE trainees_details SET training_period = ARRAY['03 M'] WHERE tainee_description = 'Rail Kaushal Vikas Yojana';

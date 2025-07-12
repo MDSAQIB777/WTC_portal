@@ -13,6 +13,9 @@ import CoursePage from './Pages/Registration/CoursePage';
 import CertificateLandingPage from './Pages/CertificateLandingPage';
 import CertificateCompletionPage from './Pages/CertificateCompletionPage';
 import AboutPage from './Pages/AboutPage';
+// ⬇️ add these two imports at the top of App.js (or Main.jsx)
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 // import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
 import {ToastContainer} from 'react-toastify';
@@ -81,7 +84,7 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
         onAbout={() => navigate('/about')}
         darkMode={darkMode}
         onToggleDarkMode={handleToggleDarkMode}
-      />
+      /> 
       <Routes>
         <Route path="/" element={<LandingPage onRegister={() => navigate('/register')} />} />
         <Route path="/register" element={<RegistrationPage />} />

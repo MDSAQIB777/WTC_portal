@@ -6,20 +6,7 @@
 1. **DATA FLOW INCONSISTENCY**:
    - CoursePage.js uses `ticket_id` from location.state
    - CourseForm.js uses `application_id` from location.state
-   - Different localStorage keys and state management
-
-2. **FORM FIELDS MISMATCH**:
-   - CoursePage.js: Has batch, designation, moduleNumber, moduleName, stream fields
-   - CourseForm.js: Only has traineeDescription, ticketNumber, designation, courseDuration, unitDetails, remarks
-   - CoursePage.js has many fields that CourseForm.js doesn't use
-
-3. **DYNAMIC LOADING LOGIC**:
-   - CourseForm.js: Dynamically loads courseDuration, unitOptions, remarksOptions based on traineeDescription
-   - CoursePage.js: Has static hardcoded options for everything
-
-4. **VALIDATION LOGIC**:
-   - Different required fields in both components
-   - CoursePage.js validates more fields than CourseForm.js actually uses
+   - Different localStorage keys and state managemen
 
 5. **API INTEGRATION**:
    - CourseForm.js has proper API calls to fetch dependent data
@@ -36,6 +23,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
 import '../../styles/RegistrationPage.css';
+import { toast } from 'react-toastify';
 import {
   Box,
   Container,
@@ -114,8 +102,8 @@ export default function CoursePage() {
     "Technician III",
     "Workshop Assistant",
     "Degree Student",
-    "Deploma Student",
-    "Manual"
+    "Diploma Student",
+  
   ];
 
   // ✅ Fixed: Proper application_id handling
@@ -206,10 +194,7 @@ export default function CoursePage() {
       }
     });
 
-    // Manual designation validation
-    if (formData.designation === 'Manual' && !formData.manualDesignation.trim()) {
-      newErrors.manualDesignation = 'Please enter a designation.';
-    }
+ 
 
     setErrors(newErrors);
     
@@ -228,12 +213,12 @@ export default function CoursePage() {
       try {
         const response = await axios.post('http://localhost:5000/trainee/traineedetail', payload);
         console.log('API Response:', response.data);
-        alert('Course submitted successfully!');
-        navigate('/');
+        toast.success(' Workshop Registration completed! Redirecting to Homepage....');
+        setTimeout(() => navigate('/'), 1500);
       } catch (error) {
         console.error('Submission failed:', error);
-        alert('An error occurred during submission.');
-      }
+        toast.error(`❌ Submission failed: ${error.message}`);    
+  }
     }
   };
 
