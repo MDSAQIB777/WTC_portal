@@ -12,6 +12,7 @@ import userRoutes from './routes/user.js';
 import traineeRoutes from './routes/trainee.js'
 import { updateStatuses } from './services/Status.js';
 import path from 'path';
+import { deleteUsersWithoutCourseDetails } from './controllers/usercontroller.js';
 
 /*Setting of express */
 const app = express();
@@ -26,7 +27,8 @@ const __dirname = path.dirname(__filename);
 
 /*Function for automatically of status of trainee once server starts (pending,completed ongoing) */
 (async () => {
-  await updateStatuses();  
+  await updateStatuses();
+  await deleteUsersWithoutCourseDetails(); 
 })();
 
 //Serve student photo during id or certificate generation

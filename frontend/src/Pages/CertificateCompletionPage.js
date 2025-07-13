@@ -100,6 +100,22 @@ const CertificateCompletionPage = () => {
       toast.error("Please fill all the fields before generating the certificate.");
       return;
     }
+    const fromDate = new Date(data.from);
+    const toDate = new Date(data.to);
+    const issueDate = new Date(data.date);
+
+    //Check end date is not after issue date
+    if (toDate > issueDate) {
+      toast.error("Training end date must be on or before the issue date.");
+      return;
+    }
+
+    //Check if date of appointment is before end date
+    if (fromDate >= toDate) {
+      toast.error("Appointment date must be before Training end date.");
+      return;
+    }
+
     const canvas = await html2canvas(certRef.current, {
       scale: 2,
       useCORS: true,
@@ -130,7 +146,7 @@ const CertificateCompletionPage = () => {
         </div>
 
         {[ 
-          { label: "क्रमांक", name: "serial" },
+          { label: "Serial No.", name: "serial" },
           { label: "Name", name: "name" },
           { label: "Designation", name: "designation" },
           { label: "Staff ID", name: "staffId" },

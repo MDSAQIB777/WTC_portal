@@ -248,3 +248,44 @@ export const deleteUser = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 }
+
+//Delete all users whose course details are not saved everyday at 12:00 AM
+export const deleteUsersWithoutCourseDetails = async () => {
+  try {
+    //First delete the user's photo if exists
+    const searchQuery = `
+      SELECT application_id, picture FROM registration 
+      WHERE application_id NOT IN (SELECT application_id FROM wtc_trainees_details)
+    `;
+    const searchResults = await client.query(searchQuery);
+
+    for(const user of searchResults.rows) {
+      if(user.picture) {
+        const picturePath = path.join(__dirname, ".." ,"students_images" , user.picture);
+        try {
+          await fs.unlink(picturePath);
+          console.log(`Deleted picture for user ${user.application_id}`);
+        } catch (err) {
+          console.error(`Error deleting picture for user ${user.application_id}:`, err);
+        }
+
+      }
+    }
+
+    //Now delete the users whose course details are not saved
+    const deleteQuery = `
+      DELETE FROM registration 
+      WHERE application_id NOT IN (SELECT application_id FROM wtc_trainees_details)
+    `;
+
+    const deleteResult = await client.query(deleteQuery);
+
+    console.log(`Deleted ${deleteResult.rowCount} users without course details.`);
+    return deleteResult.rowCount; // Return the number of deleted users
+    
+  } catch (error) {
+    console.error("Error deleting users without course details:", error);
+    throw error;
+    
+  }
+}

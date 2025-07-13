@@ -80,7 +80,8 @@ export default function EmployeeRegistrationPage() {
     return "";
   };
   const handleChange = (e) => {
-    const { name, value, type } = e.target;
+    const { name, value ,type } = e.target;
+    
     // Handle mobile number input validation
     if (name === "phone_no") {
       const onlyNums = value.replace(/[^0-9]/g, "");
@@ -90,6 +91,7 @@ export default function EmployeeRegistrationPage() {
 
     // Validate name field
     if (name === "name") {
+      
       const errorMsg = validateName(value);
       setErrors({ ...errors, name: errorMsg });
     }
@@ -169,9 +171,15 @@ export default function EmployeeRegistrationPage() {
     formPayload.append("application_id", generatedId);
     Object.entries(formData).forEach(([key, value]) => {
       if (value !== null) {
-        formPayload.append(key, value);
+        if(key === "picture") {
+          formPayload.append(key, value);
+        }else {
+          formPayload.append(key , value.trim());
+
+        }
       }
     });
+    console.log("Form Payload:", formPayload);
 
     try {
       const response = await axios.post(
