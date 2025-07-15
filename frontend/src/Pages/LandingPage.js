@@ -28,7 +28,7 @@ export default function LandingPage({ onRegister }) {
           backgroundImage: `url(${railwayWatermark})`,
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center',
-          backgroundSize: 'cover', // covers entire page
+          backgroundSize: 'cover', 
           opacity: 0.1,
           zIndex: 0
         }}

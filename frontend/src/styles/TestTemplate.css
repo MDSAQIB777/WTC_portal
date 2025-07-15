@@ -1,28 +1,36 @@
-/* Test Template   By -Muklendra Pratap Rao */
-
+/* Test Template Page  By -Muklendra Pratap Rao */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  background-color: #f5f5f5;
+}
 
 .test-template-layout {
   display: flex;
   gap: 20px;
   padding: 20px;
-  background-color: #f5f5f5;
-  font-family: 'Noto Sans Devanagari', sans-serif;
   align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 /* ==== Left Form ==== */
 .form-section {
-  width: 30%;
+  flex: 1 1 300px;
   background: #fff;
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 6px;
-  height: fit-content;
+  max-width: 400px;
 }
 
 .form-section h2 {
-  font-size: 18px;
+  font-size: 20px;
   margin-bottom: 15px;
   text-align: center;
 }
@@ -40,15 +48,13 @@
 }
 
 .form-group input {
-  width: 100%;
   padding: 10px 12px;
   font-size: 15px;
   border: 1px solid #ccc;
   border-radius: 4px;
-  box-sizing: border-box;
-  line-height: 1.4;
 }
 
+/* General button style */
 .form-section button {
   width: 100%;
   padding: 10px;
@@ -58,9 +64,19 @@
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
 }
 
-/* ==== Ticket Fetch Row ==== */
+.form-section button:hover {
+  background-color: #0056b3;
+}
+
+/* ==== Ticket Fetch ==== */
+.ticket-fetch {
+  margin-bottom: 15px;
+}
+
 .ticket-fetch .ticket-row {
   display: flex;
   gap: 10px;
@@ -68,33 +84,48 @@
 
 .ticket-fetch input {
   flex: 1;
-  padding: 10px 12px;
-  font-size: 15px;
-  height: 40px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-  line-height: 1.4;
-}
-
-.ticket-fetch input::placeholder {
-  color: #666;
-  font-size: 14px;
-  font-style: italic;
-  opacity: 1;
 }
 
 .ticket-fetch button {
   background-color: #28a745;
-  color: white;
-  border: none;
-  padding: 10px 14px;
-  font-size: 14px;
-  border-radius: 4px;
-  cursor: pointer;
 }
 
-/* General placeholder style for all inputs */
+.ticket-fetch button:hover {
+  background-color: #1e7e34;
+}
+
+/* ==== Student Entry ==== */
+.student-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.student-entry input {
+  flex: 1;
+  width:350px;
+  min-width: 120px;
+  /* padding: 8px 10px; */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.student-entry button {
+  padding: 6px 12px;
+  background-color: #007bff;
+  border: none;
+  color: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.student-entry button:hover {
+  background-color: #e0a800;
+}
+
 input::placeholder {
   color: #666;
   font-size: 14px;
@@ -102,68 +133,66 @@ input::placeholder {
   opacity: 1;
 }
 
-/* ==== Right Template Preview ==== */
+/* ==== Right Preview ==== */
 .test-template {
-  width: 70%;
+  flex: 1 1 600px;
   background: white;
   padding: 40px;
   border: 1px solid #333;
+  min-width: 600px;
+  max-width: 100%;
+}
+
+.center {
+  text-align: center;
 }
 
 .title {
-  font-size: 22px;
+  font-size: 24px;
   text-decoration: underline;
   margin-bottom: 20px;
 }
 
-.center {
-  font-size: 30px;
-  text-align: center;
-}
-
 .template-meta {
-  font-size: 20px;
+  font-size: 18px;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   font-weight: 500;
 }
 
 .template-address {
-  font-size: 20px;
+  font-size: 18px;
   margin-bottom: 20px;
   line-height: 1.6;
 }
 
+.template-address div {
+  font-weight: 500;
+}
+
 .subject-line {
-  font-size: 20px;
+  font-size: 18px;
   margin: 20px 0;
   text-align: left;
 }
 
 .subject {
   font-weight: bold;
-  
 }
-
-.subject-sub {
-  font-weight: normal;
-}
-
-
 
 .template-body {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
   margin-bottom: 20px;
   text-align: justify;
 }
 
 .template-table {
-  font-size: 20px;
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 20px;
+  font-size: 17px;
   text-align: center;
 }
 
@@ -171,13 +200,12 @@ input::placeholder {
 .template-table td {
   border: 1px solid black;
   padding: 10px;
-  font-size: 16px;
 }
 
 .template-signature {
   text-align: right;
-  margin-top: 50px;
-  font-size: 20px;
+  margin-top: 40px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.8;
 }
@@ -187,5 +215,18 @@ input::placeholder {
   margin-bottom: 5px;
 }
 
+/* Responsive fallback */
+@media (max-width: 768px) {
+  .test-template-layout {
+    flex-direction: column;
+  }
 
+  .test-template,
+  .form-section {
+    width: 100%;
+  }
+}
 
+.underlined-title {
+  text-decoration: underline;
+}

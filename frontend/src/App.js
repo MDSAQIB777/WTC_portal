@@ -13,10 +13,11 @@ import CoursePage from './Pages/Registration/CoursePage';
 import CertificateLandingPage from './Pages/CertificateLandingPage';
 import CertificateCompletionPage from './Pages/CertificateCompletionPage';
 import AboutPage from './Pages/AboutPage';
-// ⬇️ add these two imports at the top of App.js (or Main.jsx)
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-// import TestTemplatePage from './Pages/TestTemplate'; 
+
+//Import sub certificates here 
+import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
 
 
@@ -96,10 +97,10 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
 
          {/* ✅ Certificate Sub-Routes */}
         {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
-        {/* <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> */}
+         <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> 
         <Route path="/generate/completion" element={<CompletionCertificatePage />} />
         {/* <Route path="/generate/appreciation" element={<AppreciationPage />} /> */}
-         {/* <Route path="/generate/appreciation" element={<AppreciationPage />} /> */}
+         {/* <Route path="/generate/sessional" element={<SessionalPerformancePage />} /> */}
       </Routes>
       <Footer />
     </>
