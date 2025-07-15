@@ -84,6 +84,7 @@ export default function EmployeeRegistrationPage() {
     
     // Handle mobile number input validation
     if (name === "phone_no") {
+      
       const onlyNums = value.replace(/[^0-9]/g, "");
       setFormData({ ...formData, phone_no: onlyNums });
       return;
@@ -106,6 +107,14 @@ export default function EmployeeRegistrationPage() {
     if (name === "mother_name") {
       const errorMsg = validateName(value);
       setErrors({ ...errors, mName: errorMsg });
+    }
+
+    if(name === "nationality") {
+      console.log(value)
+      const lettersOnly = value.replace(/[^a-zA-Z\s]/g, '');
+      setFormData({ ...formData, [name]: lettersOnly });
+      return;
+
     }
     if (type === "file") {
       const file = e.target.files[0];
@@ -144,6 +153,11 @@ export default function EmployeeRegistrationPage() {
     const age = today.getFullYear() - dobDate.getFullYear();
     const monthDiff = today.getMonth() - dobDate.getMonth();
     const dayDiff = today.getDate() - dobDate.getDate();
+    const mobile = formData.phone_no;
+    if(mobile.length < 10) {
+      toast.error("Mobile number must be at least 10 digits.");
+      return false;
+    }
     if (
       age < 18 ||
       (age === 18 && monthDiff < 0) ||
@@ -433,7 +447,7 @@ export default function EmployeeRegistrationPage() {
                     inputProps={{
                       inputMode: "numeric",
                       pattern: "[0-9]*",
-                      maxLength: 10,
+                      maxLength: 12,
                     }}
                   />
                 </Grid>
