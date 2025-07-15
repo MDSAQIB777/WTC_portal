@@ -9,7 +9,7 @@ import {
   Paper,
 } from "@mui/material";
 import railwayWatermark from "../assets/railwaybg.jpg";
-import LandingPage from "./LandingPage";
+// import LandingPage from "./LandingPage";
 
 const certificates = [
   { name: "Test Template", icon: "📝", route: "/generate/testtemplate", description: "Generate Test Template" },

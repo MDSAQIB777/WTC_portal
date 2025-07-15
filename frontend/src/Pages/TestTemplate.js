@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import "../styles/TestTemplate.css";
-
+import axios from 'axios';
 
 const TestTemplate = () => {
   const letterRef = useRef();
@@ -24,68 +24,44 @@ const TestTemplate = () => {
 
   const [students, setStudents] = useState([{ name: "", ticketNo: "", trade: "" }]);
 
-  const demoData = {
-    TKT1001: {
-      serialNo: "CB/2025/001",
-      name: "राहुल कुमार",
-      trade: "Electrician",
-      todayDate: "2025-07-10",
-      interviewDate: "2025-07-11",
-      returnDate: "2025-07-12",
-      address: "गली नंबर 5, अशोक नगर",
-      cityState: "लखनौ, उत्तर प्रदेश",
-      pincode: "226001",
-    },
-    TKT1002: {
-      serialNo: "CB/2025/002",
-      name: "सीमा वर्मा",
-      trade: "Welder",
-      todayDate: "2025-07-11",
-      interviewDate: "2025-07-12",
-      returnDate: "2025-07-13",
-      address: "45/बी, गोमती नगर",
-      cityState: "लखनौ, उत्तर प्रदेश",
-      pincode: "226010",
-    },
-    TKT1003: {
-      serialNo: "CB/2025/003",
-      name: "अजय यादव",
-      trade: "Fitter",
-      todayDate: "2025-07-12",
-      interviewDate: "2025-07-13",
-      returnDate: "2025-07-14",
-      address: "12, एलडीए कॉलोनी",
-      cityState: "कानपुर, उत्तर प्रदेश",
-      pincode: "208001",
-    },
-  };
-
   const handleStudentChange = (index, field, value) => {
     const updated = [...students];
     updated[index][field] = value;
     setStudents(updated);
   };
 
-  const handleFetchStudent = (index) => {
+  const handleFetchStudent = async (index) => {
     const ticket = students[index].ticketNo.trim();
-    const data = demoData[ticket];
-    if (!data) return alert("❌ Ticket number not found.");
+    if (!ticket) return alert("❌ Please enter a ticket number.");
 
-    const updated = [...students];
-    updated[index] = {
-      ...updated[index],
-      name: data.name,
-      trade: data.trade,
-    };
-    setStudents(updated);
+    try {
+      const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticket}`);
+      const data = response.data;
 
-    if (index === 0) {
-      setFormData({
-        ...data,
-        ticketNo: ticket,
-        name: data.name,
-        trade: data.trade,
-      });
+      if (!data.name) return alert("❌ Ticket number not found.");
+
+      const updated = [...students];
+      updated[index] = {
+        ...updated[index],
+        name: data.name || '',
+        trade: data.designation || '', 
+      };
+      setStudents(updated);
+
+      if (index === 0) {
+        setFormData((prev) => ({
+          ...prev,
+          name: data.name || '',
+          trade: data.designation || '',
+          ticketNo: ticket,
+          address: data.address || '',
+          cityState: data.city || '',
+          pincode: data.pincode || '',
+        }));
+      }
+    } catch (error) {
+      console.error("API error:", error);
+      alert("❌ Failed to fetch data for this ticket.");
     }
   };
 
@@ -123,7 +99,7 @@ const TestTemplate = () => {
       <div className="form-section">
         <h2 className="underlined-title">Fill Details</h2>
 
-      <h3 className="underlined-title">👨‍🎓 Add Students (max 10)</h3>
+        <h3 className="underlined-title">👨‍🎓 Add Students (max 10)</h3>
         {students.map((student, idx) => (
           <div key={idx} className="form-group student-entry">
             <input
@@ -148,13 +124,13 @@ const TestTemplate = () => {
           </div>
         ))}
 
-        <hr/>
+        <hr />
 
         {students.length < 10 && (
           <button onClick={handleAddStudent}>➕ Add Student</button>
         )}
 
-      
+
 
         {/* Static Details */}
         {[

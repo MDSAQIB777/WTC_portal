@@ -19,6 +19,8 @@ import 'react-toastify/dist/ReactToastify.css';
 //Import sub certificates here 
 import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
+import TestPerforma from './Pages/TestPerforma'; // adjust path if needed
+
 
 
 
@@ -99,7 +101,7 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
         {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
          <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> 
         <Route path="/generate/completion" element={<CompletionCertificatePage />} />
-        {/* <Route path="/generate/appreciation" element={<AppreciationPage />} /> */}
+        <Route path="/generate/performa" element={<TestPerforma darkMode={darkMode} />} />
          {/* <Route path="/generate/sessional" element={<SessionalPerformancePage />} /> */}
       </Routes>
       <Footer />

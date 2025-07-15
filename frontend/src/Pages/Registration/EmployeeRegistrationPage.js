@@ -209,7 +209,7 @@ export default function EmployeeRegistrationPage() {
         );
       }
     } catch (error) {
-      const msg = error?.response?.data?.message || "Submission error.";
+      // const msg = error?.response?.data?.message || "Submission error.";
       console.error("Registration error:", error);
       toast.error(error?.response?.data?.message || "Something went wrong");
     }

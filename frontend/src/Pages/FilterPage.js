@@ -327,7 +327,7 @@ export default function FilterPage() {
                     onChange={(e) => handleFilterChange('remarks', e.target.value)}
                   >
                     <MenuItem value="">Select Remarks</MenuItem>
-                    <MenuItem value="Induction Courses(Railway)">Induction Courses (Railway)</MenuItem>
+                    <MenuItem value="Induction Courses(Railway)">Induction Courses(Railway)</MenuItem>
                     <MenuItem value="Promotional Course(Railway)">Promotional Course (Railway)</MenuItem>
                     <MenuItem value="Refresher Course(Railway)">Refresher Course (Railway)</MenuItem>
                     <MenuItem value="Special Course(Railway)">Special Course (Railway)</MenuItem>
