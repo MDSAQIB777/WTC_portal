@@ -9,7 +9,8 @@ import cookieParser from 'cookie-parser';
 import {fileURLToPath} from 'url'
 /*Importing of Routes form ./routes */
 import userRoutes from './routes/user.js';
-import traineeRoutes from './routes/trainee.js'
+import traineeRoutes from './routes/trainee.js';
+import attendenceRoute from './routes/attendence.js';
 import { updateStatuses } from './services/Status.js';
 import path from 'path';
 import { deleteUsersWithoutCourseDetails } from './controllers/usercontroller.js';
@@ -38,6 +39,7 @@ app.use('/students_images' ,
 //Define static routes
 app.use('/users', userRoutes);
 app.use('/trainee',traineeRoutes);
+app.use('/attendence', attendenceRoute);
 
 //information about port
 const PORT = process.env.PORT || 5000;

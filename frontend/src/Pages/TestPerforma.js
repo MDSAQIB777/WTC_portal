@@ -30,7 +30,7 @@ const TestPerforma = ({ darkMode }) => {
 
   const fetchCertificateData = async (ticketId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/trainee/certificate-data?ticket_id=${ticketId}`);
+      const res = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketId}`);
       const data = res.data;
 
       setForm(prev => ({

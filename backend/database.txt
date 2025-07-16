@@ -21,7 +21,8 @@ CREATE TABLE registration (
     phone_no VARCHAR(15) UNIQUE,
     address VARCHAR(50),
     city VARCHAR(20),
-    state VARCHAR(20)
+    state VARCHAR(20),
+    designation VARCHAR(225);
 );
 
 CREATE TABLE wtc_trainees_details (
@@ -44,6 +45,23 @@ CREATE TABLE trainees_details (
     training_period TEXT[],
     remarks VARCHAR(255)
 );
+
+CREATE TABLE attendance (
+    id SERIAL PRIMARY KEY,
+    ticket_id VARCHAR(100) NOT NULL,
+    month VARCHAR(20) NOT NULL, -- e.g. 'July 2025'
+    total_working_days INT NOT NULL,
+    leave_taken INT NOT NULL,
+    official_holidays INT NOT NULL,
+    percentage INT NOT NULL,
+    CONSTRAINT fk_ticket_id FOREIGN KEY (ticket_id)
+        REFERENCES wtc_trainees_details(ticket_id)
+        ON DELETE CASCADE,
+
+    UNIQUE(ticket_id, month)
+);
+
+
 
 ALTER TABLE wtc_trainees_details DROP COLUMN batch;
 
