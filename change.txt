@@ -1,3 +1,187 @@
 //In pgadmin run command:-
 
 UPDATE trainees_details SET training_period = ARRAY['03 M'] WHERE tainee_description = 'Rail Kaushal Vikas Yojana';
+
+//table for trainee_details
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'CG Apprentice Technician III',
+    ARRAY['Dy. CME (Diesel)/ RSW/CB', 'Dy. CEE /CB', 'Dy. CEE (W)/AMV', 'RDSO', 'LKO 
+Division'],
+    ARRAY['02 Y', '01 Y', '06 M'],
+    'Induction Courses (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'RRB Apprentice Technician III',
+    ARRAY['Dy. CME (Diesel)/ RSW/CB', 'Dy. CEE /CB', 'Dy. CEE (W)/AMV'],
+    ARRAY['01 Y', '06 M'],
+    'Induction Courses (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'RRC Assistant Workshop',
+    ARRAY['Dy. CEE /CB', 'Dy. CME (Diesel)/ RSW/CB'],
+    ARRAY['12 D', '78 D'],
+    'Induction Courses (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'CG Assistant Workshop',
+    ARRAY['Dy. CEE /CB', 'Dy. CME (Diesel)/ RSW/CB'],
+    ARRAY['12 D', '78 D'],
+    'Induction Courses (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'GDCE App. Tech. III',
+    ARRAY['Dy. CME (Diesel)/ RSW/CB', 'Dy. CEE /CB', 'LKO Division'],
+    ARRAY['06 M'],
+    'Promotional Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Refresher Course for Welders',
+    ARRAY['Northern Railway Units & Depot'],
+    ARRAY['03 W'],
+    'Refresher Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Refresher Course for Artisans',
+    ARRAY['Northern Railway Units & Depot'],
+    ARRAY['02 W'],
+    'Refresher Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Special Course on MIG/MAG Welding & Air Plasma Cutting',
+    ARRAY['Northern Railway Units & Depot'],
+    ARRAY['01 W'],
+    'Special Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Basic Welding Training for Beginners',
+    ARRAY['Northern Railway Units & Depot'],
+    ARRAY['04 W'],
+    'Special Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Pre-selection Coaching for JE Selection',
+    ARRAY['Dy. CME (Diesel)/ RSW/CB', 'Dy. CEE /CB', 'Dy. CEE (W)/AMV', 'LKO Division'],
+    ARRAY['21 D'],
+    'Special Course (Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'RRC Act Apprentice 1961',
+    ARRAY['Dy. CME (Diesel)/RSW/CB', 'Dy. CEE/CB'],
+    ARRAY['01 Y'],
+    'Other Courses (Other than Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Act Junior Apprentices',
+    ARRAY['Dy. CME (Diesel)/ RSW/CB', 'Dy. CEE /CB'],
+    ARRAY['01 Y'],
+    'Other Courses (Other than Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Rail Kaushal Vikas Yojana',
+    ARRAY['Welder','Electrician'],
+    ARRAY['03 W', '03 W'],
+    'Other Courses (Other than Railway)'
+);
+
+INSERT INTO trainees_details (
+    trainee_description,
+    unit_custodian_otherdetail,
+    training_period,
+    remarks
+)
+VALUES (
+    'Summer Vocation training',
+    ARRAY[Degree & Diploma Holders],
+    ARRAY['04 W', '06 W'],
+    'Other Courses (Other than Railway)'
+);
