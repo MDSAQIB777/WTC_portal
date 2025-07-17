@@ -1,8 +1,8 @@
-
 import React from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import { lightTheme, darkTheme } from './themes';
 import CssBaseline from '@mui/material/CssBaseline';
+import { Box } from '@mui/material';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -13,6 +13,9 @@ import CoursePage from './Pages/Registration/CoursePage';
 import CertificateLandingPage from './Pages/CertificateLandingPage';
 import CertificateCompletionPage from './Pages/CertificateCompletionPage';
 import AboutPage from './Pages/AboutPage';
+
+import AttendancePage from './Pages/AttendancePage';
+
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -20,11 +23,6 @@ import 'react-toastify/dist/ReactToastify.css';
 import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
 import TestPerforma from './Pages/TestPerforma'; // adjust path if needed
-
-
-
-
-
 
 function App() {
   // Theme state and toggle logic
@@ -61,14 +59,22 @@ function App() {
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
       <CssBaseline />
-      <ToastContainer
-        position="top-right"
-        pauseOnFocusLoss={false}
-        theme={darkMode ? 'dark' : 'light'}   // optional, matches current mode
-      />
-      <Router>
-        <AppRoutesWrapper darkMode={darkMode} setDarkMode={setDarkMode} />
-      </Router>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          minHeight: '100vh',
+        }}
+      >
+        <ToastContainer
+          position="top-right"
+          pauseOnFocusLoss={false}
+          theme={darkMode ? 'dark' : 'light'}   // optional, matches current mode
+        />
+        <Router>
+          <AppRoutesWrapper darkMode={darkMode} setDarkMode={setDarkMode} />
+        </Router>
+      </Box>
     </ThemeProvider>
   );
 }
@@ -77,33 +83,46 @@ function App() {
 function AppRoutesWrapper({ darkMode, setDarkMode }) {
   const navigate = useNavigate();
   const handleToggleDarkMode = () => setDarkMode((prev) => !prev);
+  
   return (
     <>
       <Navbar
         onHome={() => navigate('/')}
         onRegister={() => navigate('/register')}
         onFilter={() => navigate('/filter')}
+        onAttendance={() => navigate('/attendance')}
         onCertificate={() => navigate('/certificatelandingpage')}
         onAbout={() => navigate('/about')}
         darkMode={darkMode}
         onToggleDarkMode={handleToggleDarkMode}
       /> 
-      <Routes>
-        <Route path="/" element={<LandingPage onRegister={() => navigate('/register')} />} />
-        <Route path="/register" element={<RegistrationPage />} />
-        <Route path="/filter" element={<FilterPage />} />
-        <Route path="/course-info" element={<CoursePage />} />
-        <Route path="/certificatelandingpage" element={<CertificateLandingPage />} />
-        <Route path="/certificate" element={<CertificateCompletionPage />} />
-        <Route path="/about" element={<AboutPage />} />
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <Routes>
+          <Route path="/" element={<LandingPage onRegister={() => navigate('/register')} />} />
+          <Route path="/register" element={<RegistrationPage />} />
+          <Route path="/filter" element={<FilterPage />} />
+          <Route path="/course-info" element={<CoursePage />} />
+          <Route path="/certificatelandingpage" element={<CertificateLandingPage />} />
+          <Route path="/certificate" element={<CertificateCompletionPage />} />
+          <Route path="/about" element={<AboutPage />} />
 
-         {/* ✅ Certificate Sub-Routes */}
-        {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
-         <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> 
-        <Route path="/generate/completion" element={<CompletionCertificatePage />} />
-        <Route path="/generate/performa" element={<TestPerforma darkMode={darkMode} />} />
-         {/* <Route path="/generate/sessional" element={<SessionalPerformancePage />} /> */}
-      </Routes>
+          {/* ✅ Certificate Sub-Routes */}
+          {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
+          <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> 
+          <Route path="/generate/completion" element={<CompletionCertificatePage />} />
+          <Route path="/generate/performa" element={<TestPerforma darkMode={darkMode} />} />
+          {/* <Route path="/generate/sessional" element={<SessionalPerformancePage />} /> */}
+
+          <Route path="/attendance" element={<AttendancePage />} />
+        </Routes>
+      </Box>
       <Footer />
     </>
   );

@@ -1,24 +1,3 @@
-// CRITICAL ANALYSIS OF BOTH FILES:
-
-/*
-=== MAJOR ISSUES IDENTIFIED ===
-
-1. **DATA FLOW INCONSISTENCY**:
-   - CoursePage.js uses `ticket_id` from location.state
-   - CourseForm.js uses `application_id` from location.state
-   - Different localStorage keys and state managemen
-
-5. **API INTEGRATION**:
-   - CourseForm.js has proper API calls to fetch dependent data
-   - CoursePage.js lacks this dynamic data fetching
-
-6. **TICKET NUMBER HANDLING**:
-   - CourseForm.js: Conditionally editable based on API response
-   - CoursePage.js: Always uses ticket_id from props/localStorage
-
-=== MODIFIED CoursePage.js ===
-*/
-
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -239,7 +218,7 @@ export default function CoursePage() {
             Course Information Form
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Supervisor Training Center - Indian Railways
+            Workshop Training Center - Indian Railways
           </Typography>
         </Box>
 
@@ -251,7 +230,7 @@ export default function CoursePage() {
                 <CardContent className="card-content-section">
                   <Box className="section-title">
                     <PersonIcon />
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                    <Typography variant="h6" color="textPrimary" sx={{ fontWeight: 600 }}>
                       Basic Information
                     </Typography>
                   </Box>
@@ -350,7 +329,7 @@ export default function CoursePage() {
                 <CardContent className="card-content-section">
                   <Box className="section-title">
                     <SchoolIcon />
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                    <Typography variant="h6" color="textPrimary" sx={{ fontWeight: 600 }}>
                       Course Details
                     </Typography>
                   </Box>

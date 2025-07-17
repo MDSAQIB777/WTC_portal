@@ -285,7 +285,7 @@ export default function EmployeeRegistrationPage() {
             Employee Registration Form
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Supervisor Training Center - Indian Railways
+            Workshop Training Center - Indian Railways
           </Typography>
         </Box>
 
@@ -372,7 +372,7 @@ export default function EmployeeRegistrationPage() {
             <CardContent className="card-content-section">
               <Box className="section-title">
                 <PersonIcon />
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                <Typography variant="h6" color="textPrimary" sx={{ fontWeight: 600 }}>
                   Personal Information
                 </Typography>
               </Box>
@@ -545,7 +545,7 @@ export default function EmployeeRegistrationPage() {
             <CardContent className="card-content-section">
               <Box className="section-title">
                 <BusinessIcon />
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                <Typography variant="h6" color="textPrimary" sx={{ fontWeight: 600 }}>
                   Employment Details
                 </Typography>
               </Box>
