@@ -1,46 +1,47 @@
-/* src/styles/AboutPage.css */  /* AboutPage   By -Muklendra Pratap Rao */
-
 .about-page {
-  padding: 60px 20px;
-  text-align: center;
-  background: linear-gradient(to right, #f9f9f9, #f1f8ff);
+  padding: 60px 24px;
+  background: linear-gradient(to right, #f0f4f8, #e8f0ff);
   min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  text-align: center;
 }
 
 .about-title {
-  font-size: 38px;
-  color: #004ba0;
-  font-weight: bold;
+  font-size: 42px;
+  color: #003366;
+  font-weight: 800;
   margin-bottom: 10px;
   animation: fadeInDown 1s ease;
 }
 
 .about-subtitle {
   font-size: 18px;
-  color: #555;
-  margin-bottom: 40px;
+  color: #666;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-inline: auto;
   animation: fadeIn 2s ease;
+  line-height: 1.6;
+}
+/* ======== Team Section ======== */
+.team-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
 }
 
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
-  padding: 0 40px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
   justify-items: center;
   animation: fadeInUp 1.5s ease;
-}
-
-@media (max-width: 992px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 cards per row for tablets */
-  }
-}
-
-@media (max-width: 600px) {
-  .team-grid {
-    grid-template-columns: repeat(1, 1fr); /* 1 card per row for mobile */
-  }
 }
 
 .team-card {
@@ -67,6 +68,11 @@
   border-radius: 50%;
   margin-bottom: 15px;
   border: 3px solid #004ba0;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-image {
+  transform: scale(1.08);
 }
 
 .team-name {
@@ -81,16 +87,7 @@
   color: #666;
 }
 
-.frontend::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 6px;
-  width: 100%;
-  background: #1e88e5;
-}
-
+.frontend::before,
 .backend::before {
   content: "";
   position: absolute;
@@ -98,7 +95,56 @@
   left: 0;
   height: 6px;
   width: 100%;
-  background: #43a047;
+}
+
+.frontend::before {
+  background: linear-gradient(90deg, #1e88e5, #6ec6ff);
+}
+
+.backend::before {
+  background: linear-gradient(90deg, #43a047, #9ccc65);
+}
+
+/* Signature */
+.team-signature {
+  position: absolute;
+  bottom: 0px;
+  right: 30px;
+  color: #004ba0;
+  font-weight: bold;
+  text-align: right;
+  animation: fadeIn 2s ease-in;
+}
+
+.team-signature h3 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.team-signature span {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .team-signature {
+    position: static;
+    margin-top: 50px;
+    text-align: center;
+  }
 }
 
 /* Animations */
@@ -117,37 +163,74 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-
-.about-page {
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #f0f4f8, #ffffff);
-  min-height: 100vh;
-  position: relative;
+/* === Leadership Section - Distinct Layout === */
+.leadership-section {
+  padding: 0px 20px;
+  background: linear-gradient(to right, #f0f4f8, #e8f0ff);
+  text-align: center;
 }
 
-.team-signature {
-  position: absolute;
-  right: 40px;
+.leadership-heading {
+  font-size: 32px;
+  color: #0d47a1;
   font-weight: bold;
-  color: #004ba0;
-  text-align: right;
-  animation: fadeIn 2s ease-in;
+  margin-bottom: 40px;
 }
 
-.team-signature span {
-  display: block;
+.leader-row {
+  display: flex;
+  justify-content: center;
+  gap: 200px; 
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.leader-row.center {
+  justify-content: center;
+}
+
+.leader-card {
+  background: #f5faff;
+  border-radius: 16px;
+  padding: 24px 16px;
+  max-width: 250px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leader-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.leader-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0d47a1;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.leader-card:hover .leader-img {
+  transform: scale(1.08);
+}
+
+.leader-name {
+  font-size: 20px;
+  color: #0d47a1;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.leader-role {
   font-size: 14px;
   color: #555;
-  font-style: italic;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.director {
+  background: linear-gradient(135deg, #e3f2fd, #e0e7ec);
+  border: 2px solid #0d47a1;
 }
