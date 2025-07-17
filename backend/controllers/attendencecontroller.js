@@ -1,15 +1,17 @@
+                                        /*Handles all the control related to attendence */
+//By Ayush Pal
+
 import client from '../config.js';
 import dotenv from 'dotenv';
 import { getMonthList } from '../services/getMonthList.js';
 
-export const test =async (req, res)=>{
-    res.json("hello");
-}
 
 export const monthPrefill = async (req, res) => {
+  //getting ticket id from frontend
   const { ticket_id } = req.query;
 
   try {
+    //extracting startdate, end_date from other tables
     const ticketResult = await client.query(`
       SELECT r.date_of_appointment AS startdate, r.end_date
       FROM registration r
@@ -17,15 +19,17 @@ export const monthPrefill = async (req, res) => {
       WHERE wtd.ticket_id = $1`,
       [ticket_id]
     );
-
+    //if ticket id not found
     if (ticketResult.rows.length === 0) {
       console.log('Ticket not found:', ticket_id);
       return res.status(400).json({ message: 'Ticket not found' });
     }
 
+    //getting start date and end_date from above result
     const { startdate, end_date } = ticketResult.rows[0];
 
-    const months = getMonthList(startdate, end_date); // or await if async
+    //getting how many months will start date and end date contain
+    const months = getMonthList(startdate, end_date); 
 
     const attendanceResult = await client.query(
       `SELECT month, total_working_days, leave_taken, official_holidays
@@ -79,7 +83,7 @@ export const attendenceSave = async (req, res) => {
 
     for (const row of attendanceData) {
       const { month, total_working_days, leave_taken, official_holidays, percentage } = row;
-
+      // we had used excluded if there is no new data then it will include new data if there is exisiting data the it will update that
       await client.query(
         `INSERT INTO attendance (ticket_id, month, total_working_days, leave_taken, official_holidays,percentage)
          VALUES ($1, $2, $3, $4, $5, $6)
