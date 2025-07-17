@@ -1,0 +1,324 @@
+/* Attendance Page Styles */
+.attendance-container {
+  padding: 48px 0;
+}
+
+.styled-paper {
+  padding: 32px;
+  margin-bottom: 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.styled-button {
+  min-width: 140px;
+  font-weight: 600;
+  text-transform: none;
+  border-radius: 8px;
+  height: 48px;
+}
+
+.save-button {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.save-button:hover {
+  background-color: #1b5e20;
+}
+
+.download-button {
+  background-color: #1976d2;
+  color: white;
+}
+
+.download-button:hover {
+  background-color: #1565c0;
+}
+
+.load-button {
+  background-color: #1976d2;
+  color: white;
+}
+
+.load-button:hover {
+  background-color: #1565c0;
+}
+
+.header-icon {
+  margin-right: 16px;
+  color: #1976d2;
+  font-size: 32px;
+}
+
+.header-title {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.header-subtitle {
+  color: #666;
+}
+
+.section-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.section-subtitle {
+  color: #666;
+}
+
+.input-icon {
+  margin-right: 8px;
+  color: #666;
+}
+
+.switch-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.progress-text {
+  color: #000000;
+}
+
+.styled-table-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.styled-table-head {
+  background-color: #f5f5f5;
+}
+
+.styled-table-head .table-header {
+  background-color: #f5f5f5;
+  color: #333;
+  font-weight: 600;
+}
+
+.editable-cell {
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.editable-cell.editable {
+  background-color: #f5f5f5;
+}
+
+.editable-cell.has-changes {
+  background-color: #fff3e0;
+}
+
+.table-input {
+  width: 100px;
+}
+
+.table-input .MuiOutlinedInput-root {
+  background-color: white;
+}
+
+.table-input .MuiOutlinedInput-root fieldset {
+  border-color: rgba(0, 0, 0, 0.23);
+}
+
+.table-input .MuiOutlinedInput-root:hover fieldset {
+  border-color: rgba(0, 0, 0, 0.87);
+}
+
+.table-input .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: #1976d2;
+}
+
+.table-input .MuiOutlinedInput-root input {
+  color: #333;
+}
+
+.table-input .MuiFormHelperText-root {
+  color: #d32f2f;
+}
+
+.percentage-chip {
+  font-weight: 600;
+}
+
+.percentage-chip.success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.percentage-chip.warning {
+  background-color: #ff9800;
+  color: white;
+}
+
+.percentage-chip.error {
+  background-color: #f44336;
+  color: white;
+}
+
+.stats-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats-card.primary {
+  background-color: #1976d2;
+  color: white;
+}
+
+.stats-card.success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.stats-card.warning {
+  background-color: #ff9800;
+  color: white;
+}
+
+.stats-content {
+  text-align: center;
+}
+
+.stats-number {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.stats-label {
+  opacity: 0.9;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .section-title {
+    color: #fff;
+  }
+  
+  .section-subtitle {
+    color: #ccc;
+  }
+  
+  .progress-text {
+    color: #ccc;
+  }
+  
+  .styled-table-head {
+    background-color: #424242;
+  }
+  
+  .styled-table-head .table-header {
+    background-color: #424242;
+    color: #fff;
+  }
+  
+  .editable-cell.editable {
+    background-color: #424242;
+  }
+  
+  .editable-cell.has-changes {
+    background-color: #5d4037;
+  }
+  
+  .table-input .MuiOutlinedInput-root {
+    background-color: #424242;
+  }
+  
+  .table-input .MuiOutlinedInput-root input {
+    color: #fff;
+  }
+  
+  .table-input .MuiOutlinedInput-root fieldset {
+    border-color: rgba(255, 255, 255, 0.23);
+  }
+  
+  .table-input .MuiOutlinedInput-root:hover fieldset {
+    border-color: rgba(255, 255, 255, 0.87);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 24px 0;
+  }
+  
+  .styled-paper {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .styled-button {
+    min-width: 120px;
+    height: 40px;
+  }
+  
+  .header-icon {
+    font-size: 28px;
+  }
+  
+  .table-input {
+    width: 80px;
+  }
+}
+
+/* Animation for loading states */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.styled-paper {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Hover effects */
+.styled-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Focus states for accessibility */
+.styled-button:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.table-input .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* Print styles */
+@media print {
+  .attendance-container {
+    padding: 0;
+  }
+  
+  .styled-button {
+    display: none;
+  }
+  
+  .switch-icon {
+    display: none;
+  }
+  
+  .styled-paper {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

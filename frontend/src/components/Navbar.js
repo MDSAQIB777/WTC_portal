@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppBar, Toolbar, Box, Avatar, Typography, Button, IconButton, Tooltip } from '@mui/material';
-import { Home, FilterList, DarkMode, LightMode, WorkspacePremium } from '@mui/icons-material';
-import railwayLogo from '../assets/railway_logo.png';
+import { Home, FilterList, DarkMode, LightMode, WorkspacePremium, Info, EventAvailable } from '@mui/icons-material';
+import railwayLogo from '../assets/railway_logo.svg';
 import '../styles/Navbar.css';
 
 export default function Navbar({ 
@@ -10,6 +10,7 @@ export default function Navbar({
   onRegister, 
   onCertificate, 
   onAbout,
+  onAttendance,
   showRegister = true, 
   darkMode, 
   onToggleDarkMode 
@@ -24,7 +25,7 @@ export default function Navbar({
               Indian Railways Portal
             </Typography>
             <Typography variant="caption" color="inherit">
-              Supervisor Training Center
+              Workshop Training Center
             </Typography>
           </Box>
         </Box>
@@ -46,6 +47,16 @@ export default function Navbar({
         
         <Button
           color="inherit"
+          startIcon={<EventAvailable />}
+          sx={{ ml: 2 }}
+          aria-label="Attendance"
+          onClick={onAttendance}
+        >
+          ATTENDANCE
+        </Button>
+        
+        <Button
+          color="inherit"
           startIcon={<WorkspacePremium />}
           sx={{ ml: 2 }}
           aria-label="Certificate"
@@ -56,9 +67,9 @@ export default function Navbar({
 
         <Button
           color="inherit"
-          startIcon={<WorkspacePremium />}
+          startIcon={<Info />}
           sx={{ ml: 2 }}
-          aria-label="Certificate"
+          aria-label="About"
           onClick={onAbout}
         >
           ABOUT

@@ -15,12 +15,6 @@
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.1",
     "jspdf-autotable": "^5.0.2",
-<<<<<<< HEAD
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-toastify": "^11.0.5"
-=======
     "uuid": "^11.1.0"
->>>>>>> ed74952ed647ed01a4e1edcdd055b05492675ee3
   }
 }
