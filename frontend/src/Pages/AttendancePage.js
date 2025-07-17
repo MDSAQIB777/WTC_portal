@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import {
   Container,
   Paper,
@@ -44,7 +45,12 @@ const AttendanceManagementSystem = () => {
   const [ticketId, setTicketId] = useState('');
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
-  const [employeeData, setEmployeeData] = useState(null);
+  const [employeeData, setEmployeeData] = useState({
+    ticket_id:'',
+    name:'',
+    date_of_appointment:'',
+    designation:''
+  });
   const [attendanceData, setAttendanceData] = useState([]);
   const [originalData, setOriginalData] = useState([]);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -52,53 +58,6 @@ const AttendanceManagementSystem = () => {
   const [confirmDialog, setConfirmDialog] = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
   const [validationErrors, setValidationErrors] = useState({});
-
-  // Mock data for demonstration
-  const mockEmployeeData = {
-    ticket_id: 'RRB_b798f',
-    name: 'John Doe',
-    appointment_month: 'January 2023',
-    designation: 'Supervisor Trainee',
-    unit: 'Northern Railway'
-  };
-
-  const mockAttendanceData = [
-    {
-      month: 'January 2023',
-      total_working_days: '24',
-      leave_taken: '0',
-      official_holidays: '2',
-      percentage: 100
-    },
-    {
-      month: 'February 2023',
-      total_working_days: '28',
-      leave_taken: '2',
-      official_holidays: '3',
-      percentage: 93
-    },
-    {
-      month: 'March 2023',
-      total_working_days: '26',
-      leave_taken: '1',
-      official_holidays: '2',
-      percentage: 96
-    },
-    {
-      month: 'April 2023',
-      total_working_days: '25',
-      leave_taken: '0',
-      official_holidays: '3',
-      percentage: 100
-    },
-    {
-      month: 'May 2023',
-      total_working_days: '',
-      leave_taken: '',
-      official_holidays: '',
-      percentage: 0
-    }
-  ];
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -130,32 +89,41 @@ const AttendanceManagementSystem = () => {
     setMessage({ type: '', text: '' });
     setEmployeeData(null);
     setAttendanceData([]);
-
     try {
-      // API call to fetch employee data
-      // GET /attendance/monthProfile?ticket_id=RRB_b798f
-      const response = await fetch(`/attendance/monthProfile?ticket_id=${ticketId}`);
-      
-      if (response.ok) {
-        const data = await response.json();
-        setEmployeeData(mockEmployeeData); // Replace with actual employee data from API
-        setAttendanceData(data); // Use actual attendance data from API
-        setOriginalData(JSON.parse(JSON.stringify(data)));
+      // Fetch attendance data
+      const response = await axios.get(`http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`);
+      console.log("Attendance Data:", response.data);
+
+      // Fetch employee details
+      const response2 = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketId}`);
+      console.log("Employee Data:", response2.data);
+
+      if (response2.status === 200 && response2.data) {
+        setEmployeeData({
+          ticket_id: response2.data.ticket_id,
+          name: response2.data.name,
+          date_of_appointment: response2.data.date_of_appointment,
+          designation: response2.data.designation
+        });
+      } else {
+        throw new Error('Failed to fetch employee details');
+      }
+
+      if (response.status === 200 && response.data) {
+        setAttendanceData(response.data);
+        setOriginalData(JSON.parse(JSON.stringify(response.data)));
         setMessage({ type: 'success', text: 'Employee data loaded successfully' });
       } else {
-        throw new Error('Failed to fetch data');
+        throw new Error('Failed to fetch attendance data');
       }
+
     } catch (error) {
-      // Simulate API call for demo
-      setTimeout(() => {
-        setEmployeeData(mockEmployeeData);
-        setAttendanceData(mockAttendanceData);
-        setOriginalData(JSON.parse(JSON.stringify(mockAttendanceData)));
-        setMessage({ type: 'success', text: 'Employee data loaded successfully' });
-        setLoading(false);
-      }, 1500);
-      return;
+      console.error("Error while fetching data:", error.message);
+
+      setMessage({ type: 'error', text: 'Failed to load employee or attendance data. Please check Ticket ID or try again later.' });
+      setLoading(false);
     }
+
     
     setLoading(false);
   };
@@ -267,7 +235,7 @@ const AttendanceManagementSystem = () => {
         attendanceData: attendanceData
       };
       
-      const response = await fetch('/attendance/attendancesave', {
+      const response = await fetch('http://localhost:5000/attendence/attendencesave', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -275,7 +243,7 @@ const AttendanceManagementSystem = () => {
         body: JSON.stringify(dataToSave)
       });
 
-      if (response.ok) {
+      if (response.status === 200) {
         const result = await response.json();
         setOriginalData(JSON.parse(JSON.stringify(attendanceData)));
         setIsEditing(false);
@@ -291,7 +259,7 @@ const AttendanceManagementSystem = () => {
         setIsEditing(false);
         setValidationErrors({});
         setSaveLoading(false);
-        showSnackbar('Attendance saved successfully!', 'success');
+        showSnackbar('Attendance Not saved successfully!', 'success');
       }, 1000);
       return;
     }
@@ -605,13 +573,18 @@ const AttendanceManagementSystem = () => {
               />
             </Grid>
             <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                label="Appointment Month"
-                value={employeeData.appointment_month}
-                InputProps={{ readOnly: true }}
-                variant="outlined"
-              />
+            <TextField
+              fullWidth
+              label="Appointment Date"
+              value={
+                employeeData.date_of_appointment
+                  ? employeeData.date_of_appointment.slice(0, 10)
+                  : ''
+              }
+              InputProps={{ readOnly: true }}
+              variant="outlined"
+            />
+
             </Grid>
             <Grid item xs={12} md={6}>
               <TextField

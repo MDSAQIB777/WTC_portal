@@ -32,7 +32,7 @@ export const monthPrefill = async (req, res) => {
     const months = getMonthList(startdate, end_date); 
 
     const attendanceResult = await client.query(
-      `SELECT month, total_working_days, leave_taken, official_holidays
+      `SELECT month, total_working_days, leave_taken, official_holidays,percentage
        FROM attendance
        WHERE ticket_id = $1`,
       [ticket_id]
@@ -45,9 +45,9 @@ export const monthPrefill = async (req, res) => {
 
     const finalData = months.map(({ label }) => {
       if (existing[label]) {
-        const { total_working_days, leave_taken, official_holidays } = existing[label];
-        const present = total_working_days - leave_taken - official_holidays;
-        const percentage = total_working_days > 0 ? Math.round((present / total_working_days) * 100) : 0;
+        const { total_working_days, leave_taken, official_holidays,percentage} = existing[label];
+        // const present = total_working_days - leave_taken - official_holidays;
+        // const percentage = total_working_days > 0 ? Math.round((present / total_working_days) * 100) : 0;
 
         return {
           month: label,
@@ -97,7 +97,7 @@ export const attendenceSave = async (req, res) => {
     }
 
     await client.query('COMMIT');
-    res.json({ message: 'Attendance saved successfully' });
+    res.status(200).json({ message: 'Attendance saved successfully' });
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Attendance Save Error:', err);
