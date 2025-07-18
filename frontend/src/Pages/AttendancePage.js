@@ -45,12 +45,7 @@ const AttendanceManagementSystem = () => {
   const [ticketId, setTicketId] = useState('');
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
-  const [employeeData, setEmployeeData] = useState({
-    ticket_id:'',
-    name:'',
-    date_of_appointment:'',
-    designation:''
-  });
+  const [employeeData, setEmployeeData] = useState(null);
   const [attendanceData, setAttendanceData] = useState([]);
   const [originalData, setOriginalData] = useState([]);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -58,6 +53,21 @@ const AttendanceManagementSystem = () => {
   const [confirmDialog, setConfirmDialog] = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
   const [validationErrors, setValidationErrors] = useState({});
+
+  // Helper function to format date to Month Year format
+  const formatAppointmentMonth = (dateString) => {
+    if (!dateString) return '';
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        month: 'long', 
+        year: 'numeric' 
+      });
+    } catch (error) {
+      console.error('Error formatting appointment date:', error);
+      return '';
+    }
+  };
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -80,52 +90,67 @@ const AttendanceManagementSystem = () => {
   };
 
   const handleTicketSubmit = async () => {
-    if (!ticketId.trim()) {
-      setMessage({ type: 'error', text: 'Please enter a valid Ticket ID' });
-      return;
+  if (!ticketId.trim()) {
+    setMessage({ type: 'error', text: 'Please enter a valid Ticket ID' });
+    return;
+  }
+
+  setLoading(true);
+  setMessage({ type: '', text: '' });
+  setEmployeeData(null); // Reset to null instead of empty object
+  setAttendanceData([]);
+  
+  try {
+    // Fetch attendance data
+    const response = await axios.get(`http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`);
+    console.log("Attendance Data:", response.data);
+
+    // Fetch employee details
+    const response2 = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketId}`);
+    console.log("Employee Data:", response2.data);
+
+    if (response2.status === 200 && response2.data) {
+      const appointmentMonth = formatAppointmentMonth(response2.data.date_of_appointment);
+      setEmployeeData({
+        ticket_id: response2.data.ticket_id || '',
+        name: response2.data.name || '',
+        date_of_appointment: response2.data.date_of_appointment || '',
+        designation: response2.data.designation || '',
+        appointment_month: appointmentMonth
+      });
+    } else {
+      throw new Error('Failed to fetch employee details');
     }
 
-    setLoading(true);
-    setMessage({ type: '', text: '' });
-    setEmployeeData(null);
-    setAttendanceData([]);
+    if (response.status === 200 && response.data) {
+      setAttendanceData(response.data);
+      setOriginalData(JSON.parse(JSON.stringify(response.data)));
+      setMessage({ type: 'success', text: 'Employee data loaded successfully' });
+    } else {
+      throw new Error('Failed to fetch attendance data');
+    }
+
+  } catch (error) {
+    console.error("Error while fetching data:", error.message);
+    setMessage({ type: 'error', text: 'Failed to load employee or attendance data. Please check Ticket ID or try again later.' });
+    setEmployeeData(null); // Ensure it's set to null on error
+  }
+  
+  setLoading(false);
+};
+
+
+  // Function to refresh attendance data after saving
+  const refreshAttendanceData = async () => {
     try {
-      // Fetch attendance data
       const response = await axios.get(`http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`);
-      console.log("Attendance Data:", response.data);
-
-      // Fetch employee details
-      const response2 = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketId}`);
-      console.log("Employee Data:", response2.data);
-
-      if (response2.status === 200 && response2.data) {
-        setEmployeeData({
-          ticket_id: response2.data.ticket_id,
-          name: response2.data.name,
-          date_of_appointment: response2.data.date_of_appointment,
-          designation: response2.data.designation
-        });
-      } else {
-        throw new Error('Failed to fetch employee details');
-      }
-
       if (response.status === 200 && response.data) {
         setAttendanceData(response.data);
         setOriginalData(JSON.parse(JSON.stringify(response.data)));
-        setMessage({ type: 'success', text: 'Employee data loaded successfully' });
-      } else {
-        throw new Error('Failed to fetch attendance data');
       }
-
     } catch (error) {
-      console.error("Error while fetching data:", error.message);
-
-      setMessage({ type: 'error', text: 'Failed to load employee or attendance data. Please check Ticket ID or try again later.' });
-      setLoading(false);
+      console.error("Error refreshing attendance data:", error);
     }
-
-    
-    setLoading(false);
   };
 
   const validateAttendanceEntry = (monthIndex, field, value) => {
@@ -229,7 +254,6 @@ const AttendanceManagementSystem = () => {
     
     try {
       // API call to save attendance data
-      // POST /attendance/attendancesave
       const dataToSave = {
         ticket_id: ticketId,
         attendanceData: attendanceData
@@ -245,7 +269,10 @@ const AttendanceManagementSystem = () => {
 
       if (response.status === 200) {
         const result = await response.json();
-        setOriginalData(JSON.parse(JSON.stringify(attendanceData)));
+        
+        // Refresh attendance data from database to get updated status
+        await refreshAttendanceData();
+        
         setIsEditing(false);
         setValidationErrors({});
         showSnackbar('Attendance saved successfully!', 'success');
@@ -253,26 +280,35 @@ const AttendanceManagementSystem = () => {
         throw new Error('Failed to save attendance');
       }
     } catch (error) {
-      // Simulate API call for demo
-      setTimeout(() => {
-        setOriginalData(JSON.parse(JSON.stringify(attendanceData)));
-        setIsEditing(false);
-        setValidationErrors({});
-        setSaveLoading(false);
-        showSnackbar('Attendance Not saved successfully!', 'success');
-      }, 1000);
-      return;
+      console.error('Error saving attendance:', error);
+      showSnackbar('Failed to save attendance. Please try again.', 'error');
     }
     
     setSaveLoading(false);
   };
 
-  // Fixed PDF download function
   const handleDownloadReport = async () => {
     try {
-      // Dynamically import jsPDF
-      const { jsPDF } = await import('jspdf');
-      const autoTable = (await import('jspdf-autotable')).default;
+      showSnackbar('Generating PDF report...', 'info');
+      
+      // Check if jsPDF is available globally first
+      let jsPDF, autoTable;
+      
+      if (window.jsPDF) {
+        jsPDF = window.jsPDF;
+        autoTable = window.jsPDF.autoTable;
+      } else {
+        // Try dynamic import as fallback
+        try {
+          const jsPDFModule = await import('jspdf');
+          jsPDF = jsPDFModule.jsPDF;
+          const autoTableModule = await import('jspdf-autotable');
+          autoTable = autoTableModule.default;
+        } catch (importError) {
+          console.error('Error importing PDF libraries:', importError);
+          throw new Error('PDF libraries not available. Please ensure jsPDF is loaded.');
+        }
+      }
       
       // Create new PDF document
       const doc = new jsPDF();
@@ -285,11 +321,19 @@ const AttendanceManagementSystem = () => {
         creator: 'Indian Railways - Workshop Training Center'
       });
 
-      // Add header
+      // Set font and size BEFORE measuring text
       doc.setFontSize(20);
       doc.setTextColor(25, 118, 210); // Blue color
       doc.setFont(undefined, 'bold');
-      doc.text('ATTENDANCE REPORT', 20, 20);
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const headerText = 'ATTENDANCE REPORT';
+
+      // Now that font and size are set, get accurate width
+      const textWidth = doc.getTextWidth(headerText);
+      const xPosition = (pageWidth - textWidth) / 2;
+
+      doc.text(headerText, xPosition, 20); // Perfectly centered
       
       // Add a line under header
       doc.setDrawColor(25, 118, 210);
@@ -307,7 +351,7 @@ const AttendanceManagementSystem = () => {
         ['Employee Name:', employeeData.name],
         ['Appointment Month:', employeeData.appointment_month],
         ['Designation:', employeeData.designation],
-        ['Unit:', employeeData.unit || 'Northern Railway']
+        ['Unit:', 'Northern Railway']
       ];
       
       let yPosition = 48;
@@ -315,7 +359,7 @@ const AttendanceManagementSystem = () => {
         doc.setFont(undefined, 'bold');
         doc.text(label, 20, yPosition);
         doc.setFont(undefined, 'normal');
-        doc.text(value, 70, yPosition);
+        doc.text(value || '', 70, yPosition);
         yPosition += 8;
       });
 
@@ -332,38 +376,65 @@ const AttendanceManagementSystem = () => {
           row.total_working_days,
           row.leave_taken,
           row.official_holidays,
-          `${row.percentage}%`
+          `${row.percentage || 0}%`
         ]);
       
-      // Add table using autoTable
-      autoTable(doc, {
-        head: [['Month', 'Total Working Days', 'Leave Taken', 'Official Holidays', 'Attendance %']],
-        body: tableData,
-        startY: yPosition + 25,
-        margin: { left: 20 },
-        theme: 'striped',
-        headStyles: {
-          fillColor: [25, 118, 210],
-          textColor: [255, 255, 255],
-          fontStyle: 'bold'
-        },
-        bodyStyles: {
-          fontSize: 10
-        },
-        alternateRowStyles: {
-          fillColor: [245, 245, 245]
-        },
-        columnStyles: {
-          0: { cellWidth: 40 },
-          1: { cellWidth: 30, halign: 'center' },
-          2: { cellWidth: 25, halign: 'center' },
-          3: { cellWidth: 30, halign: 'center' },
-          4: { cellWidth: 25, halign: 'center' }
-        }
-      });
+      // Use autoTable function directly
+      if (typeof autoTable === 'function') {
+        autoTable(doc, {
+          head: [['Month', 'Total Working Days', 'Leave Taken', 'Official Holidays', 'Attendance %']],
+          body: tableData,
+          startY: yPosition + 25,
+          margin: { left: 20 },
+          theme: 'striped',
+          headStyles: {
+            fillColor: [25, 118, 210],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold'
+          },
+          bodyStyles: {
+            fontSize: 10
+          },
+          alternateRowStyles: {
+            fillColor: [245, 245, 245]
+          },
+          columnStyles: {
+            0: { cellWidth: 40 },
+            1: { cellWidth: 30, halign: 'center' },
+            2: { cellWidth: 25, halign: 'center' },
+            3: { cellWidth: 30, halign: 'center' },
+            4: { cellWidth: 25, halign: 'center' }
+          }
+        });
+      } else {
+        // Fallback: create simple table without autoTable
+        doc.setFontSize(10);
+        let tableY = yPosition + 25;
+        
+        // Table headers
+        doc.setFont(undefined, 'bold');
+        doc.text('Month', 20, tableY);
+        doc.text('Total Days', 70, tableY);
+        doc.text('Leave', 110, tableY);
+        doc.text('Holidays', 140, tableY);
+        doc.text('Percentage', 170, tableY);
+        
+        tableY += 10;
+        doc.setFont(undefined, 'normal');
+        
+        // Table data
+        tableData.forEach(row => {
+          doc.text(row[0], 20, tableY);
+          doc.text(row[1], 70, tableY);
+          doc.text(row[2], 110, tableY);
+          doc.text(row[3], 140, tableY);
+          doc.text(row[4], 170, tableY);
+          tableY += 8;
+        });
+      }
       
       // Summary Statistics
-      const finalY = doc.lastAutoTable.finalY + 20;
+      const finalY = doc.lastAutoTable ? doc.lastAutoTable.finalY + 20 : yPosition + 25 + (tableData.length * 8) + 20;
       doc.setFontSize(14);
       doc.setFont(undefined, 'bold');
       doc.text('Summary Statistics', 20, finalY);
@@ -376,30 +447,19 @@ const AttendanceManagementSystem = () => {
       doc.setFontSize(12);
       doc.setFont(undefined, 'normal');
       
-      // Create summary box
-      const summaryData = [
-        ['Overall Attendance Percentage', `${overallPercentage}%`],
-        ['Total Working Days', totalWorkingDays.toString()],
-        ['Total Leave Taken', totalLeave.toString()],
-        ['Total Official Holidays', totalHolidays.toString()],
-        ['Months Completed', getProgressStats().completedMonths.toString()],
-        ['Months Pending', getProgressStats().pendingMonths.toString()]
-      ];
-      
-      autoTable(doc, {
-        body: summaryData,
-        startY: finalY + 10,
-        margin: { left: 17 },
-        theme: 'plain',
-        styles: {
-          fontSize: 10,
-          cellPadding: 3
-        },
-        columnStyles: {
-          0: { fontStyle: 'bold', cellWidth: 80 },
-          1: { halign: 'center', cellWidth: 40 }
-        }
-      });
+      // Simple summary without autoTable
+      let summaryY = finalY + 10;
+      doc.text(`Overall Attendance Percentage: ${overallPercentage}%`, 20, summaryY);
+      summaryY += 8;
+      doc.text(`Total Working Days: ${totalWorkingDays}`, 20, summaryY);
+      summaryY += 8;
+      doc.text(`Total Leave Taken: ${totalLeave}`, 20, summaryY);
+      summaryY += 8;
+      doc.text(`Total Official Holidays: ${totalHolidays}`, 20, summaryY);
+      summaryY += 8;
+      doc.text(`Months Completed: ${getProgressStats().completedMonths}`, 20, summaryY);
+      summaryY += 8;
+      doc.text(`Months Pending: ${getProgressStats().pendingMonths}`, 20, summaryY);
       
       // Add footer
       const pageCount = doc.internal.getNumberOfPages();
@@ -428,7 +488,7 @@ const AttendanceManagementSystem = () => {
       
     } catch (error) {
       console.error('Error generating PDF:', error);
-      showSnackbar('Failed to download report. Please try again.', 'error');
+      showSnackbar(`Failed to download report: ${error.message}`, 'error');
     }
   };
 
@@ -496,14 +556,14 @@ const AttendanceManagementSystem = () => {
             Attendance Management System
           </Typography>
         </Box>
-        <Typography variant="body1" className="header-subtitle">
+        <Typography variant="body1" color="text.secondary" className="header-subtitle">
           Workshop Training Center - Indian Railways
         </Typography>
       </Box>
 
       {/* Ticket ID Input */}
-      <Paper className="styled-paper">
-        <Typography variant="h6" mb={4} className="section-title">
+      <Paper className="styled-paper" variant="outlined">
+        <Typography variant="h6" mb={4} color="textPrimary" sx={{ fontWeight: 600 }} className="section-title">
           Enter Ticket ID
         </Typography>
         <Grid container spacing={3} alignItems="center">
@@ -548,9 +608,9 @@ const AttendanceManagementSystem = () => {
       )}
 
       {/* Employee Information */}
-      {employeeData && (
-        <Paper className="styled-paper">
-          <Typography variant="h6" mb={3} className="section-title">
+      {employeeData && employeeData.ticket_id && (
+        <Paper className="styled-paper" variant="outlined">
+          <Typography variant="h6" mb={3} color="textPrimary" sx={{ fontWeight: 600 }} className="section-title">
             Employee Information
           </Typography>
           <Grid container spacing={4}>
@@ -601,10 +661,10 @@ const AttendanceManagementSystem = () => {
 
       {/* Attendance Data */}
       {attendanceData.length > 0 && (
-        <Paper className="styled-paper">
+        <Paper className="styled-paper" variant="outlined">
           <Box display="flex" justifyContent="space-between" alignItems="center" mb={4}>
             <Box>
-              <Typography variant="h6" className="section-title">
+              <Typography variant="h6" color="textPrimary" sx={{ fontWeight: 600 }} className="section-title">
                 Attendance Details
               </Typography>
               <Typography variant="body2" className="section-subtitle" color={'textSecondary'}>
@@ -722,7 +782,7 @@ const AttendanceManagementSystem = () => {
                       </TableCell>
                       <TableCell>
                         <Chip
-                          label={`${row.percentage}%`}
+                          label={`${row.percentage || 0}%`}
                           className={`percentage-chip ${row.percentage >= 75 ? 'success' : row.percentage >= 50 ? 'warning' : 'error'}`}
                           size="small"
                         />
