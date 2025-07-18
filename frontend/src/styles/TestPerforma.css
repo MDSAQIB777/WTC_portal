@@ -10,8 +10,8 @@
 .left-panel {
   width: 300px;
   padding: 20px;
-  background-color: var(--filter-paper-bg);
-  color: var(--text-color, #000);
+  background-color: #1e2a38;
+  color: white;
   border-radius: 8px;
   margin-right: 20px;
   height: auto;
@@ -22,36 +22,17 @@
   margin-bottom: 18px;
   text-align: center;
   font-size: 18px;
-  color: inherit;
 }
 
-/* Input Styling */
-.form-input {
+.left-panel input,
+.left-panel textarea {
   width: 100%;
   padding: 10px;
-  margin-bottom: 14px;
-  font-size: 14px;
+  margin-bottom: 14px; /* Increased padding between fields */
+  border: none;
   border-radius: 4px;
-  border: 1px solid #ccc;
+  font-size: 14px;
   box-sizing: border-box;
-  outline: none;
-}
-
-.light-input {
-  background-color: #fff !important;
-  color: #000 !important;
-  border: 1px solid #ccc !important;
-}
-
-.dark-input {
-  background-color: #2e2e2e !important;
-  color: #fff !important;
-  border: 1px solid #444 !important;
-}
-
-.form-input:focus {
-  border-color: #1976d2;
-  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
 }
 
 .left-panel label {
@@ -77,35 +58,33 @@
   background-color: #125a9c;
 }
 
+
 .right-panel {
   flex: 1;
-  background-color: var(--filter-paper-bg);
+  background-color: white;
   padding: 30px 60px;
   border-radius: 8px;
-  overflow: hidden; /* removes scrollbars */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
   line-height: 1.8;
-  color: var(--text-color, #000);
-  height: fit-content;
+  color: #000;
 }
 
-
-/* Main Certificate Box */
 .certificate {
   max-width: 900px;
   margin: 0 auto;
   text-align: left;
   border: 1px solid #aaa;
-  padding: 30px 30px 10px 30px; /* Reduced bottom padding */
-  background-color: inherit;
-  box-sizing: border-box;
+  padding: 30px;
+  background-color: #fff;
 }
 
 .certificate h2 {
   text-align: center;
   margin-bottom: 10px;
+  color: #000;
   font-size: 20px;
   font-weight: bold;
-  color: inherit;
 }
 
 .certificate h3 {
@@ -135,7 +114,12 @@
   display: inline-block;
   width: 48%;
 }
-
+.row span b{
+  width: fit-content;
+}
+.row span p{
+  width: fit-content;
+}
 .cert-signatures {
   display: flex;
   justify-content: space-between;
@@ -152,19 +136,10 @@
   text-align: center;
 }
 
-.cert-signatures span:first-of-type b {
-  position: relative;
-  right: 75px;
-}
-
-.cert-signatures span:last-of-type b {
-  position: relative;
-  right: 50px;
-}
-
 .cert-footer {
   margin-top: 40px;
   font-size: 13px;
+  border-top: none;
   padding-top: 15px;
 }
 
@@ -172,8 +147,7 @@
   width: 100%;
   font-size: 15px;
   text-align: center;
-  margin-top: 25px;
-  margin-bottom: 20px;
+  margin-top: 16px;
   font-weight: bold;
   display: flex;
   justify-content: center;
@@ -213,39 +187,6 @@
   width: 48%;
 }
 
-/* Theme-sensitive text */
-.certificate b {
-  color: var(--b-color, inherit);
-}
-
-/* Certificate wrapper */
-#certificate-content {
-  height: auto;
-  min-height: unset;
-}
-
-/* Only force min height during export */
-#certificate-content.light-export {
-  min-height: 1122px !important;
-  background-color: #fff !important;
-  color: #000 !important;
-}
-
-#certificate-content.light-export .row span,
-#certificate-content.light-export .remarks-center,
-#certificate-content.light-export .cert-signatures span,
-#certificate-content.light-export .cert-footer span,
-#certificate-content.light-export h2,
-#certificate-content.light-export h3,
-#certificate-content.light-export b {
-  color: #000 !important;
-}
-
-#certificate-content.light-export hr {
-  border-top: 3px solid black !important;
-}
-
-/* Mobile responsiveness */
 @media (max-width: 768px) {
   .certificate-page {
     flex-direction: column;

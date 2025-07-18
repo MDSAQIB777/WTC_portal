@@ -13,6 +13,7 @@ import CoursePage from './Pages/Registration/CoursePage';
 import CertificateLandingPage from './Pages/CertificateLandingPage';
 import CertificateCompletionPage from './Pages/CertificateCompletionPage';
 import AboutPage from './Pages/AboutPage';
+import SessionalPerforma from './Pages/SessionalPerforma';
 
 import AttendancePage from './Pages/AttendancePage';
 
@@ -23,6 +24,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import TestTemplatePage from './Pages/TestTemplate'; 
 import CompletionCertificatePage from './Pages/CertificateCompletionPage';
 import TestPerforma from './Pages/TestPerforma'; // adjust path if needed
+import CertificateTp from './Pages/CertificateTp';
+import DetailsPage from './Pages/DetailsPage';
 
 function App() {
   // Theme state and toggle logic
@@ -112,14 +115,17 @@ function AppRoutesWrapper({ darkMode, setDarkMode }) {
           <Route path="/certificatelandingpage" element={<CertificateLandingPage />} />
           <Route path="/certificate" element={<CertificateCompletionPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/details/:ticketId" element={<DetailsPage />} />
 
           {/* ✅ Certificate Sub-Routes */}
           {/* <Route path="/generate/timeperiod" element={<TimePeriodPage />} /> */}
           <Route path="/generate/testtemplate" element={<TestTemplatePage />} /> 
           <Route path="/generate/completion" element={<CompletionCertificatePage />} />
           <Route path="/generate/performa" element={<TestPerforma darkMode={darkMode} />} />
-          {/* <Route path="/generate/sessional" element={<SessionalPerformancePage />} /> */}
-
+          <Route path="/generate/sessional" element={<SessionalPerforma />} /> 
+          <Route path="/generate/training" element={<CertificateTp />} />
+          
+          {/* Attendance Page */}
           <Route path="/attendance" element={<AttendancePage />} />
         </Routes>
       </Box>

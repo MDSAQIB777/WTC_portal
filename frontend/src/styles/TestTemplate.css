@@ -1,4 +1,5 @@
-/* Test Template Page  By -Muklendra Pratap Rao */
+                                            /* Test Template By- Muklendra Pratap Rao */
+
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap');
 
 * {
@@ -19,7 +20,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* ==== Left Form ==== */
 .form-section {
   flex: 1 1 300px;
   background: #fff;
@@ -27,12 +27,6 @@ body {
   border: 1px solid #ddd;
   border-radius: 6px;
   max-width: 400px;
-}
-
-.form-section h2 {
-  font-size: 20px;
-  margin-bottom: 15px;
-  text-align: center;
 }
 
 .form-group {
@@ -54,7 +48,6 @@ body {
   border-radius: 4px;
 }
 
-/* General button style */
 .form-section button {
   width: 100%;
   padding: 10px;
@@ -72,58 +65,89 @@ body {
   background-color: #0056b3;
 }
 
-/* ==== Ticket Fetch ==== */
-.ticket-fetch {
-  margin-bottom: 15px;
+/* Student Entry Section */
+.student-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
-.ticket-fetch .ticket-row {
+.student-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-left: 4px solid #007bff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: 0.2s;
   display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
-.ticket-fetch input {
-  flex: 1;
+.student-card:hover {
+  background-color: #f1f9ff;
 }
 
-.ticket-fetch button {
-  background-color: #28a745;
-}
-
-.ticket-fetch button:hover {
-  background-color: #1e7e34;
-}
-
-/* ==== Student Entry ==== */
-.student-entry {
+.student-inputs {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  margin-bottom: 10px;
 }
 
-.student-entry input {
-  flex: 1;
-  width:350px;
-  min-width: 120px;
-  /* padding: 8px 10px; */
+.student-inputs input {
+  flex: 1 1 150px;
+  padding: 8px;
+  font-size: 14px;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
 
-.student-entry button {
-  padding: 6px 12px;
-  background-color: #007bff;
+.student-inputs .fetch-btn {
+  padding: 8px 10px;
+  background-color: #28a745;
+  color: white;
   border: none;
-  color: #ffffff;
   border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  font-weight: bold;
 }
 
-.student-entry button:hover {
-  background-color: #e0a800;
+.student-inputs .fetch-btn:hover {
+  background-color: #218838;
+}
+
+.delete-btn {
+  align-self: flex-end;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.add-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  border: none;
+  width: 100%;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.add-btn:hover {
+  background-color: #0056b3;
 }
 
 input::placeholder {
@@ -133,7 +157,7 @@ input::placeholder {
   opacity: 1;
 }
 
-/* ==== Right Preview ==== */
+/* Template Right Preview */
 .test-template {
   flex: 1 1 600px;
   background: white;
@@ -215,7 +239,10 @@ input::placeholder {
   margin-bottom: 5px;
 }
 
-/* Responsive fallback */
+.underlined-title {
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .test-template-layout {
     flex-direction: column;
@@ -225,8 +252,4 @@ input::placeholder {
   .form-section {
     width: 100%;
   }
-}
-
-.underlined-title {
-  text-decoration: underline;
 }

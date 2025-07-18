@@ -72,21 +72,39 @@ const TestTemplate = () => {
     }
     setStudents([...students, { name: "", ticketNo: "", trade: "" }]);
   };
+ 
+  const handleDeleteStudent = (index) => {
+  const updated = students.filter((_, i) => i !== index);
+  setStudents(updated);
+};
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // PDF Generation
   const generatePDF = async () => {
-    const canvas = await html2canvas(letterRef.current, { scale: 2, useCORS: true });
-    const imgData = canvas.toDataURL("image/png");
-    const pdf = new jsPDF("p", "pt", "a4");
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-    pdf.save(`Letter_${formData.ticketNo}.pdf`);
-  };
+  const canvas = await html2canvas(letterRef.current, {
+    scale: 1.5,           
+    useCORS: true,
+  });
+
+  const imgData = canvas.toDataURL("image/jpeg", 1.5); 
+  const pdf = new jsPDF({
+    orientation: "p",
+    unit: "pt",
+    format: "a4",
+    compress: true,
+  });
+
+  const pdfWidth = pdf.internal.pageSize.getWidth();
+  const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+  pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+  pdf.save(`Letter_${formData.ticketNo}.pdf`);
+};
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "xxxxx";
@@ -97,38 +115,40 @@ const TestTemplate = () => {
   return (
     <div className="test-template-layout">
       <div className="form-section">
-        <h2 className="underlined-title">Fill Details</h2>
+        <h3 className="underlined-title">👨‍🎓 Add Students</h3>
+<div className="student-container">
+  {students.map((student, idx) => (
+    <div key={idx} className="student-card">
+      <div className="student-inputs">
+        <input
+          type="text"
+          placeholder="🎫 टिकट नंबर"
+          value={student.ticketNo}
+          onChange={(e) => handleStudentChange(idx, "ticketNo", e.target.value)}
+        />
+        <button className="fetch-btn" onClick={() => handleFetchStudent(idx)}>🔍Fetch</button>
+        <input
+          type="text"
+          placeholder="👤 नाम"
+          value={student.name}
+          onChange={(e) => handleStudentChange(idx, "name", e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="🛠️ ट्रेड"
+          value={student.trade}
+          onChange={(e) => handleStudentChange(idx, "trade", e.target.value)}
+        />
+      </div>
+      <button className="delete-btn" onClick={() => handleDeleteStudent(idx)}>🗑️ Remove</button>
+    </div>
+  ))}
+</div>
 
-        <h3 className="underlined-title">👨‍🎓 Add Students (max 10)</h3>
-        {students.map((student, idx) => (
-          <div key={idx} className="form-group student-entry">
-            <input
-              type="text"
-              placeholder="टिकट नंबर"
-              value={student.ticketNo}
-              onChange={(e) => handleStudentChange(idx, "ticketNo", e.target.value)}
-            />
-            <button onClick={() => handleFetchStudent(idx)}>Fetch</button>
-            <input
-              type="text"
-              placeholder="नाम"
-              value={student.name}
-              onChange={(e) => handleStudentChange(idx, "name", e.target.value)}
-            />
-            <input
-              type="text"
-              placeholder="ट्रेड"
-              value={student.trade}
-              onChange={(e) => handleStudentChange(idx, "trade", e.target.value)}
-            />
-          </div>
-        ))}
-
-        <hr />
-
-        {students.length < 10 && (
-          <button onClick={handleAddStudent}>➕ Add Student</button>
-        )}
+{students.length < 10 && (
+  <button className="add-btn" onClick={handleAddStudent}>➕ Add Student</button>
+)}
+<hr />
 
 
 

@@ -1,7 +1,3 @@
-
-/* FilterPage.js */
-
-/* Use theme background for paper */
 .MuiPaper-root.paper-filter {
   background: var(--filter-paper-bg, #fff);
   border-radius: 0;

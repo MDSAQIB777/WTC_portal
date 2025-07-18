@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import axios from 'axios';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable'; // ✅ Correct import
-
+import {Link} from 'react-router-dom';
 import {
   Box,
   Paper,
@@ -143,8 +143,6 @@ export default function FilterPage() {
       batchFilter = `${startYear}-${endYear}`;
       await handleFilterChange('Cyear', batchFilter);
       console.log(batchFilter);
-      await handleFilterChange('Cyear', batchFilter);
-      console.log(batchFilter);
     } else if (batchType === 'financial') {
       // Financial year format: single year (e.g., 2023 = Apr 2023 to Mar 2024)
       batchFilter = `${startYear}`;
@@ -164,43 +162,38 @@ export default function FilterPage() {
     setError('');
   }, []);
 
-  const exportToPDF = () => {
-    if (!sampleData.length) return;
+  // Validate date range - returns validation result without setting state
+  const validateDateRange = useCallback((startDate, endDate) => {
+    if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+      return { isValid: false, error: 'End date must be greater than or equal to start date' };
+    }
+    return { isValid: true, error: '' };
+  }, []);
 
-    const doc = new jsPDF();
+  // Enhanced date filter with validation
+  const handleDateFilter = useCallback((key, value) => {
+    if (key === 'from_date' || key === 'to_date') {
+      const otherDateKey = key === 'from_date' ? 'to_date' : 'from_date';
+      const otherDateValue = filters[otherDateKey];
 
-    const tableColumn = [
-      'Ticket ID',
-      'Start Date',
-      'End Date',
-      'Status',
-      'Trainee Description',
-      'Remarks',
-      'Unit',
-      'Training Period'
-    ];
+      let validation = { isValid: true, error: '' };
 
-    const tableRows = sampleData.map(item => [
-      item.ticket_id,
-      item.date_of_appointment?.split('T')[0] || item.start_date?.split('T')[0] || '',
-      item.end_date?.split('T')[0] || '',
-      item.status || '',
-      item.trainee_description || '',
-      item.remarks || '',
-      item.unit_custodian_otherDetails || item.unit_custodian_otherdetails || '',
-      item.training_period || ''
-    ]);
+      if (key === 'from_date' && otherDateValue) {
+        validation = validateDateRange(value, otherDateValue);
+      } else if (key === 'to_date' && otherDateValue) {
+        validation = validateDateRange(otherDateValue, value);
+      }
 
-    autoTable(doc, {
-      head: [tableColumn],
-      body: tableRows,
-      startY: 20,
-      styles: { fontSize: 8 },
-      headStyles: { fillColor: [22, 160, 133] },
-    });
+      if (!validation.isValid) {
+        setError(validation.error);
+        return;
+      } else {
+        setError('');
+      }
+    }
 
-    doc.save('filtered_results.pdf');
-  };
+    handleFilterChange(key, value);
+  }, [filters, validateDateRange, handleFilterChange]);
 
 
   return (
@@ -306,8 +299,8 @@ export default function FilterPage() {
                     onChange={(e) => handleFilterChange('training_period', e.target.value)}
                   >
                     <MenuItem value="">Select Training Period</MenuItem>
-                    <MenuItem value="02 Y">02 Y</MenuItem>
-                    <MenuItem value="01 Y">01 Y</MenuItem>
+                    <MenuItem value="02 Y">02 yr</MenuItem>
+                    <MenuItem value="01 Y">01 yr</MenuItem>
                     <MenuItem value="06 M">06 M</MenuItem>
                     <MenuItem value="12 D">12 D</MenuItem>
                     <MenuItem value="78 D">78 D</MenuItem>
@@ -316,6 +309,7 @@ export default function FilterPage() {
                     <MenuItem value="01 W">01 W</MenuItem>
                     <MenuItem value="04 W">04 W</MenuItem>
                     <MenuItem value="21 D">21 D</MenuItem>
+                    <MenuItem value="01 Y">01 Y</MenuItem>
                     <MenuItem value="06 W">06 W</MenuItem>
                   </Select>
                 </FormControl>
@@ -327,7 +321,7 @@ export default function FilterPage() {
                     onChange={(e) => handleFilterChange('remarks', e.target.value)}
                   >
                     <MenuItem value="">Select Remarks</MenuItem>
-                    <MenuItem value="Induction Courses(Railway)">Induction Courses(Railway)</MenuItem>
+                    <MenuItem value="Induction Courses(Railway)">Induction Courses (Railway)</MenuItem>
                     <MenuItem value="Promotional Course(Railway)">Promotional Course (Railway)</MenuItem>
                     <MenuItem value="Refresher Course(Railway)">Refresher Course (Railway)</MenuItem>
                     <MenuItem value="Special Course(Railway)">Special Course (Railway)</MenuItem>
@@ -531,9 +525,16 @@ export default function FilterPage() {
                 startIcon={<DownloadIcon />}
                 sx={{ textTransform: 'none' }}
                 disabled={sampleData.length === 0}
-                onClick={exportToPDF}
               >
                 Export
+              </Button>
+              <Button
+                variant="contained"
+                startIcon={<SearchIcon />}
+                sx={{ textTransform: 'none' }}
+                disabled={loading}
+              >
+                Search
               </Button>
             </Box>
           </Box>
@@ -560,7 +561,6 @@ export default function FilterPage() {
               </Box>
             </Box>
           )}
-
           <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
@@ -573,6 +573,7 @@ export default function FilterPage() {
                   <TableCell sx={{ fontWeight: 600, minWidth: 150 }}>Remarks</TableCell>
                   <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>Unit</TableCell>
                   <TableCell sx={{ fontWeight: 600, minWidth: 140 }}>Training Period</TableCell>
+                  <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>More Details</TableCell> 
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -600,7 +601,14 @@ export default function FilterPage() {
                       <TableCell>{item.remarks}</TableCell>
                       <TableCell>{item.unit_custodian_otherDetails || item.unit_custodian_otherdetails}</TableCell>
                       <TableCell>{item.training_period}</TableCell>
-                      <TableCell>{item.batch}</TableCell>
+                      <TableCell>
+                        <Link
+                          to={`/details/${item.ticket_id}`}
+                          style={{ color: '#1976d2', textDecoration: 'underline', fontWeight: 500 }}
+                        >
+                          View
+                        </Link>
+                      </TableCell>
                     </TableRow>
                   ))
                 ) : (
@@ -626,3 +634,4 @@ export default function FilterPage() {
     </Box>
   );
 }
+
