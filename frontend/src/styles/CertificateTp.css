@@ -1,17 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap');
+
+* {
+  box-sizing: border-box;
+} 
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  background-color: #f5f5f5;
+}
 /* Main container */
 .certificate-tp-container {
   display: flex;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
+  gap: 20px;
+  padding: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 /* Form section */
 .certificate-tp-form-section {
-  width: 350px;
+  flex: 1 1 300px;
+  background: #fff;
   padding: 20px;
-  background-color: #f5f5f5;
-  border-right: 1px solid #ddd;
-  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-width: 400px;
 }
 
 .certificate-tp-input-group {
@@ -19,49 +33,78 @@
 }
 
 .certificate-tp-input-group label {
-  display: block;
+  font-size: 1.2rem;
   margin-bottom: 5px;
-  font-weight: bold;
+  font-weight: 500;
+}
+#textarea {
+  height: 80px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 1px 1px 2px black;
+  resize: vertical;
+  line-height: 1.4;
+  font-family: inherit;
 }
 
-.certificate-tp-input-group input,
-.certificate-tp-input-group textarea {
+
+input:focus,
+#textarea:focus {
+  outline: none;
+  border-color: #4a4a4b;
+  box-shadow: 0 0 4px #4d4f50;
+}
+.certificate-tp-input-group input {
   width: 100%;
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 4px;
-}
-
-.certificate-tp-input-group textarea {
-  resize: vertical;
-  min-height: 60px;
+  border-radius: 4px;
+  box-shadow: 1px 1px 2px black;
 }
 
 /* Buttons */
-.certificate-tp-add-btn,
-.certificate-tp-generate-btn {
+.certificate-tp-container button {
   width: 100%;
   padding: 10px;
-  margin: 10px 0;
-  background-color: #4CAF50;
+  font-size: 15px;
+  background-color: #007bff;
   color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  margin-bottom: 0px;
+  transition: background-color 0.3s ease;
+}
+
+.certificate-tp-container button:hover{
+    background-color: #0056b3;
 }
 
 .certificate-tp-generate-btn {
   background-color: #2196F3;
 }
 
-.certificate-tp-remove-btn {
+.certificate-tp-add-btn{
+margin-top: 10px;
+}
+
+#certificate-tp-remove-btn {
   padding: 5px 10px;
   background-color: #f44336;
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
+  width: 40%;
   cursor: pointer;
 }
+
+#certificate-tp-remove-btn:hover{
+background-color: rgb(119, 3, 3);
+}
+
 
 /* Apprentice list */
 .certificate-tp-apprentice-list {
@@ -81,43 +124,53 @@
 
 /* Certificate preview */
 .certificate-tp-preview {
-  flex: 1;
-  padding: 40px;
-  background-color: white;
-  overflow-y: auto;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+  padding-left: 80px;
+  padding-right: 50px;
+  padding-top: 10px;
+  flex: 1 1 600px;
+  background-color: #fff;
 }
 
 .certificate-tp-letter-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
 }
 
 .certificate-tp-logo-area img {
-  height: 80px;
+  height: 180px;
+  float: left;
 }
 
 .certificate-tp-center-title {
-  font-size: 18px;
-  font-weight: bold;
   text-align: center;
+  width: 500px;
+  height: 100px;
+  font-weight: 800;
+  padding: 0;
+  margin-top: 0;
+  top: 0;
+  font-size: 20px;
+  /* margin-bottom: 20px; */
 }
 
 .certificate-tp-right-header {
-  text-align: right;
+  text-align: left;
+  margin-top: 40px;
+  width: 450px;
   font-size: 14px;
 }
 
 .certificate-tp-separator {
   border: 1px solid #000;
-  margin: 20px 0;
 }
 
 .certificate-tp-letter-info {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
 }
 
 .certificate-tp-date {
@@ -130,7 +183,7 @@
 }
 
 .certificate-tp-subject {
-  margin: 15px 0;
+  margin: 5px 0;
 }
 
 .certificate-tp-subject span {
@@ -149,13 +202,13 @@
 .certificate-tp-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 20px 0;
+  margin: 10px 0;
 }
 
 .certificate-tp-table th,
 .certificate-tp-table td {
   border: 1px solid #000;
-  padding: 8px;
+  padding: 5px;
   text-align: center;
 }
 
@@ -165,10 +218,10 @@
 
 /* Signature and footer */
 .certificate-tp-signature {
-  margin-top: 30px;
+  margin-top: 50px;
   text-align: right;
 }
 
 .certificate-tp-copy-note {
-  margin-top: 30px;
+  margin-top: 10px;
 }

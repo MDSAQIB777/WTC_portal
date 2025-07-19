@@ -60,7 +60,7 @@ const CertificateTp = () => {
     pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
     pdf.save(`Certificate_${data.address || "unknown"}.pdf`);
   };
-
+ 
   return (
     <div className="certificate-tp-container">
       {/* FORM SECTION */}
@@ -80,10 +80,10 @@ const CertificateTp = () => {
         <div className="certificate-tp-input-group">
           <label>Address</label>
           <textarea
+            id="textarea"
             name="address"
             value={data.address}
             onChange={handleChange}
-            rows="3"
           />
         </div>
         
@@ -171,7 +171,7 @@ const CertificateTp = () => {
             <div key={idx} className="certificate-tp-apprentice-item">
               <span>{app.name || 'New Apprentice'}</span>
               <button 
-                className="certificate-tp-remove-btn"
+                id="certificate-tp-remove-btn"
                 onClick={() => removeApprentice(idx)}
               >
                 Remove
@@ -199,7 +199,7 @@ const CertificateTp = () => {
             Office of the Director<br />
             <strong>Supervisors' Training Centre</strong><br />
             Northern Railway<br />
-            Charbagh, Lucknow – 226005
+            Charbagh, Lucknow  226005
           </div>
         </div>
 
@@ -225,13 +225,12 @@ const CertificateTp = () => {
                     <br />
                   </React.Fragment>
                 ))}
-                Lucknow
               </>
             ) : (
               <>
                 XXXXXX<br />
-                XXXXXXXXXXXX<br />
-                XXXXX, Lucknow
+                XXXXXX<br />
+                XXXXXX
               </>
             )}
           </p>
