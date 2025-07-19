@@ -20,13 +20,14 @@ export const setCompletionDate = async (application_id , training_period) => {
     }
     const query = `
         UPDATE registration
-        SET end_date = (date_of_appointment + INTERVAL '${training_days} days')
+        SET end_date = date_of_appointment + ($2 || ' days')::interval
         WHERE application_id = $1
+        RETURNING end_date;
     `;
 
         try {
-            const update = await client.query(query , [application_id]);
-            return { message: `Completion data updated` };
+            const update = await client.query(query , [application_id , training_days]);
+            return { message: `Completion data updated` , end_date: update.rows[0].end_date };
         } catch (error) {
             console.error("Error computing completion date:", error);
             throw new Error("Failed to compute completion date");

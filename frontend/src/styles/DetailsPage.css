@@ -259,3 +259,17 @@ body {
     transform: translateY(0);
   }
 }
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+.errorText {
+  font-size: 200;
+  color: red;
+  font: bold;
+}
