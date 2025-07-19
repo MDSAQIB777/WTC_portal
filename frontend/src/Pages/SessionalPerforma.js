@@ -111,7 +111,7 @@ const SessionalPerforma = () => {
       margin: [0.2, 0.2], // tight margins (in inches)
       filename: 'sessional_performa.pdf',
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 1.5, useCORS: true },
+      html2canvas: { scale: 1, useCORS: true },
       jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
     };
     html2pdf().set(opt).from(content).save();
@@ -171,17 +171,23 @@ const SessionalPerforma = () => {
               <div className="row"><span><b>TRADE TESTING OFFICER:</b> {form.tradeTestingOfficer}</span></div>
             </div>
 
-            <div className="cert-right" style={{ position: 'relative', top: '25px' }}>
-              <div className="row"><span><b>STATION:</b> {form.station}</span></div>
-              <div className="row"><span><b>DEPARTMENT:</b> {form.department}</span></div>
+            <div className="cert-right">
+              <div className="row" style={{position:'relative',top:'30px'}}><span><b>STATION:</b> {form.station}</span></div>
+              <div className="row" style={{position:'relative',top:'30px'}}><span><b>DEPARTMENT:</b> {form.department}</span></div>
             </div>
           </div>
 
           <hr />
 
-          <div className="row" style={{height:'45px'}}>
+          <div className="row">
             <span><b>PARTICULAR OF TRADE TEST</b><br /><b>TOTAL MARKS: 300</b></span>
-            <span style={{ position: 'relative', right: '45px' }}><b>(PASS MARKS - 180 FOR GENERAL & OBC CANDIDATES)<br /><p style={{ position: 'relative', left: '70px', bottom: '10px', fontSize: '14px' }}>(150 FOR SC/ST CANDIDATES)</p></b></span>
+            <span style={{ position: 'relative', width: 'fit-content' }}>
+              <b>
+                (PASS MARKS - 180 FOR GENERAL & OBC CANDIDATES)
+                <br />
+                <span style={{ marginLeft: '70px' }}>(150 FOR SC/ST CANDIDATES)</span>
+              </b>
+            </span>
           </div>
           <hr />
 
@@ -189,7 +195,7 @@ const SessionalPerforma = () => {
           <div className="row"><span><b>TOTAL MARKS OBTAINED:</b> {form.totalMarksObtained}</span></div>
           <div className="spacer-100px" />
           <div className="cert-signatures">
-            <span><b style={{ display: 'block', width: 'fit-content', position: 'relative', left: '-42px' }} >SIGNATURE OF SHOP SUPDT<br /><p style={{ position: 'relative', right: '60px' }}>(With Seal)</p></b></span>
+            <span><b style={{ display: 'block', width: 'fit-content', position: 'relative', left: '-50px' }} >SIGNATURE OF SHOP SUPDT<br /><p style={{ position: 'relative', right: '60px' }}>(With Seal)</p></b></span>
             <span><b style={{ position: 'relative', left: '-50px' }}>SIGNATURE OF OFFICER INCHARGE<br /><p style={{ position: 'relative', right: '90px' }}>(With Seal)</p></b></span>
           </div>
           <hr />
@@ -213,11 +219,9 @@ const SessionalPerforma = () => {
               <tr><td colSpan="2" style={{ textAlign: 'end' }}><b><b>GRAND TOTAL</b></b></td><td><b>100</b></td><td><b>{form.totalMarks}</b></td></tr>
             </tbody>
           </table>
-
-          <br />
           <div className="last-sign">
-            <div><b>DIRECTOR/STC/CB</b></div>
-            <div><b>Chief Inst./WTC/CB</b></div>
+            <div><b style={{position:'relative',top:'20px'}}>DIRECTOR/STC/CB</b></div>
+            <div><b style={{position:'relative',top:'20px'}}>Chief Inst./WTC/CB</b></div>
           </div>
 
         </div>
