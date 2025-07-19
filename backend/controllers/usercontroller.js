@@ -190,6 +190,7 @@ export const getUserByTicketId = async (req, res) => {
     let query = `SELECT * FROM wtc_trainees_details w JOIN registration r 
     ON w.application_id = r.application_id`;
 
+    const attendanceQuery = `SELECT * FROM attendance WHERE ticket_id = $1`
     let values = [];
     if (ticket_id) {
       query += ` WHERE w.ticket_id = $1`;
@@ -200,11 +201,13 @@ export const getUserByTicketId = async (req, res) => {
     }
 
     const result = await client.query(query, values);
+    const attendance = await client.query(attendanceQuery , [ticket_id])
+    console.log(attendance.rows)
     if (result.rows.length === 0) {
       return res.status(404).json({ message: "User not found" });
     }
 
-    return res.status(200).json(result.rows[0]);
+    return res.status(200).json({details : result.rows[0] , attendance : attendance.rows});
   } catch (error) {
     console.error("Error fetching user:", error);
     return res.status(500).json({ error: error.message });
