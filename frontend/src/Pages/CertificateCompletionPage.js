@@ -45,7 +45,7 @@ const CertificateCompletionPage = () => {
   const handleFetchDetails = async () => {
     try {
       const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketNo}`);
-      const record = response.data;
+      const record = response.data?.details;
       if (!record) {
         alert("Ticket not found.");
         return;

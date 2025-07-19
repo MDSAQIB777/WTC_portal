@@ -34,7 +34,7 @@ const SessionalPerforma = () => {
 
     try {
       const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${form.ticketNo}`);
-      const data = response.data;
+      const data = response.data?.details;
       const classTest = parseFloat(data.marksClassTest) || 0;
       const attendance = parseFloat(data.marksAttendance) || 0;
       const participation = parseFloat(data.marksParticipation) || 0;

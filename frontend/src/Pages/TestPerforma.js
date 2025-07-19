@@ -42,7 +42,7 @@ const TestPerforma = () => {
   const fetchCertificateData = async (ticketId) => {
     try {
       const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticketId}`);
-      const data = response.data;
+      const data = response.data?.details;
 
       setForm(prev => ({
         ...prev,

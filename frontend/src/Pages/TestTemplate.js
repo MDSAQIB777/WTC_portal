@@ -36,7 +36,7 @@ const TestTemplate = () => {
 
     try {
       const response = await axios.get(`http://localhost:5000/users/getUserDetails?ticket_id=${ticket}`);
-      const data = response.data;
+      const data = response.data?.details;
 
       if (!data.name) return alert("❌ Ticket number not found.");
 

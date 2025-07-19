@@ -199,6 +199,9 @@ export const getUserByTicketId = async (req, res) => {
     if (result.rows.length === 0) {
       return res.status(404).json({ message: "User not found" });
     }
+    if(attendance.rows.length === 0) {
+      return res.status(200).json({details : result.rows[0]})
+    }
 
     return res.status(200).json({details : result.rows[0] , attendance : attendance.rows});
   } catch (error) {
