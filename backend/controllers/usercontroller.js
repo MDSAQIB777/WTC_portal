@@ -10,19 +10,12 @@ import client from "../config.js";
 import { generateTicketId } from "../services/uniqueid.js";
 import { promises as fs } from "fs";
 import path from "path";
+import { setCompletionDate } from "../services/completionDate.js";
+import { parseDate } from "../services/dateParsing.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const parseDate = (input) => {
-  if (!input || typeof input !== "string") return null;
-  const parts = input.split("/");
-  if (parts.length === 3) {
-    const [day, month, year] = parts;
-    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-  }
-  return input; // fallback if already correct
-};
 export const registerStudent = async (req, res) => {
   try {
     const {
@@ -289,6 +282,23 @@ export const deleteUsersWithoutCourseDetails = async () => {
   } catch (error) {
     console.error("Error deleting users without course details:", error);
     throw error;
+    
+  }
+}
+
+export const updateEndate =async (req , res) => {
+  const {application_id , training_period} = req.body;
+  console.log(req.body)
+  if (!application_id || !training_period) {
+    return res.status(400).json({ message: "Application ID and training period are required" });
+  }
+
+  try {
+    const updatedEndDate = await setCompletionDate(application_id, training_period);
+    return res.status(200).json(updatedEndDate);
+  } catch (error) {
+    console.error("Error updating end date:", error);
+    return res.status(500).json({ message: "Internal server error", error });
     
   }
 }

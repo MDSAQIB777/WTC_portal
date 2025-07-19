@@ -7,6 +7,7 @@ import { updateStatuses } from '../services/Status.js';
 import { setCompletionDate } from "../services/completionDate.js";
 import { getTrainingSplit } from '../services/traineedes.js';
 import { generateTicketId } from '../services/uniqueid.js';
+import { parseDate } from '../services/dateParsing.js';
 
 dotenv.config();
 
@@ -19,8 +20,11 @@ export const traineedetail = async (req, res) => {
       unit_custodian_otherDetails,
       training_period,
       remarks,
-      designation
+      designation,
+      end_date
     } = req.body;
+
+    console.log(end_date)
 
     // Make sure we stringify the array to insert into jsonb field
     const jsonbTrainingDescription = await getTrainingSplit(training_period);
@@ -53,8 +57,11 @@ export const traineedetail = async (req, res) => {
     await client.query(query, values);
 
     //After inserting trainee details , update the completion date of training in registration table
-    const completionDateResult = await setCompletionDate(application_id, training_period);
-    console.log(completionDateResult.message);
+    const updateQuery = `UPDATE registration 
+    SET end_date = $1
+    WHERE application_id = $2`
+
+    await client.query(updateQuery , [parseDate(end_date) , application_id])
 
     res.status(201).json({ message: "Trainee details saved successfully" });
   } catch (error) {
