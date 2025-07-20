@@ -87,11 +87,11 @@ export default function Navbar({
         )}
         
         {/* Dark mode toggle */}
-        <Tooltip title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+        {/* <Tooltip title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
           <IconButton color="inherit" sx={{ ml: 2 }} onClick={onToggleDarkMode} aria-label="toggle dark mode">
             {darkMode ? <DarkMode /> : <LightMode />}
           </IconButton>
-        </Tooltip>
+        </Tooltip> */}
       </Toolbar>
     </AppBar>
   );

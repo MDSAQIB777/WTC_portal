@@ -214,9 +214,9 @@
     color: #fff;
   }
   
-  .editable-cell.editable {
+  /* .editable-cell.editable {
     background-color: #424242;
-  }
+  } */
   
   .editable-cell.has-changes {
     background-color: #5d4037;
