@@ -36,7 +36,6 @@ CREATE TABLE wtc_trainees_details (
     remarks VARCHAR(255),
     status VARCHAR(20) DEFAULT 'pending',
     designation VARCHAR(225),
-    designation VARCHAR(225),
     CONSTRAINT fk_application_id FOREIGN KEY (application_id)
         REFERENCES registration(application_id)
         
