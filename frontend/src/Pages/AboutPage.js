@@ -39,8 +39,8 @@ const AboutPage = () => {
         <div className="leader-row center">
           <div className="leader-card director">
             <img src={director} alt="Director" className="leader-img" />
-            <h3 className="leader-name">Director</h3>
-            <p className="leader-role">Mentor & Visionary</p>
+            <h3 className="leader-name">A. N. Siddiqui</h3>
+            <p className="leader-role">Director</p>
           </div>
         </div>
 
@@ -53,7 +53,7 @@ const AboutPage = () => {
           </div>
           <div className="leader-card">
             <img src={Mnan} alt="Manan" className="leader-img" />
-            <h3 className="leader-name">Manan</h3>
+            <h3 className="leader-name">Manavendra Singh</h3>
             <p className="leader-role">Advisor</p>
           </div>
         </div>

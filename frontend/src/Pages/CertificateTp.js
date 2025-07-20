@@ -1,3 +1,4 @@
+
                         /**Training Perios made by Harsh Singh */
 /*Updated by Ayush Pal */
 import React, { useState, useRef } from "react";
@@ -60,15 +61,20 @@ const CertificateTp = () => {
     const pdfWidth = pdf.internal.pageSize.getWidth();
     const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
     pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-    pdf.save(`Certificate_${data.address || "unknown"}.pdf`);
+    pdf.save(`Certificate_${data.address || "Traning Period"}.pdf`);
   };
- 
+
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "________";
+    const [year, month, day] = dateStr.split("-");
+    return `${day}/${month}/${year}`;
+  };
+
   return (
     <div className="certificate-tp-container">
-      {/* FORM SECTION */}
       <div className="certificate-tp-form-section">
         <h2>Training Period Details</h2>
-        
+
         <div className="certificate-tp-input-group">
           <label>Issue Date</label>
           <input
@@ -78,7 +84,7 @@ const CertificateTp = () => {
             onChange={handleChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>Address</label>
           <textarea
@@ -88,7 +94,7 @@ const CertificateTp = () => {
             onChange={handleChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>Reference No.</label>
           <input
@@ -98,7 +104,7 @@ const CertificateTp = () => {
             onChange={handleChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>Subject</label>
           <input
@@ -110,7 +116,7 @@ const CertificateTp = () => {
         </div>
 
         <h3>Apprentices</h3>
-        
+
         <div className="certificate-tp-input-group">
           <label>Name</label>
           <input
@@ -120,7 +126,7 @@ const CertificateTp = () => {
             onChange={handleNewApprenticeChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>T. No.</label>
           <input
@@ -130,7 +136,7 @@ const CertificateTp = () => {
             onChange={handleNewApprenticeChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>Trade Name</label>
           <input
@@ -140,7 +146,7 @@ const CertificateTp = () => {
             onChange={handleNewApprenticeChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>From Date</label>
           <input
@@ -150,7 +156,7 @@ const CertificateTp = () => {
             onChange={handleNewApprenticeChange}
           />
         </div>
-        
+
         <div className="certificate-tp-input-group">
           <label>To Date</label>
           <input
@@ -161,10 +167,7 @@ const CertificateTp = () => {
           />
         </div>
 
-        <button 
-          className="certificate-tp-add-btn" 
-          onClick={addApprentice}
-        >
+        <button className="certificate-tp-add-btn" onClick={addApprentice}>
           Add Apprentice
         </button>
 
@@ -172,25 +175,18 @@ const CertificateTp = () => {
           {apprentices.map((app, idx) => (
             <div key={idx} className="certificate-tp-apprentice-item">
               <span>{app.name || 'New Apprentice'}</span>
-              <button 
-                id="certificate-tp-remove-btn"
-                onClick={() => removeApprentice(idx)}
-              >
+              <button id="certificate-tp-remove-btn" onClick={() => removeApprentice(idx)}>
                 Remove
               </button>
             </div>
           ))}
         </div>
 
-        <button 
-          className="certificate-tp-generate-btn"
-          onClick={generatePDF}
-        >
+        <button className="certificate-tp-generate-btn" onClick={generatePDF}>
           Generate Certificate PDF
         </button>
       </div>
 
-      {/* CERTIFICATE PREVIEW */}
       <div className="certificate-tp-preview" ref={certRef}>
         <div className="certificate-tp-letter-header">
           <div className="certificate-tp-logo-area">
@@ -208,13 +204,11 @@ const CertificateTp = () => {
         <hr className="certificate-tp-separator" />
 
         <div className="certificate-tp-letter-info">
-          <span><strong>No.</strong> {data.referenceNo || "STC/CG/16"}</span>
-          <span className="certificate-tp-date">
-            <strong>DATE:</strong>{" "}
-            {data.issueDate
-              ? new Date(data.issueDate).toLocaleDateString("en-GB")
-              : "XX/XX/XXXX"}
-          </span>
+          <span><strong>No.</strong> {data.referenceNo || "XXXXXX"}</span>
+        <span className="certificate-tp-date">
+  <strong>DATE:</strong> {data.issueDate ? formatDate(data.issueDate) : "XX/XX/XXXX"}
+</span>
+
         </div>
 
         <div className="certificate-tp-letter-body">
@@ -223,8 +217,7 @@ const CertificateTp = () => {
               <>
                 {data.address.split('\n').map((line, i) => (
                   <React.Fragment key={i}>
-                    {line}
-                    <br />
+                    {line}<br />
                   </React.Fragment>
                 ))}
               </>
@@ -239,15 +232,12 @@ const CertificateTp = () => {
 
           <p className="certificate-tp-subject">
             <strong>
-              Sub: Practical Training of{" "}
-              <span>{data.subjectLine || "C.G. Apprentices"}</span> on Shop Floor/Job Training.
+              Sub: Practical Training of <span>{data.subjectLine || "C.G. Apprentices"}</span> on Shop Floor/Job Training.
             </strong>
           </p>
 
           <p className="certificate-tp-intro">
-            Undernoted{" "}
-            <strong>{data.subjectLine || "CG Apprentices"}</strong>{" "}
-            are directed to you for trade related on job Practical Training for the
+            Undernoted <strong>{data.subjectLine || "CG Apprentices"}</strong> are directed to you for trade related on job Practical Training for the
             period mentioned against them. Please send their attendance to this office on 14<sup>th</sup> of every month
             during training and arrange to spare them after completion of the training period.
           </p>
@@ -271,8 +261,8 @@ const CertificateTp = () => {
                     <td>{app.name || "________"}</td>
                     <td>{app.serialNo || "________"}</td>
                     <td>{app.tradeName || "________"}</td>
-                    <td>{app.fromDate || "________"}</td>
-                    <td>{app.toDate || "________"}</td>
+                    <td>{formatDate(app.fromDate)}</td>
+                    <td>{formatDate(app.toDate)}</td>
                   </tr>
                 ))
               ) : (

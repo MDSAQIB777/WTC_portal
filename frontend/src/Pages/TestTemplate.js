@@ -24,6 +24,10 @@ const TestTemplate = () => {
 
   const [students, setStudents] = useState([{ name: "", ticketNo: "", trade: "" }]);
 
+  const [errors, setErrors] = useState({
+    pincode: ""
+  });
+
   const handleStudentChange = (index, field, value) => {
     const updated = [...students];
     updated[index][field] = value;
@@ -44,7 +48,7 @@ const TestTemplate = () => {
       updated[index] = {
         ...updated[index],
         name: data.name || '',
-        trade: data.designation || '', 
+        trade: data.designation || '',
       };
       setStudents(updated);
 
@@ -72,39 +76,56 @@ const TestTemplate = () => {
     }
     setStudents([...students, { name: "", ticketNo: "", trade: "" }]);
   };
- 
+
   const handleDeleteStudent = (index) => {
-  const updated = students.filter((_, i) => i !== index);
-  setStudents(updated);
-};
+    const updated = students.filter((_, i) => i !== index);
+    setStudents(updated);
+  };
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
+
+    if (name === "pincode") {
+      if (!/^\d*$/.test(value)) return; // Only allow digits
+
+      if (value.length > 6) return; // Restrict to 6 digits max
+
+      // Set error message
+      if (value.length === 6 || value.length === 0) {
+        setErrors((prev) => ({ ...prev, pincode: "" }));
+      } else {
+        setErrors((prev) => ({ ...prev, pincode: "❌ पिनकोड 6 अंकों का होना चाहिए।" }));
+      }
+    }
+
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // PDF Generation
   const generatePDF = async () => {
-  const canvas = await html2canvas(letterRef.current, {
-    scale: 1.5,           
-    useCORS: true,
-  });
+    if (formData.pincode.length !== 6) {
+      alert("❌ कृपया 6 अंकों का वैध पिनकोड दर्ज करें।");
+      return;
+    }
 
-  const imgData = canvas.toDataURL("image/jpeg", 1.5); 
-  const pdf = new jsPDF({
-    orientation: "p",
-    unit: "pt",
-    format: "a4",
-    compress: true,
-  });
+    const canvas = await html2canvas(letterRef.current, {
+      scale: 1.5,
+      useCORS: true,
+    });
 
-  const pdfWidth = pdf.internal.pageSize.getWidth();
-  const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    const imgData = canvas.toDataURL("image/jpeg", 1.5);
+    const pdf = new jsPDF({
+      orientation: "p",
+      unit: "pt",
+      format: "a4",
+      compress: true,
+    });
 
-  pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, pdfHeight);
-  pdf.save(`Letter_${formData.ticketNo}.pdf`);
-};
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
+    pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+    pdf.save(`Letter_${formData.ticketNo}.pdf`);
+  };
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "xxxxx";
@@ -116,62 +137,116 @@ const TestTemplate = () => {
     <div className="test-template-layout">
       <div className="form-section">
         <h3 className="underlined-title">👨‍🎓 Add Students</h3>
-<div className="student-container">
-  {students.map((student, idx) => (
-    <div key={idx} className="student-card">
-      <div className="student-inputs">
-        <input
-          type="text"
-          placeholder="🎫 टिकट नंबर"
-          value={student.ticketNo}
-          onChange={(e) => handleStudentChange(idx, "ticketNo", e.target.value)}
-        />
-        <button className="fetch-btn" onClick={() => handleFetchStudent(idx)}>🔍Fetch</button>
-        <input
-          type="text"
-          placeholder="👤 नाम"
-          value={student.name}
-          onChange={(e) => handleStudentChange(idx, "name", e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="🛠️ ट्रेड"
-          value={student.trade}
-          onChange={(e) => handleStudentChange(idx, "trade", e.target.value)}
-        />
-      </div>
-      <button className="delete-btn" onClick={() => handleDeleteStudent(idx)}>🗑️ Remove</button>
-    </div>
-  ))}
-</div>
+        <div className="student-container">
+          {students.map((student, idx) => (
+            <div key={idx} className="student-card">
+              <div className="student-inputs">
+                <input
+                  type="text"
+                  placeholder="🎫 टिकट नंबर"
+                  value={student.ticketNo}
+                  onChange={(e) => handleStudentChange(idx, "ticketNo", e.target.value)}
+                />
+                <button className="fetch-btn" onClick={() => handleFetchStudent(idx)}>🔍Fetch</button>
+                <input
+                  type="text"
+                  placeholder="👤 नाम"
+                  value={student.name}
+                  onChange={(e) => handleStudentChange(idx, "name", e.target.value)}
+                />
+                <input
+                  type="text"
+                  placeholder="🛠️ ट्रेड"
+                  value={student.trade}
+                  onChange={(e) => handleStudentChange(idx, "trade", e.target.value)}
+                />
+              </div>
+              <button className="delete-btn" onClick={() => handleDeleteStudent(idx)}>🗑️ Remove</button>
+            </div>
+          ))}
+        </div>
 
-{students.length < 10 && (
-  <button className="add-btn" onClick={handleAddStudent}>➕ Add Student</button>
-)}
-<hr />
-
-
+        {students.length < 10 && (
+          <button className="add-btn" onClick={handleAddStudent}>➕ Add Student</button>
+        )}
+        <hr />
 
         {/* Static Details */}
-        {[
-          { label: "क्रमांक (Serial No)", name: "serialNo" },
-          { label: "पता (Address)", name: "address" },
-          { label: "शहर/राज्य (City/State)", name: "cityState" },
-          { label: "पिनकोड (Pincode)", name: "pincode" },
-          { label: "दिनांक (Today)", name: "todayDate", type: "date" },
-          { label: "दिनांक (Interview)", name: "interviewDate", type: "date" },
-          { label: "दिनांक (Return)", name: "returnDate", type: "date" },
-        ].map((field) => (
-          <div className="form-group" key={field.name}>
-            <label>{field.label}</label>
-            <input
-              type={field.type || "text"}
-              name={field.name}
-              value={formData[field.name]}
-              onChange={handleFormChange}
-            />
-          </div>
-        ))}
+        <div className="form-group">
+          <label>क्रमांक (Serial No)</label>
+          <input
+            type="text"
+            name="serialNo"
+            value={formData.serialNo}
+            onChange={handleFormChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>पता (Address)</label>
+          <input
+            type="text"
+            name="address"
+            value={formData.address}
+            onChange={handleFormChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>शहर/राज्य (City/State)</label>
+          <input
+            type="text"
+            name="cityState"
+            value={formData.cityState}
+            onChange={handleFormChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>पिनकोड (Pincode)</label>
+          <input
+            type="text"
+            name="pincode"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            value={formData.pincode}
+            onChange={handleFormChange}
+            style={{ borderColor: errors.pincode ? "red" : undefined }}
+          />
+          {errors.pincode && (
+            <p style={{ color: "red", fontSize: "0.875rem", marginTop: "4px" }}>{errors.pincode}</p>
+          )}
+        </div>
+
+        <div className="form-group">
+          <label>दिनांक (Today)</label>
+          <input
+            type="date"
+            name="todayDate"
+            value={formData.todayDate}
+            onChange={handleFormChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>दिनांक (Interview)</label>
+          <input
+            type="date"
+            name="interviewDate"
+            value={formData.interviewDate}
+            onChange={handleFormChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>दिनांक (Return)</label>
+          <input
+            type="date"
+            name="returnDate"
+            value={formData.returnDate}
+            onChange={handleFormChange}
+          />
+        </div>
 
         <button onClick={generatePDF}>Generate PDF</button>
       </div>
