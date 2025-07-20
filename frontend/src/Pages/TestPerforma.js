@@ -31,6 +31,7 @@ const TestPerforma = () => {
 
   const formatToDDMMYYYY = (dateStr) => {
     if (!dateStr) return '';
+    dateStr = (new Date(dateStr).toLocaleDateString());
     const date = new Date(dateStr);
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
@@ -47,12 +48,12 @@ const TestPerforma = () => {
       setForm(prev => ({
         ...prev,
         name: data.name || '',
-        appointmentDate: data.date_of_appointment?.split('T')[0] || '',
-        appointmentTo: data.end_date?.split('T')[0] || '',
+        appointmentDate: data.date_of_appointment|| '',
+        appointmentTo: data.end_date|| '',
         designation: data.designation || '',
         station: data.station || '',
         department: data.department || '',
-        testDate: data.test_date?.split('T')[0] || '',
+        testDate: data.test_date || '',
         testCode: data.code_no_of_test_applied || '',
         oralMarksB: data.oral_marks_b || '',
         totalMarks: data.total_marks || '',

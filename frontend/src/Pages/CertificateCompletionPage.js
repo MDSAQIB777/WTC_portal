@@ -58,8 +58,8 @@ const CertificateCompletionPage = () => {
         staffId: record.staffId || "",
         unit: record.unit_custodian_otherdetails || "",
         course: record.trainee_description || "",
-        from: record.date_of_appointment?.split("T")[0] || "",
-        to: record.end_date?.split("T")[0] || "",
+        from: record.date_of_appointment || "",
+        to: record.end_date || "",
         date: record.date ? record.date.split("T")[0] : new Date().toISOString().split("T")[0],
       });
 
@@ -86,10 +86,14 @@ const CertificateCompletionPage = () => {
     }
   };
 
-  const formatDateToDisplay = (isoDate) => {
-    if (!isoDate) return "";
-    const [yyyy, mm, dd] = isoDate.split("-");
-    return `${dd}-${mm}-${yyyy}`;
+  const formatDateToDisplay = (dateStr) => {
+    if (!dateStr) return '';
+    dateStr = (new Date(dateStr).toLocaleDateString());
+    const date = new Date(dateStr);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
   };
 
   const generatePDF = async () => {

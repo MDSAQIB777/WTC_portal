@@ -59,6 +59,16 @@ const DetailsPage = ({ darkMode }) => {
            record.official_holidays !== '';
   };
 
+  const formatDateToDisplay = (dateStr) => {
+    if (!dateStr) return '';
+    dateStr = (new Date(dateStr).toLocaleDateString());
+    const date = new Date(dateStr);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+  };
+
   useEffect(() => {
     const fetchTrainee = async () => {
       try {
@@ -80,7 +90,7 @@ const DetailsPage = ({ darkMode }) => {
           mother_name: record?.mother_name,
           email: record?.email,
           phone_no: record?.phone_no,
-          dob: record?.dob.split("T")[0],
+          dob: record.dob ? formatDateToDisplay(record.dob) : "",
           employee_number: record?.employee_number,
           mode_of_appointment: record?.mode_of_appointment,
           category: record?.category,
@@ -93,8 +103,8 @@ const DetailsPage = ({ darkMode }) => {
           unit_custodian_otherdetail: record?.unit_custodian_otherdetails || "",
           remarks: record?.remarks,
           status: record?.status,
-          date_of_appointment: record?.date_of_appointment?.split("T")[0] || "",
-          end_date: record?.end_date?.split("T")[0] || "",
+          date_of_appointment: record.date_of_appointment ? formatDateToDisplay(record.date_of_appointment) : "",
+          end_date: record.end_date ? formatDateToDisplay(record.end_date) : "",
         });
       } catch (error) {
         console.log(error);

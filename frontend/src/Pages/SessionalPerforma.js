@@ -24,7 +24,9 @@ const SessionalPerforma = () => {
     totalMarks: ''
   });
 
-  const formatDate = (dateStr) => dateStr?.split("T")[0] || "";
+  const formatDate = (dateStr) => {
+    return dateStr ? new Date(dateStr).toLocaleDateString() : '';
+  }
 
   const handleFetchData = async () => {
     if (!form.ticketNo) {
