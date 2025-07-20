@@ -1,6 +1,7 @@
                                     /*Configuration of database with restful apis */
                                     
 /*By Ayush Pal */
+/*Updated by Aditya Kant Kushwaha */
 
 import Pg from 'pg';
 import dotenv from 'dotenv';

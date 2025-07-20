@@ -1,7 +1,7 @@
                                     /*Routes for trainee basic information */
 
 /*By Sahil*/
-
+/*Updated by Ayush Jindal */
 import express from 'express';
 import upload from '../middleware/multer.mw.js';
 import {contactDetails, deleteUser, getUserByTicketId, registerStudent, updateEndate } from '../controllers/usercontroller.js';

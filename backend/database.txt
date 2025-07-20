@@ -1,6 +1,6 @@
                                         /*Information of database*/
                                         
-/*By Ayush Pal and Shail */
+/*By Ayush Jindal */
 
 CREATE TABLE registration (
     application_id VARCHAR(50) PRIMARY KEY,

@@ -1,5 +1,6 @@
                             /*Implementation of trainee controller  */
 /*Created by Ayush Pal */
+/*Updated by Aditya Kant Kushwaha */
 /*You can add as many as filters you want but look for query joining and if statement behiaviour */
 import client from '../config.js';
 import dotenv from 'dotenv';

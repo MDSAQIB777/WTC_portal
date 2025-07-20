@@ -1,4 +1,4 @@
-// Certificate LandingPage  By- Muklendra Pratap Rao
+                        /**Landing Page made by Muklendra Pratap Rao */
 
 import React from "react";
 import { useNavigate } from "react-router-dom";

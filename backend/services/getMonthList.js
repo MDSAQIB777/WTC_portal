@@ -1,4 +1,4 @@
-                                                        /*function to get month list*/ 
+                                     /*function to get month list*/ 
 /*By Ayush Pal */
 
 export const getMonthList = (start, end) =>{

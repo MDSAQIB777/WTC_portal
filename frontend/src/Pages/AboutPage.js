@@ -1,4 +1,5 @@
-// src/Pages/AboutPage.js
+                         /**About Page made by Muklendra Pratap Rao */
+/**Updated by Ayush Pal */
 import React from "react";
 import "../styles/AboutPage.css";
 import saqibImg from "../assets/saqib.jpg";

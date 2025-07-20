@@ -1,3 +1,4 @@
+                            /*Details Page Mohammad Saqib */
 import React, { useEffect, useState } from "react";
 import "../styles/DetailsPage.css";
 import { useNavigate, useParams } from "react-router-dom";
