@@ -21,8 +21,7 @@ CREATE TABLE registration (
     phone_no VARCHAR(15) UNIQUE,
     address VARCHAR(50),
     city VARCHAR(20),
-    state VARCHAR(20),
-    designation VARCHAR(225);
+    state VARCHAR(20)
 );
 
 CREATE TABLE wtc_trainees_details (
@@ -34,6 +33,7 @@ CREATE TABLE wtc_trainees_details (
     training_description_days JSONB,
     remarks VARCHAR(255),
     status VARCHAR(20) DEFAULT 'pending',
+    designation VARCHAR(225),
     CONSTRAINT fk_application_id FOREIGN KEY (application_id)
         REFERENCES registration(application_id)
 );
