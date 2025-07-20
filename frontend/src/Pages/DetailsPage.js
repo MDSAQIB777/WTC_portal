@@ -71,8 +71,8 @@ const DetailsPage = ({ darkMode }) => {
           setError("Ticket Id is invalid");
           return;
         }
-
-        setAttendanceData(response?.data?.attendance);
+        const response2 = await axios.get(`http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`);
+        setAttendanceData(response2.data);
         setTraineeDetails({
           picture: `http://localhost:5000/students_images/${record?.picture}`,
           name: record?.name || "",
@@ -254,7 +254,7 @@ const DetailsPage = ({ darkMode }) => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {attendanceData?.map((row, index) => {
+                  {attendanceData.map((row, index) => {
                     
                     return (
                       <TableRow key={index}>
