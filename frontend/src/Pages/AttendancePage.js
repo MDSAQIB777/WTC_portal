@@ -69,6 +69,18 @@ const AttendanceManagementSystem = () => {
     }
   };
 
+  const formatDateToDisplay = (dateStr) => {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  if (isNaN(date)) return ''; // handle invalid date
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+  const year = date.getFullYear();
+
+  return `${day}-${month}-${year}`;
+};
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -110,11 +122,11 @@ const AttendanceManagementSystem = () => {
     console.log("Employee Data:", response2.data);
 
     if (response2.status === 200 && response2.data) {
-      const appointmentMonth = formatAppointmentMonth(response2.data.date_of_appointment);
+      const appointmentMonth = formatAppointmentMonth(response2.data?.details?.date_of_appointment);
       setEmployeeData({
         ticket_id: response2.data?.details.ticket_id || '',
         name: response2.data?.details.name || '',
-        date_of_appointment: response2.data?.details.date_of_appointment || '',
+        date_of_appointment: formatDateToDisplay(response2.data?.details?.date_of_appointment) || '',
         designation: response2.data?.details.designation || '',
         appointment_month: appointmentMonth
       });

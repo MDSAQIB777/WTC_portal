@@ -47,6 +47,18 @@ export default function FilterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const formatDateToDisplay = (dateStr) => {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    if (isNaN(date)) return ""; // handle invalid date
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // Month is 0-indexed
+    const year = date.getFullYear();
+
+    return `${day}-${month}-${year}`;
+  };
+
   // Batch filter specific states
   const [batchType, setBatchType] = useState(''); // 'calendar' or 'financial'
   const [startYear, setStartYear] = useState('');
@@ -592,10 +604,10 @@ export default function FilterPage() {
                     <TableRow key={index}>
                       <TableCell>{item.ticket_id}</TableCell>
                       <TableCell>
-                        {item.date_of_appointment ? item.date_of_appointment.split('T')[0] :
-                          item.start_date ? item.start_date.split('T')[0] : ''}
+                        {item.date_of_appointment ? formatDateToDisplay(item.date_of_appointment) :
+                          item.start_date ? formatDateToDisplay(item.start_date) : ''}
                       </TableCell>
-                      <TableCell>{item.end_date ? item.end_date.split('T')[0] : ''}</TableCell>
+                      <TableCell>{item.end_date ? formatDateToDisplay(item.end_date) : ''}</TableCell>
                       <TableCell>{item.status}</TableCell>
                       <TableCell>{item.trainee_description}</TableCell>
                       <TableCell>{item.remarks}</TableCell>

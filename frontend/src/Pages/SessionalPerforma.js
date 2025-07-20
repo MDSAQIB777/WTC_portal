@@ -67,11 +67,14 @@ const SessionalPerforma = () => {
   };
 
   const formatToDDMMYYYY = (dateStr) => {
-    if (!dateStr) return '';
+    if (!dateStr) return "";
     const date = new Date(dateStr);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    if (isNaN(date)) return ""; // handle invalid date
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // Month is 0-indexed
     const year = date.getFullYear();
+
     return `${day}-${month}-${year}`;
   };
 

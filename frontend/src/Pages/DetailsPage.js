@@ -53,19 +53,23 @@ const DetailsPage = ({ darkMode }) => {
   const navigate = useNavigate();
 
   const isRecordCompleted = (record) => {
-    return record.total_working_days && 
-           record.total_working_days !== '' && 
-           record.leave_taken !== '' && 
-           record.official_holidays !== '';
+    return (
+      record.total_working_days &&
+      record.total_working_days !== "" &&
+      record.leave_taken !== "" &&
+      record.official_holidays !== ""
+    );
   };
 
   const formatDateToDisplay = (dateStr) => {
-    if (!dateStr) return '';
-    dateStr = (new Date(dateStr).toLocaleDateString());
+    if (!dateStr) return "";
     const date = new Date(dateStr);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    if (isNaN(date)) return ""; // handle invalid date
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // Month is 0-indexed
     const year = date.getFullYear();
+
     return `${day}-${month}-${year}`;
   };
 
@@ -81,7 +85,9 @@ const DetailsPage = ({ darkMode }) => {
           setError("Ticket Id is invalid");
           return;
         }
-        const response2 = await axios.get(`http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`);
+        const response2 = await axios.get(
+          `http://localhost:5000/attendence/monthPrefill?ticket_id=${ticketId}`
+        );
         setAttendanceData(response2.data);
         setTraineeDetails({
           picture: `http://localhost:5000/students_images/${record?.picture}`,
@@ -103,7 +109,9 @@ const DetailsPage = ({ darkMode }) => {
           unit_custodian_otherdetail: record?.unit_custodian_otherdetails || "",
           remarks: record?.remarks,
           status: record?.status,
-          date_of_appointment: record.date_of_appointment ? formatDateToDisplay(record.date_of_appointment) : "",
+          date_of_appointment: record.date_of_appointment
+            ? formatDateToDisplay(record.date_of_appointment)
+            : "",
           end_date: record.end_date ? formatDateToDisplay(record.end_date) : "",
         });
       } catch (error) {
@@ -265,27 +273,17 @@ const DetailsPage = ({ darkMode }) => {
                 </TableHead>
                 <TableBody>
                   {attendanceData.map((row, index) => {
-                    
                     return (
                       <TableRow key={index}>
                         <TableCell>{row.month}</TableCell>
-                        <TableCell
-                          className={`editable-cell`}
-                        >
-                        
-                            {row.total_working_days || "-"}
-                        
+                        <TableCell className={`editable-cell`}>
+                          {row.total_working_days || "-"}
                         </TableCell>
-                        <TableCell
-                          className={`editable-cell`}
-                        >
+                        <TableCell className={`editable-cell`}>
                           {row.leave_taken || "-"}
                         </TableCell>
-                        <TableCell
-                          className={`editable-cell`}
-                        >
-                          
-                            {row.official_holidays || "-"}
+                        <TableCell className={`editable-cell`}>
+                          {row.official_holidays || "-"}
                         </TableCell>
                         <TableCell>
                           <Chip
