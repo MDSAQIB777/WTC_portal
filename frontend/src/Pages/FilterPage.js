@@ -1,10 +1,9 @@
-                            /*Details Page Mohammad Saqib */
-
+/*Filter Page Mohammad Saqib */
+import { jsPDF } from 'jspdf';
+import { applyPlugin } from 'jspdf-autotable';
 import React, { useState, useCallback } from 'react';
 import axios from 'axios';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable'; // ✅ Correct import
-import {Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Box,
   Paper,
@@ -41,6 +40,8 @@ import {
   CalendarMonth as CalendarIcon,
 } from '@mui/icons-material';
 import '../styles/FilterPage.css';
+applyPlugin(jsPDF);
+
 
 export default function FilterPage() {
   // State management matching FiltrationPage.js implementation
@@ -60,6 +61,40 @@ export default function FilterPage() {
 
     return `${day}-${month}-${year}`;
   };
+
+  const handleExport = () => {
+    const doc = new jsPDF();
+
+    const tableColumn = [
+      "Ticket ID", "Start Date", "End Date", "Status", "Trainee Description",
+      "Remarks", "Unit", "Training Period"
+    ];
+
+    const tableRows = sampleData.map(item => [
+      item.ticket_id || '',
+      item.date_of_appointment
+        ? formatDateToDisplay(item.date_of_appointment)
+        : item.start_date
+          ? formatDateToDisplay(item.start_date)
+          : '',
+      item.end_date ? formatDateToDisplay(item.end_date) : '',
+      item.status || '',
+      item.trainee_description || '',
+      item.remarks || '',
+      item.unit_custodian_otherDetails || item.unit_custodian_otherdetails || '',
+      item.training_period || '',
+    ]);
+
+    doc.autoTable({
+      head: [tableColumn],
+      body: tableRows,
+      styles: { fontSize: 8 },
+      margin: { top: 20 }
+    });
+
+    doc.save("FilteredResults.pdf");
+  };
+
 
   // Batch filter specific states
   const [batchType, setBatchType] = useState(''); // 'calendar' or 'financial'
@@ -539,9 +574,11 @@ export default function FilterPage() {
                 startIcon={<DownloadIcon />}
                 sx={{ textTransform: 'none' }}
                 disabled={sampleData.length === 0}
+                onClick={handleExport}
               >
                 Export
               </Button>
+
               <Button
                 variant="contained"
                 startIcon={<SearchIcon />}
@@ -579,15 +616,15 @@ export default function FilterPage() {
             <Table>
               <TableHead>
                 <TableRow sx={{ bgcolor: 'grey.50' }}>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 100 }}>Ticket ID</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>Start Date</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>End Date</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 100 }}>Status</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  }}>Ticket ID</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  minWidth: 120}}>Start Date</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  minWidth: 120}}>End Date</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  }}>Status</TableCell>
                   <TableCell sx={{ fontWeight: 600, minWidth: 200 }}>Trainee Description</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 150 }}>Remarks</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>Unit</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 140 }}>Training Period</TableCell>
-                  <TableCell sx={{ fontWeight: 600, minWidth: 120 }}>More Details</TableCell> 
+                  <TableCell sx={{ fontWeight: 600,  }}>Remarks</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  }}>Unit</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  }}>Training Period</TableCell>
+                  <TableCell sx={{ fontWeight: 600,  }}>More Details</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
