@@ -396,7 +396,7 @@ const AttendanceManagementSystem = () => {
       // Use autoTable function directly
       if (typeof autoTable === 'function') {
         autoTable(doc, {
-          head: [['Month', 'Total Working Days', 'Leave Taken', 'Official Holidays', 'Attendance %']],
+          head: [['Month', 'Total Working Days', 'Absent', 'Leave Sanctioned', 'Attendance %']],
           body: tableData,
           startY: yPosition + 25,
           margin: { left: 20 },
@@ -467,9 +467,9 @@ const AttendanceManagementSystem = () => {
       summaryY += 8;
       doc.text(`Total Working Days: ${totalWorkingDays}`, 20, summaryY);
       summaryY += 8;
-      doc.text(`Total Leave Taken: ${totalLeave}`, 20, summaryY);
+      doc.text(`Total Absent: ${totalLeave}`, 20, summaryY);
       summaryY += 8;
-      doc.text(`Total Official Holidays: ${totalHolidays}`, 20, summaryY);
+      doc.text(`Total Leave Sanctioned: ${totalHolidays}`, 20, summaryY);
       summaryY += 8;
       doc.text(`Months Completed: ${getProgressStats().completedMonths}`, 20, summaryY);
       summaryY += 8;
@@ -566,7 +566,7 @@ const AttendanceManagementSystem = () => {
       <Box textAlign="center" mb={6}>
         <Box display="flex" justifyContent="center" alignItems="center" mb={2}>
           <CalendarToday className="header-icon" />
-          <Typography variant="h4" className="header-title">
+          <Typography variant="h4" fontWeight={600} className="header-title">
             Attendance Management System
           </Typography>
         </Box>
@@ -732,8 +732,8 @@ const AttendanceManagementSystem = () => {
                 <TableRow>
                   <TableCell className="table-header"><strong>Month</strong></TableCell>
                   <TableCell className="table-header"><strong>Total Working Days</strong></TableCell>
-                  <TableCell className="table-header"><strong>Leave Taken</strong></TableCell>
-                  <TableCell className="table-header"><strong>Official Holidays</strong></TableCell>
+                  <TableCell className="table-header"><strong>Absent</strong></TableCell>
+                  <TableCell className="table-header"><strong>Leave Sanctioned</strong></TableCell>
                   <TableCell className="table-header"><strong>Percentage</strong></TableCell>
                   <TableCell className="table-header"><strong>Status</strong></TableCell>
                 </TableRow>
@@ -860,7 +860,7 @@ const AttendanceManagementSystem = () => {
                       {attendanceData.reduce((sum, item) => sum + parseInt(item.leave_taken || 0), 0)}
                     </Typography>
                     <Typography variant="body2" className="stats-label">
-                      Total Leave Taken
+                      Total Absent
                     </Typography>
                   </CardContent>
                 </Card>

@@ -259,10 +259,10 @@ const DetailsPage = ({ darkMode }) => {
                       <strong>Total Working Days</strong>
                     </TableCell>
                     <TableCell className="table-header">
-                      <strong>Leave Taken</strong>
+                      <strong>Absent</strong>
                     </TableCell>
                     <TableCell className="table-header">
-                      <strong>Official Holidays</strong>
+                      <strong>Leave Sanctioned</strong>
                     </TableCell>
                     <TableCell className="table-header">
                       <strong>Percentage</strong>

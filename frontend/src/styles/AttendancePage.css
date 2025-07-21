@@ -52,12 +52,8 @@
 }
 
 .header-title {
-  font-weight: bold;
+  font-weight: 600;
   color: #1976d2;
-}
-
-.header-subtitle {
-  color: #666;
 }
 
 .section-title {
@@ -98,19 +94,6 @@
   font-weight: 600;
 }
 
-.editable-cell {
-  background-color: transparent;
-  transition: background-color 0.2s ease;
-}
-
-.editable-cell.editable {
-  background-color: #f5f5f5;
-}
-
-.editable-cell.has-changes {
-  background-color: #fff3e0;
-}
-
 .table-input {
   width: 100px;
 }
@@ -129,10 +112,6 @@
 
 .table-input .MuiOutlinedInput-root.Mui-focused fieldset {
   border-color: #1976d2;
-}
-
-.table-input .MuiOutlinedInput-root input {
-  color: #333;
 }
 
 .table-input .MuiFormHelperText-root {
@@ -214,20 +193,8 @@
     color: #fff;
   }
   
-  /* .editable-cell.editable {
-    background-color: #424242;
-  } */
-  
-  .editable-cell.has-changes {
-    background-color: #5d4037;
-  }
-  
-  .table-input .MuiOutlinedInput-root {
-    background-color: #424242;
-  }
-  
   .table-input .MuiOutlinedInput-root input {
-    color: #fff;
+    color: #000000;
   }
   
   .table-input .MuiOutlinedInput-root fieldset {
@@ -235,7 +202,7 @@
   }
   
   .table-input .MuiOutlinedInput-root:hover fieldset {
-    border-color: rgba(255, 255, 255, 0.87);
+    border-color: rgba(0, 0, 0, 0.87);
   }
 }
 
