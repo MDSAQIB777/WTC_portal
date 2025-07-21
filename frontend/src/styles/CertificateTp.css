@@ -138,14 +138,14 @@ background-color: rgb(119, 3, 3);
 .certificate-tp-preview::before {
   content: '';
   position: absolute;
-  top: 200px; /* 🔁 Adjust to move watermark lower */
-  left: 50%;
+  top: 130px; /* 🔁 Adjust to move watermark lower */
+  left: 55%;
   transform: translateX(-50%);
-  width: 400px;   /* 🔁 Adjust size */
-  height: 400px;  /* 🔁 Adjust size */
-  background: url('../assets/railway_red_logo.png') no-repeat center center;
+  width: 500px;   /* 🔁 Adjust size */
+  height: 500px;  /* 🔁 Adjust size */
+  background: url('../assets/Watermark.png') no-repeat center center;
   background-size: contain;
-  opacity: 0.07; /* 🔁 Adjust opacity here only */
+  opacity: 0.1; /* 🔁 Adjust opacity here only */
   z-index: 0;
   pointer-events: none;
 }
