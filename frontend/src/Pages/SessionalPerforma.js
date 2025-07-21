@@ -178,7 +178,7 @@ const SessionalPerforma = () => {
               <div className="row"><span><b>TRADE TESTING OFFICER:</b> {form.tradeTestingOfficer}</span></div>
             </div>
 
-            <div className="cert-right">
+            <div className="cert-right" style={{position: 'relative', bottom: '6px',right: '35px'}}>
               <div className="row" style={{position:'relative',top:'30px'}}><span><b>STATION:</b> {form.station}</span></div>
               <div className="row" style={{position:'relative',top:'30px'}}><span><b>DEPARTMENT:</b> {form.department}</span></div>
             </div>
