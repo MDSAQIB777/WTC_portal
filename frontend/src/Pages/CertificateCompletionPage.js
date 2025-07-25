@@ -57,7 +57,7 @@ const CertificateCompletionPage = () => {
         serial: record.serial || "",
         name: record.name || "",
         designation: record.designation || "",
-        staffId: record.staffId || "",
+        staffId: record.employee_number || "",
         unit: record.unit_custodian_otherdetails || "",
         course: record.trainee_description || "",
         from: record.date_of_appointment || "",
@@ -201,8 +201,8 @@ const CertificateCompletionPage = () => {
 
               <p><strong>क्रमांक:</strong> {data.serial}</p> <br />
               <p>
-                प्रमाणित किया जाता है कि श्री <strong>{data.name || "______________"}</strong> पद <strong>{data.designation || "_____________________"}</strong> स्टाफ सं.{" "}
-                <strong>{data.staffId || "_____"}</strong> कार्य स्थल / यूनिट <strong>{data.unit || "________________________"}</strong> ने इस
+                प्रमाणित किया जाता है कि श्री <strong>{data.name || "______________"}</strong> पद <strong>{data.designation || "_____________________"}</strong> {data.staffId ? "स्टाफ संख्या " : ""}
+                <strong>{data.staffId} </strong> कार्य स्थल / यूनिट <strong>{data.unit || "________________________"}</strong> ने इस
                 संस्थान में <strong>{data.course || "___________________"}</strong> कोर्स प्रशिक्षण कार्यक्रम में दिनांक{" "}
                 <strong>{data.from ? formatDateToDisplay(data.from) : "DD-MM-YYYY"}</strong> से दिनांक <strong>{data.to ? formatDateToDisplay(data.to) : "DD-MM-YYYY"}</strong> तक सफलतापूर्वक भाग लिया है।
               </p> <br />
