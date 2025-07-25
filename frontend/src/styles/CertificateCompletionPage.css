@@ -1,6 +1,6 @@
 .certificate-container {
   display: flex;
-  flex-wrap: wrap; 
+  flex-wrap: wrap;
   gap: 40px;
   padding: 30px;
   background-color: #eef2f5;
@@ -31,11 +31,13 @@
   background: white;
   padding: 25px;
   border-radius: 10px;
-  max-width: 400px;
+  max-width: 420px;
+  width: 100%;
   flex: 1;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
+/* Input Box */
 .input-box {
   display: flex;
   flex-direction: column;
@@ -47,20 +49,45 @@
   margin-bottom: 5px;
 }
 
-.input-box input {
+/* For all text inputs */
+.input-box input[type="text"],
+.input-box input[type="number"],
+.input-box input[type="file"],
+.input-box input[type="email"] {
   padding: 10px;
   border: 1px solid #aaa;
   border-radius: 6px;
 }
 
+/* New: radio buttons in a row */
+.radio-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.radio-row label {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+/* Buttons */
 .form-section button {
-  margin-top: 15px;
+  margin-top: 12px;
   padding: 12px;
   background-color: #004ba0;
   color: white;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
 }
 
 .form-section button:hover {
@@ -71,7 +98,7 @@
   aspect-ratio: 420 / 297;
   height: 850px;
   width: 100%;
-  max-width: 80vw; 
+  max-width: 80vw;
   background-color: white;
   position: relative;
   padding: 40px;
@@ -81,14 +108,13 @@
   box-sizing: border-box;
 }
 
-
 .certificate-preview::before {
   content: "";
   background-image: url("../assets/railway_red_logo.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 60%;  /* Perfectly scales without overflowing */
-  opacity: 0.07;          /* You can tweak this for visibility */
+  background-size: 60%;
+  opacity: 0.07;
   position: absolute;
   top: 0;
   left: 0;
@@ -103,36 +129,34 @@
   }
 }
 
-
-
+/* Certificate Border Design */
 .certificate-border-outer {
-  border: 3px solid black;       /* Outer border */
+  border: 3px solid black;
   padding: 6px;
-  box-sizing: border-box;
   height: 100%;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .certificate-border-middle {
-  border: 5px solid #333;        /* Middle border */
+  border: 5px solid #333;
   padding: 6px;
-  box-sizing: border-box;
   height: 100%;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .certificate-border-inner {
-  border: 3px solid #666;        /* Inner border */
- 
+  border: 3px solid #666;
   padding: 20px;
-  box-sizing: border-box;
-  position: relative;
   height: 100%;
   width: 100%;
+  box-sizing: border-box;
+  position: relative;
   z-index: 1;
 }
 
-
+/* Logo */
 .railway-logo {
   height: 150px;
   width: 150px;
@@ -141,7 +165,7 @@
   left: 20px;
 }
 
-/* Photo */
+/* Photo Box */
 .photo-box {
   position: absolute;
   top: 100px;
@@ -149,12 +173,11 @@
   width: 120px;
   height: 150px;
   border: 1px solid #333;
-  border-radius: 0px;
+  padding: 5px;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 5px;
   box-sizing: border-box;
 }
 
@@ -166,46 +189,41 @@
 }
 
 .photo-title {
-  font-size: 15px !important;
-  line-height: 1.1;
+  font-size: 14px !important;
   color: #333;
-  font-weight: normal;
   font-style: italic;
   margin: 0;
-  padding: 0;
   word-break: break-word;
 }
 
-
-
+/* Certificate Titles */
 .center-title {
   text-align: center;
   color: #0044ff;
   font-size: 48px;
   margin-top: 20px;
-  margin-bottom: 0px;  
-  line-height: 1.1;     
+  margin-bottom: 0;
 }
 
 .center-sub {
   text-align: center;
   color: #0044ff;
-  font-weight: 600; 
-  font-size: 24px !important;
-  margin-top: 2px;     
-  margin-bottom: 10px; 
-  line-height: 1.1;
+  font-weight: 600;
+  font-size: 24px;
+  margin-top: 2px;
+  margin-bottom: 10px;
 }
+
 .certificate-title {
   text-align: center;
   font-size: 27px;
   font-weight: bold;
-  margin-top: 2px;  
-  margin-bottom: 10px; 
+  margin-top: 2px;
+  margin-bottom: 10px;
   text-decoration: underline;
 }
 
-
+/* Text Content */
 .certificate-preview p {
   font-size: 22px;
   margin: 10px 0;
@@ -217,46 +235,62 @@
   font-weight: bold;
 }
 
-/* Signatures  */
+/* Signatures */
 .signature-section {
   display: flex;
   justify-content: space-around;
-  align-items: flex-start;
-  /* margin-top: 10px; */
-  font-size: 22px;
-  padding: 20px 0;
-  gap: 30px;
   flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px 0;
 }
 
 .signature-section > div {
   flex: 1 1 250px;
   text-align: center;
-  
+}
+
+.signature-section img {
+  display: block;
+  margin: 0 auto 4px;
+  max-height: 70px;
+  object-fit: contain;
 }
 
 .signature-section .sign-1 {
-  height: 70px;
   max-width: 165px;
-  object-fit: contain;
 }
 
 .signature-section .sign-2 {
-  height: 70px;
-  max-width: 220px;
-  object-fit: contain;
+  margin-top: 10px;
+  max-width: 260px;
 }
 
+.signature-section h4,
+.signature-section p {
+  margin-top: 2px;
+  line-height: 0.5;
+}
+
+/* Footer */
 .footer-seal {
-  color: #3052b1;
   text-align: center;
-  margin-top: 135px;
+  margin-top: 100px;
   font-size: 20px;
+  color: #3052b1;
 }
 
 .footer-seal .italic {
   font-style: italic;
-  color: #2e3f6f;
   font-size: 12px;
   font-weight: 500;
+  color: #2e3f6f;
+}
+
+/* Utility: Hide when printing buttons */
+@media print {
+  .form-section,
+  .print-hide {
+    display: none !important;
+  }
 }

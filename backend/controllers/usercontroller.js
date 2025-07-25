@@ -309,20 +309,16 @@ export const updateEndate =async (req , res) => {
 }
 
 export const getUsersByTicketRange = async (req , res) => {
-  const { startTicketId, endTicketId } = req.body;
+  const {prefix, startTicketId, endTicketId } = req.query;
+  console.log(req.query);
+  console.log(prefix)
 
   if( !startTicketId || !endTicketId) {
     return res.status(400).json({ message: "Start and end ticket IDs are required" });
   }
 
-  if(startTicketId.split("_")[0] !== endTicketId.split("_")[0]) {
-    return res.status(400).json({ message: "Start and end ticket IDs must belong to same trainee description" });
-  }
-
-  const prefix = startTicketId.split("_")[0];
-
-  const startTicket = startTicketId.split("_")[1];
-  const endTicket = endTicketId.split("_")[1];
+  const startTicket = parseInt(startTicketId);
+  const endTicket = parseInt(endTicketId);
 
   if (isNaN(startTicket) || isNaN(endTicket)) {
     return res.status(400).json({ message: "Invalid ticket ID format" });
