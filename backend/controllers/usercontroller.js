@@ -307,3 +307,48 @@ export const updateEndate =async (req , res) => {
     
   }
 }
+
+export const getUsersByTicketRange = async (req , res) => {
+  const { startTicketId, endTicketId } = req.body;
+
+  if( !startTicketId || !endTicketId) {
+    return res.status(400).json({ message: "Start and end ticket IDs are required" });
+  }
+
+  if(startTicketId.split("_")[0] !== endTicketId.split("_")[0]) {
+    return res.status(400).json({ message: "Start and end ticket IDs must belong to same trainee description" });
+  }
+
+  const prefix = startTicketId.split("_")[0];
+
+  const startTicket = startTicketId.split("_")[1];
+  const endTicket = endTicketId.split("_")[1];
+
+  if (isNaN(startTicket) || isNaN(endTicket)) {
+    return res.status(400).json({ message: "Invalid ticket ID format" });
+  }
+
+  try {
+    const query = `
+    SELECT * FROM wtc_trainees_details w
+    JOIN registration r ON w.application_id = r.application_id
+    WHERE 
+       split_part(w.ticket_id , '_' , 1) = $1 AND
+       CAST(split_part(w.ticket_id , '_' , 2) AS INTEGER) BETWEEN $2 AND $3
+    ORDER BY CAST(split_part(w.ticket_id , '_' , 2) AS INTEGER)
+    `;
+
+    const values = [prefix , startTicket, endTicket];
+    const result = await client.query(query, values);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "No users found in the specified range" });
+    }
+
+    return res.status(200).json({ users: result.rows });
+  } catch (error) {
+    console.error("Error fetching users by ticket range:", error);
+    return res.status(500).json({ message: "Internal server error", error });
+    
+  }
+}
