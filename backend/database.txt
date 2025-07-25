@@ -64,6 +64,11 @@ CREATE TABLE attendance (
     UNIQUE(ticket_id, month)
 );
 
+CREATE TABLE records (
+    firstl VARCHAR(50),
+    entry_count INTEGER
+);
+
 
 
 ALTER TABLE wtc_trainees_details DROP COLUMN batch;

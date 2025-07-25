@@ -230,7 +230,7 @@ export const traineeid = async (req, res) => {
     } else {
       const getfirst = trainee_description.split(" ");
       const first = getfirst[0];
-      result = generateTicketId(first); 
+      result = await generateTicketId(first); 
     }
 
     return res.status(200).json({ ticket_id: result });
@@ -248,3 +248,43 @@ export const td = async(req, res)=>{
         return res.status(500).json({ error: 'Internal Server Error' });
   }
 }
+
+export const updaterecords = async (req, res) => {
+  try {
+    // 1. Validate and extract ticketId from request
+    const { ticketId } = req.query;
+    if (!ticketId) {
+      return res.status(400).json({ error: "Ticket ID is required" });
+    }
+
+    // 2. Parse the ticket ID components
+    const parts = ticketId.split('_');
+    if (parts.length !== 2) {
+      return res.status(400).json({ error: "Invalid ticket ID format" });
+    }
+
+    const [prefix, countStr] = parts;
+    const count = parseInt(countStr);
+
+    if (isNaN(count)) {
+      return res.status(400).json({ error: "Invalid count in ticket ID" });
+    }
+
+    // 3. Update the database
+    const result = await client.query(
+      `UPDATE records SET entry_count = $1 WHERE firstl = $2`,
+      [count, prefix]  // Fixed parameter order (was reversed in original)
+    );
+
+    // 4. Handle the result
+    if (result.rowCount > 0) {
+      return res.status(200).json({ message: "Record updated successfully" });
+    } else {
+      return res.status(404).json({ error: "No matching record found" });
+    }
+
+  } catch (error) {
+    console.error("Update error:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};

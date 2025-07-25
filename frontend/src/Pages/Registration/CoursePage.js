@@ -15,6 +15,7 @@ import {
   Button,
   Grid,
   Card,
+  Checkbox,
   CardContent,
   Divider,
   FormControl,
@@ -23,6 +24,7 @@ import {
   Stepper,
   Step,
   StepLabel,
+  FormControlLabel,
 } from "@mui/material";
 import {
   Person as PersonIcon,
@@ -243,6 +245,17 @@ export default function CoursePage() {
     }
   };
 
+  const updateRecordInDatabase = async (ticketNumber) => {
+  try {
+    const response = await fetch(`http://localhost:5000/trainee/recordupdate?ticketId=${ticketNumber}`);
+    if (!response.ok) throw new Error('Update failed');
+    // Optional: Show success notification
+    console.log('Record updated successfully');
+  } catch (error) {
+    console.error('Update error:', error);
+    // Optional: Show error notification
+  }
+};
   return (
     <Container maxWidth="lg" className="container-course">
       <Paper elevation={0} className="paper-course">
@@ -328,28 +341,42 @@ export default function CoursePage() {
                     </Grid>
 
                     <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Ticket Number"
-                        value={formData.ticketNumber}
-                        onChange={(e) =>
-                          handleInputChange("ticketNumber", e.target.value)
-                        }
-                        variant="outlined"
-                        placeholder={
-                          isTicketEditable ? "Enter Ticket Number" : ""
-                        }
-                        required
-                        error={!!errors.ticketNumber}
-                        helperText={
-                          errors.ticketNumber ||
-                          (isTicketEditable
-                            ? "Enter manually"
-                            : "Auto-filled based on trainee description")
-                        }
-                        InputProps={{ readOnly: !isTicketEditable }}
-                      />
-                    </Grid>
+                    <TextField
+                      fullWidth
+                      label="Ticket Number"
+                      value={formData.ticketNumber}
+                      onChange={(e) => handleInputChange("ticketNumber", e.target.value)}
+                      variant="outlined"
+                      placeholder={isTicketEditable ? "Enter Ticket Number" : ""}
+                      required
+                      error={!!errors.ticketNumber}
+                      helperText={
+                        errors.ticketNumber ||
+                        (isTicketEditable
+                          ? "Enter manually"
+                          : "Auto-filled based on trainee description")
+                      }
+                      InputProps={{ readOnly: !isTicketEditable }}
+                    />
+                    
+                    {/* Add this checkbox below the TextField */}
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          className="checkbox"
+                          checked={formData.updateRecord}
+                          onChange={(e) => {
+                            handleInputChange("updateRecord", e.target.checked);
+                            if (e.target.checked) {
+                              updateRecordInDatabase(formData.ticketNumber);
+                            }
+                          }}
+                          color="primary"
+                        />
+                      }
+                      label="Update record count"
+                    />
+                  </Grid>
                     <Grid item xs={12} md={6}>
                       <FormControl
                         fullWidth

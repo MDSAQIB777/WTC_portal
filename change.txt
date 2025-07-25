@@ -1,4 +1,14 @@
 /*By Ayush Jindal */
+// query for records table
+INSERT INTO RECORDS VALUES('Act', 0);          -- From "Act Junior Apprentices"
+INSERT INTO RECORDS VALUES('CG', 0);           -- From "CG Apprentice Technician III"
+INSERT INTO RECORDS VALUES('GDCE', 0);         -- From "GDCE App. Tech. III"
+INSERT INTO RECORDS VALUES('Pre-selection', 0);-- From "Pre-selection Coaching for JE Selection"
+INSERT INTO RECORDS VALUES('Rail', 0);         -- From "Rail Kaushal Vikas Yojana"
+INSERT INTO RECORDS VALUES('RRB', 0);          -- From "RRB Apprentice Technician III"
+INSERT INTO RECORDS VALUES('RRC', 0);          -- From "RRC Act Apprentice 1961"
+INSERT INTO RECORDS VALUES('Summer', 0);       -- From "Summer Vocation training"
+
 
 //In pgadmin run command:-
 

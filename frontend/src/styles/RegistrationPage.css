@@ -1,4 +1,8 @@
 /* CoursePage.css - Styles for CoursePage and its components */
+.checkbox{
+    margin-top: '8px';
+    margin-left: '-8px'
+  }
 
 .container-course {
   padding-top: 32px;

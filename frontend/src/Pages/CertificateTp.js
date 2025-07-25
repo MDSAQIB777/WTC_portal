@@ -1,5 +1,5 @@
 
-                        /**Training Perios made by Harsh Singh */
+                                  /**Training Perios made by Harsh Singh */
 /*Updated by Ayush Pal */
 import React, { useState, useRef } from "react";
 import html2canvas from "html2canvas";
