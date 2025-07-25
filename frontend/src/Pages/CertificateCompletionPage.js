@@ -1,5 +1,5 @@
                    /*
-                     Attendence Page made by Muklendra Pratap Rao
+                     Certificate generation Page made by Muklendra Pratap Rao
                      Updated by Mohammad Sahil
                    */
 
