@@ -1,4 +1,5 @@
 /*By Ayush Jindal */
+
 // query for records table
 INSERT INTO RECORDS VALUES('Act', 0);          -- From "Act Junior Apprentices"
 INSERT INTO RECORDS VALUES('CG', 0);           -- From "CG Apprentice Technician III"
