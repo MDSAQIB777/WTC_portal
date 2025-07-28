@@ -181,7 +181,7 @@ INSERT INTO trainees_details (
 VALUES (
     'Rail Kaushal Vikas Yojana',
     ARRAY['Welder','Electrician'],
-    ARRAY['03 W', '03 W'],
+    ARRAY['03 W'],
     'Other Courses (Other than Railway)'
 );
 
@@ -193,7 +193,7 @@ INSERT INTO trainees_details (
 )
 VALUES (
     'Summer Vocation training',
-    ARRAY[Degree & Diploma Holders],
+    ARRAY['Degree & Diploma Holders'],
     ARRAY['04 W', '06 W'],
     'Other Courses (Other than Railway)'
 );
