@@ -1,4 +1,5 @@
 /*By Ayush Jindal */
+
 // query for records table
 INSERT INTO RECORDS VALUES('Act', 0);          -- From "Act Junior Apprentices"
 INSERT INTO RECORDS VALUES('CG', 0);           -- From "CG Apprentice Technician III"
@@ -181,7 +182,7 @@ INSERT INTO trainees_details (
 VALUES (
     'Rail Kaushal Vikas Yojana',
     ARRAY['Welder','Electrician'],
-    ARRAY['03 W', '03 W'],
+    ARRAY['03 W'],
     'Other Courses (Other than Railway)'
 );
 
@@ -193,7 +194,7 @@ INSERT INTO trainees_details (
 )
 VALUES (
     'Summer Vocation training',
-    ARRAY[Degree & Diploma Holders],
+    ARRAY['Degree & Diploma Holders'],
     ARRAY['04 W', '06 W'],
     'Other Courses (Other than Railway)'
 );
