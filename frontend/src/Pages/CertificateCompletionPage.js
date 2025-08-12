@@ -141,6 +141,10 @@ const CertificateCompletionPage = () => {
       date: new Date().toISOString().split("T")[0],
     });
 
+    if (user.picture) {
+        setPhoto(`http://localhost:5000/students_images/${user.picture}`);
+      }
+
     // Wait for React to update the DOM
     await new Promise(resolve => setTimeout(resolve, 300));
 
