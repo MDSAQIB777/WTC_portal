@@ -4,7 +4,7 @@
 ![React](https://img.shields.io/badge/React-v18.x-blue)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-v12.x-lightblue)
 
-<img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/56f32cbb-72a5-4e6b-8856-b59bb6c1a32e" />
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/56f32cbb-72a5-4e6b-8856-b59bb6c1a32e" />
 
 
 ## 📌 Overview
