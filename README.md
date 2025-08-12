@@ -3,7 +3,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-v18.x-green)
 ![React](https://img.shields.io/badge/React-v18.x-blue)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-v12.x-lightblue)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
+
 <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/56f32cbb-72a5-4e6b-8856-b59bb6c1a32e" />
 
 
@@ -34,10 +34,29 @@ It modernizes administrative processes related to trainee management, attendance
 
 ## 🚀 Features
 - **Trainee Lifecycle Management** – Registration, photo upload, and status updates.
+<img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/cf096f19-eb33-47c6-b14e-d4dcd04ea2cb" />
+
+<img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/bdbee885-8e45-4ca3-b9bb-a72adb6b00de" />
+  
 - **Data Retrieval & Reporting** – Flexible filtering, detailed views, and export options.
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/5d47a039-7500-4e1f-9c9b-4178d96c2e53" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/ce586153-1267-44d5-9d6b-e376c1d67526" />
+
 - **Attendance Management** – Monthly prefill, editable records, and report generation.
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/21bdbf6b-9436-477a-90ae-cc0cf2d9bc8c" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/f215017c-a26e-408e-84f5-2f1d56408f98" />
+
 - **Certificate Generation** – Multiple templates, dynamic data population, bulk download.
-- **User Experience** – Intuitive UI, dark/light mode, fully responsive design.
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/eed20b1a-369a-4941-b7b8-9c10d22938b0" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/27a8ffa1-164f-47db-81aa-62178a063fc8" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/8fcb1243-fa0c-4430-ad76-5f0ba1c42d28" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/6d34cce3-9ba7-4305-9873-9cd66af7ff89" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/270feba6-f44e-4789-8f2b-6b0dc07c3a1d" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/b45dcd0c-206c-427e-90b9-8421cfd1abf6" />
+  
+- **User Experience** – Intuitive UI, fully responsive design and team about section.
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/b17c331e-d6c0-4277-8724-315c6017e8dc" />
+  <img width="1360" height="768" alt="image" src="https://github.com/user-attachments/assets/5f336025-63b2-469d-be9e-59167467198d" />
 
 ---
 
@@ -160,12 +179,12 @@ frontend/
 | GET    | `/attendance/monthPrefill` | Retrieve monthly attendance |
 | POST   | `/certificate/generate`    | Generate certificates       |
 
+* **For more api enpoints vist docs present in main folder**
 ---
 
 ## 🧪 Testing
 
 * **Current**: Manual testing during development
-* **Future**: Automated unit & integration tests with Jest + React Testing Library
 
 ---
 
@@ -211,20 +230,8 @@ npm install
 
 ---
 
-## 📜 License
-
-Licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
-
----
-
 ## 🙏 Acknowledgments
 
 Special thanks to the **Workshop Training Center, Indian Railways** for their guidance and support throughout the project.
 
-```
 
----
-
-If you want, I can also add **screenshots, demo GIFs, and a live deployment link section** so your GitHub README looks more engaging and visual.  
-That will make it stand out in recruiters’ eyes.
-```
